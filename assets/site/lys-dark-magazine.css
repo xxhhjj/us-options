@@ -1,0 +1,37 @@
+/* 杂志暖咖 Dark 强制对齐 · 在 lianyanshe.css 之后加载 */
+html[data-theme="dark"],
+html[data-theme="dark"] :root {
+  --bg-primary: #1a1610 !important;
+  --bg-secondary: #221c14 !important;
+  --bg-tertiary: #2a2218 !important;
+  --bg-card: #1f1a12 !important;
+  --bg-hover: #2d2519 !important;
+  --border: #3d3325 !important;
+  --border-light: #4a3e2d !important;
+  --text-primary: #f0e6d2 !important;
+  --text-secondary: #c9b894 !important;
+  --text-muted: #9a8a66 !important;
+  --accent: #d4a857 !important;
+  --accent-2: #e6c896 !important;
+  --accent-text: #e6c896 !important;
+  --btn-fg: #1a1610 !important;
+  --accent-soft: #3d2f1c !important;
+  --accent-hi: #f0c878 !important;
+  --accent-call: #7ab87a !important;
+  --accent-put: #d47878 !important;
+  --accent-info: #6aaabc !important;
+  --grid: rgba(212,168,87,0.04) !important;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.28) !important;
+  --shadow-md: 0 2px 12px rgba(0,0,0,0.38) !important;
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.48) !important;
+  --grad-warm: linear-gradient(135deg,#d4a857 0%,#f0c878 100%) !important;
+  --grad-line: linear-gradient(90deg,#d4a857,#f0c878) !important;
+  /* LYS 别名（见证逆潮等页） */
+  --brandPrimary: #d4a857 !important;
+  --bgPrimary: #1a1610 !important;
+  --bgCard: #1f1a12 !important;
+  --bgLayout: #221c14 !important;
+  --textPrimary: #f0e6d2 !important;
+  --textSecondary: #c9b894 !important;
+  --textTertiary: #9a8a66 !important;
+}

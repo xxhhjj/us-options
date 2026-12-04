@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9.4 情绪管理：贪婪（重仓）/ 恐惧（不止损）/ 侥幸（Roll 死扛） | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="9.4 情绪管理：贪婪（重仓）/ 恐惧（不止损）/ 侥幸（Roll 死扛）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/emotion-management-trading.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="9.4 情绪管理：贪婪（重仓）/ 恐惧（不止损）/ 侥幸（Roll 死扛） | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="9.4 情绪管理：贪婪（重仓）/ 恐惧（不止损）/ 侥幸（Roll 死扛）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/emotion-management-trading.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="9.4 情绪管理：贪婪（重仓）/ 恐惧（不止损）/ 侥幸（Roll 死扛） | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="9.4 情绪管理：贪婪（重仓）/ 恐惧（不止损）/ 侥幸（Roll 死扛）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"9.4 情绪管理：贪婪（重仓）/ 恐惧（不止损）/ 侥幸（Roll 死扛）","description":"9.4 情绪管理：贪婪（重仓）/ 恐惧（不止损）/ 侥幸（Roll 死扛）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/emotion-management-trading.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"9.4 情绪管理：贪婪（重仓）/ 恐惧（不止损）/ 侥幸（Roll 死扛）","item":"https://lianyanshe.com/courses/us-options/emotion-management-trading.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="9.4 情绪管理：贪婪（重仓）/ 恐惧（不止损）/ 侥幸（Roll 死扛）" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 09-04 课</span>
+  </nav>
+  <h1>9.4 情绪管理：贪婪（重仓）/ 恐惧（不止损）/ 侥幸（Roll 死扛）</h1>
+  <p class="lesson-lead">技术决定你能赚多少，情绪决定你能留多久。期权交易的三大众敌——贪婪（让你重仓）、恐惧（让你不止损）、侥幸（让你 Roll 死扛）——每一个都伪装成「理性」，实则是爆仓的推手。战胜它们不靠意志力，靠系统</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：交易系统与心法篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>技术决定你能赚多少，情绪决定你能留多久。期权交易的三大众敌——贪婪（让你重仓）、恐惧（让你不止损）、侥幸（让你 Roll 死扛）——每一个都伪装成「理性」，实则是爆仓的推手。战胜它们不靠意志力，靠系统化的规则和纪律。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>三大情绪陷阱</td><td>贪婪/恐惧/侥幸的表现</td></tr>
+<tr><td>图 2</td><td>情绪与决策的关系</td><td>情绪如何误导决策</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 260" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="260" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="32" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">情绪与决策</text>
+        <rect x="138" y="80" width="140" height="120" rx="10" fill="#f5efe1" stroke="#b8763a" stroke-width="1.4"/>
+        <text x="208" y="130" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          FOMO 追高
+        </text>
+        <text x="208" y="150" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          
+        </text>
+        <circle cx="208" cy="100" r="12" fill="#b8763a"/>
+        <text x="208" y="104" fill="#fdfaf2" font-size="12" font-weight="700" text-anchor="middle">1</text>
+      
+        <rect x="290" y="80" width="140" height="120" rx="10" fill="#f5efe1" stroke="#b8763a" stroke-width="1.4"/>
+        <text x="360" y="130" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          亏损报复单
+        </text>
+        <text x="360" y="150" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          
+        </text>
+        <circle cx="360" cy="100" r="12" fill="#b8763a"/>
+        <text x="360" y="104" fill="#fdfaf2" font-size="12" font-weight="700" text-anchor="middle">2</text>
+      
+        <rect x="442" y="80" width="140" height="120" rx="10" fill="#f5efe1" stroke="#b8763a" stroke-width="1.4"/>
+        <text x="512" y="130" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          盈利提早跑
+        </text>
+        <text x="512" y="150" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          
+        </text>
+        <circle cx="512" cy="100" r="12" fill="#b8763a"/>
+        <text x="512" y="104" fill="#fdfaf2" font-size="12" font-weight="700" text-anchor="middle">3</text>
+      
+    </svg></div>
+  <figcaption class="lesson-chart-cap">贪婪/恐惧/侥幸的表现</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 260" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="260" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="32" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">情绪与决策</text>
+        <rect x="138" y="80" width="140" height="120" rx="10" fill="#f5efe1" stroke="#b8763a" stroke-width="1.4"/>
+        <text x="208" y="130" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          FOMO 追高
+        </text>
+        <text x="208" y="150" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          
+        </text>
+        <circle cx="208" cy="100" r="12" fill="#b8763a"/>
+        <text x="208" y="104" fill="#fdfaf2" font-size="12" font-weight="700" text-anchor="middle">1</text>
+      
+        <rect x="290" y="80" width="140" height="120" rx="10" fill="#f5efe1" stroke="#b8763a" stroke-width="1.4"/>
+        <text x="360" y="130" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          亏损报复单
+        </text>
+        <text x="360" y="150" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          
+        </text>
+        <circle cx="360" cy="100" r="12" fill="#b8763a"/>
+        <text x="360" y="104" fill="#fdfaf2" font-size="12" font-weight="700" text-anchor="middle">2</text>
+      
+        <rect x="442" y="80" width="140" height="120" rx="10" fill="#f5efe1" stroke="#b8763a" stroke-width="1.4"/>
+        <text x="512" y="130" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          盈利提早跑
+        </text>
+        <text x="512" y="150" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          
+        </text>
+        <circle cx="512" cy="100" r="12" fill="#b8763a"/>
+        <text x="512" y="104" fill="#fdfaf2" font-size="12" font-weight="700" text-anchor="middle">3</text>
+      
+    </svg></div>
+  <figcaption class="lesson-chart-cap">情绪如何误导决策</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、为什么情绪管理最重要</h3>
+<p>期权交易的残酷真相：<strong>你失败的原因，90% 不是技术，是情绪。</strong></p>
+<ul>
+<li>技术（策略、Greeks、风控）可以学</li>
+<li>情绪（贪婪、恐惧、侥幸）难克服</li>
+<li>知道规则 ≠ 执行规则</li>
+<li>阻碍执行的就是情绪</li>
+</ul>
+<p><strong>再好的系统，如果情绪失控，也会被破坏。</strong> 所以情绪管理是交易系统的「最后一公里」。</p>
+<h3>二、情绪陷阱 ①：贪婪</h3>
+<h4>表现</h4>
+<ul>
+<li><strong>重仓</strong>：「这次看得很准，重仓一把」</li>
+<li><strong>过度交易</strong>：天天开仓，停不下来</li>
+<li><strong>不止盈</strong>：赚了想赚更多，结果回吐</li>
+<li><strong>追求暴利</strong>：看不起小赚，非要翻倍</li>
+</ul>
+<h4>贪婪的伪装</h4>
+<p>贪婪常伪装成「自信」「机会感」「进取心」：</p>
+<ul>
+<li>「我不是贪婪，是这次真的有机会」</li>
+<li>「我不是重仓，是合理配置」</li>
+</ul>
+<p>但本质上，贪婪让你<strong>承担超出理性的风险</strong>。</p>
+<h4>贪婪的后果</h4>
+<ul>
+<li>重仓 → 一次错重伤</li>
+<li>不止盈 → 利润回吐</li>
+<li>过度交易 → 手续费 + 失误增加</li>
+</ul>
+<h4>对抗贪婪</h4>
+<ul>
+<li><strong>严格的仓位规则</strong>（1–2% 法则）</li>
+<li><strong>明确的止盈计划</strong>（赚到目标就走）</li>
+<li><strong>限制交易频率</strong>（每天/每周上限）</li>
+<li><strong>接受小赚</strong>（积少成多）</li>
+</ul>
+<h3>三、情绪陷阱 ②：恐惧</h3>
+<h4>表现</h4>
+<ul>
+<li><strong>不止损</strong>：怕实现亏损，「再等等」</li>
+<li><strong>过早止盈</strong>：怕利润回吐，赚一点就跑</li>
+<li><strong>不敢开仓</strong>：怕亏，错过机会</li>
+<li><strong>恐慌平仓</strong>：市场一波动就慌</li>
+</ul>
+<h4>恐惧的伪装</h4>
+<p>恐惧常伪装成「谨慎」「稳健」「保守」：</p>
+<ul>
+<li>「我不是不止损，是想再观察」</li>
+<li>「我不是害怕，是风险意识强」</li>
+</ul>
+<p>但本质上，恐惧让你<strong>错失合理的行动</strong>。</p>
+<h4>恐惧的后果</h4>
+<ul>
+<li>不止损 → 小亏变大亏</li>
+<li>过早止盈 → 赚不到大钱</li>
+<li>不敢开仓 → 错过机会</li>
+<li>恐慌平仓 → 卖在低点</li>
+</ul>
+<h4>对抗恐惧</h4>
+<ul>
+<li><strong>预设规则 + 自动执行</strong>（止损单、止盈单）</li>
+<li><strong>接受亏损是成本</strong>（详见 6.4、9.3）</li>
+<li><strong>小仓位练习</strong>（建立信心）</li>
+<li><strong>概率思维</strong>（不纠结单笔）</li>
+</ul>
+<h3>四、情绪陷阱 ③：侥幸</h3>
+<h4>表现</h4>
+<ul>
+<li><strong>Roll 死扛</strong>：「再 Roll 一次，说不定反弹」</li>
+<li><strong>破规则</strong>：「这次例外一次」</li>
+<li><strong>赌财报</strong>：「万一财报大超预期呢」</li>
+<li><strong>追涨杀跌</strong>：看到别人赚就跟</li>
+</ul>
+<h4>侥幸的伪装</h4>
+<p>侥幸常伪装成「希望」「灵活」「机会主义」：</p>
+<ul>
+<li>「我不是死扛，是给机会」</li>
+<li>「我不是破规则，是特殊情况」</li>
+</ul>
+<p>但本质上，侥幸让你<strong>用幻想代替理性</strong>。</p>
+<h4>侥幸的后果</h4>
+<ul>
+<li>Roll 死扛 → 越滚越深（详见 8.5）</li>
+<li>破规则 → 系统失效</li>
+<li>赌财报 → IV Crush 双杀</li>
+<li>追涨杀跌 → 高买低卖</li>
+</ul>
+<h4>对抗侥幸</h4>
+<ul>
+<li><strong>无例外的规则</strong>（「永远不例外」）</li>
+<li><strong>Roll 的硬性上限</strong>（最多 2 次）</li>
+<li><strong>财报季降仓</strong>（详见模块七）</li>
+<li><strong>独立思考</strong>（不跟风）</li>
+</ul>
+<h3>五、情绪的生理基础</h3>
+<p>理解情绪的生理基础，有助于对抗：</p>
+<h4>多巴胺（贪婪）</h4>
+<ul>
+<li>赚钱时大脑分泌多巴胺，产生快感</li>
+<li>追求快感 → 重仓、过度交易</li>
+<li>类似赌博成瘾机制</li>
+</ul>
+<h4>皮质醇（恐惧）</h4>
+<ul>
+<li>亏损时大脑分泌皮质醇，产生压力</li>
+<li>回避压力 → 不止损、不敢开仓</li>
+<li>战斗或逃跑反应</li>
+</ul>
+<h4>前额叶 vs 杏仁核</h4>
+<ul>
+<li>前额叶：理性决策</li>
+<li>杏仁核：情绪反应</li>
+<li>压力下杏仁核接管，前额叶失效</li>
+<li>这就是为什么「知道却做不到」</li>
+</ul>
+<p><strong>对抗方法</strong>：用规则代替实时决策，减少情绪参与。</p>
+<h3>六、情绪触发的危险时刻</h3>
+<p>某些时刻情绪特别容易失控，要格外警惕：</p>
+<h4>时刻 ①：连亏之后</h4>
+<ul>
+<li>心态：想翻本</li>
+<li>风险：报复性重仓</li>
+<li>对策：连亏 3 次降仓 50%，冷静</li>
+</ul>
+<h4>时刻 ②：大赚之后</h4>
+<ul>
+<li>心态：飘飘然</li>
+<li>风险：放大仓位、过度自信</li>
+<li>对策：大赚后保持原仓位，不加码</li>
+</ul>
+<h4>时刻 ③：错过行情</h4>
+<ul>
+<li>心态：懊恼</li>
+<li>风险：追涨杀跌</li>
+<li>对策：错过就错过，等下一个信号</li>
+</ul>
+<h4>时刻 ④：市场剧烈波动</h4>
+<ul>
+<li>心态：恐慌</li>
+<li>风险：恐慌平仓</li>
+<li>对策：按计划，不临时决策</li>
+</ul>
+<h4>时刻 ⑤：深夜/疲惫时</h4>
+<ul>
+<li>心态：判断力下降</li>
+<li>风险：错误决策</li>
+<li>对策：不在疲惫时交易</li>
+</ul>
+<h3>七、情绪管理的实用技巧</h3>
+<h4>技巧 ①：用规则代替决策</h4>
+<ul>
+<li>把所有决策前置（进场前定好）</li>
+<li>执行时机械操作，不临时思考</li>
+<li>减少情绪参与的机会</li>
+</ul>
+<h4>技巧 ②：自动执行</h4>
+<ul>
+<li>止损单、止盈单交给券商自动执行</li>
+<li>避免手动操作时的犹豫</li>
+</ul>
+<h4>技巧 ③：交易日志</h4>
+<ul>
+<li>记录情绪状态</li>
+<li>复盘时识别情绪模式</li>
+<li>针对性改进</li>
+</ul>
+<h4>技巧 ④：暂停机制</h4>
+<ul>
+<li>连亏/大赚后暂停 24 小时</li>
+<li>不在情绪激动时做决策</li>
+</ul>
+<h4>技巧 ⑤：外部监督</h4>
+<ul>
+<li>找交易伙伴互相监督</li>
+<li>公开承诺规则</li>
+<li>增加破规则的「成本」</li>
+</ul>
+<h4>技巧 ⑥：冥想/运动</h4>
+<ul>
+<li>降低基础焦虑水平</li>
+<li>提升情绪稳定性</li>
+<li>很多顶级交易者都坚持冥想</li>
+</ul>
+<h3>八、接受情绪，而非压抑</h3>
+<p>情绪是人的本能，不能完全消除。<strong>目标不是「没有情绪」，而是「不被情绪控制」</strong>。</p>
+<h4>健康的心态</h4>
+<ul>
+<li>承认有情绪（贪婪/恐惧/侥幸都会出现）</li>
+<li>识别情绪（意识到自己被情绪影响）</li>
+<li>不让情绪做决策（用规则覆盖情绪）</li>
+<li>事后复盘（情绪如何影响了我）</li>
+</ul>
+<h4>不健康的心态</h4>
+<ul>
+<li>否认情绪（「我很理性」）</li>
+<li>被情绪牵着走（凭感觉交易）</li>
+<li>事后自责（恶性循环）</li>
+</ul>
+<h3>九、情绪管理的终极目标</h3>
+<p><strong>情绪管理的终极目标：成为一个「没有感情的执行机器」。</strong></p>
+<ul>
+<li>信号来了 → 执行（不激动）</li>
+<li>止损触发 → 平仓（不痛苦）</li>
+<li>大赚之后 → 保持（不膨胀）</li>
+<li>连亏之后 → 坚持（不放弃）</li>
+</ul>
+<p>这听起来冷酷，但<strong>这是长期盈利的必要条件</strong>。期权市场不相信眼泪，只相信概率和纪律。</p>
+<hr>
+<h3>老李案例</h3>
+<p>老李的「情绪成长史」：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>阶段</th><th>情绪状态</th><th>后果</th></tr></thead><tbody>
+<tr><td>早期</td><td>贪婪（重仓）</td><td>一次亏 30%</td></tr>
+<tr><td>中期</td><td>恐惧（不止损）</td><td>多次扛到归零</td></tr>
+<tr><td>转折</td><td>侥幸（Roll 死扛）</td><td>越滚越深</td></tr>
+<tr><td>现在</td><td>系统化执行</td><td>稳定盈利</td></tr>
+</tbody></table></div>
+<p>老李现在的「情绪管理工具箱」：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>情境</th><th>工具</th></tr></thead><tbody>
+<tr><td>想重仓时</td><td>看 1–2% 法则，算数字</td></tr>
+<tr><td>想不止损时</td><td>自动止损单已设</td></tr>
+<tr><td>想 Roll 第 3 次时</td><td>看铁律「最多 2 次」</td></tr>
+<tr><td>连亏 3 次时</td><td>暂停 24 小时</td></tr>
+<tr><td>大赚后想加码时</td><td>维持原仓位</td></tr>
+<tr><td>深夜想交易时</td><td>关电脑，明天再说</td></tr>
+</tbody></table></div>
+<p><strong>老李的话</strong>：「我不是没有情绪，我贪婪、恐惧、侥幸，全都有。但我学会了不让它们做决策。规则是我的护栏，情绪是引擎——引擎提供动力，护栏保证我不翻车。」</p>
+<p><strong>老李的情绪铁律</strong>：</p>
+<ol>
+<li>决策前置，执行机械</li>
+<li>自动止损，不手动</li>
+<li>连亏/大赚后暂停</li>
+<li>不在疲惫/深夜交易</li>
+<li>每周复盘情绪模式</li>
+</ol>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>否认情绪</strong>：以为自己理性。正确做法：承认有情绪。</li>
+<li><strong>凭意志力对抗</strong>：不可持续。正确做法：用规则和系统。</li>
+<li><strong>临时决策</strong>：情绪参与。正确做法：决策前置。</li>
+<li><strong>连亏后报复交易</strong>：加速爆仓。正确做法：暂停冷静。</li>
+<li><strong>大赚后膨胀加仓</strong>：还回去。正确做法：保持仓位。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ 交易的三大众敌是什么？各自的表现？</li>
+<li>☐ 贪婪、恐惧、侥幸分别怎么对抗？</li>
+<li>☐ 情绪触发的危险时刻有哪些？</li>
+<li>☐ 情绪管理的实用技巧？</li>
+<li>☐ 情绪管理的终极目标是什么？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="probabilistic-thinking.html" class="content-next-link" data-go="advanced:09-03">9.3 概率思维</a></li>
+<li>下一篇：<a href="market-regime-strategy-table.html" class="content-next-link" data-go="advanced:09-05">9.5 不同市场环境策略选择表</a></li>
+<li>相关：<a href="fatal-trading-mistakes.html" class="content-next-link" data-go="advanced:06-05">6.5 致命错误盘点</a></li>
+<li>相关：<a href="time-for-space-boundaries.html" class="content-next-link" data-go="advanced:08-06">8.6 以时间换空间的边界</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="probabilistic-thinking.html">← 9.3 概率思维：长期盈利靠期望值而非胜率</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="market-regime-strategy-table.html">9.5 不同市场环境（牛/熊/震荡/高 IV/低 IV）的策略选择表 →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/advanced/09-04">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script>window.__CF$cv$params={r:'a646f402e9e43f37',t:'MTc5NjM0Njg1NA==',u:'01a23e9dbe077304ba1fde65c75014df',ut:'jd6.lh3B6cIxQHJFaEtDYWNpyHjareUxXQLYpecktBQ-1796346854-1.2.1.1-3lbj7_LZFa9tO1EPruvRCy2ix0piH.eIeBdMpTmkJLFpUuTaiRMEdMUROIWx5xJ10h03uIVLlqLFs_8FtNhZvuoFWT2.MHTnXkCkmE7wzDA',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f402e9e43f37',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5.1 为什么 90% 的期权玩家亏钱：仓位失控是第一杀手 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="5.1 为什么 90% 的期权玩家亏钱：仓位失控是第一杀手。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/position-size-is-the-killer.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="5.1 为什么 90% 的期权玩家亏钱：仓位失控是第一杀手 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="5.1 为什么 90% 的期权玩家亏钱：仓位失控是第一杀手。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/position-size-is-the-killer.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="5.1 为什么 90% 的期权玩家亏钱：仓位失控是第一杀手 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="5.1 为什么 90% 的期权玩家亏钱：仓位失控是第一杀手。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"5.1 为什么 90% 的期权玩家亏钱：仓位失控是第一杀手","description":"5.1 为什么 90% 的期权玩家亏钱：仓位失控是第一杀手。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/position-size-is-the-killer.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"5.1 为什么 90% 的期权玩家亏钱：仓位失控是第一杀手","item":"https://lianyanshe.com/courses/us-options/position-size-is-the-killer.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="5.1 为什么 90% 的期权玩家亏钱：仓位失控是第一杀手" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 05-01 课</span>
+  </nav>
+  <h1>5.1 为什么 90% 的期权玩家亏钱：仓位失控是第一杀手</h1>
+  <p class="lesson-lead">期权亏钱的原因千千万，但致命的只有一个——仓位失控。方向判断可以错，止损可以晚，但只要仓位没失控，你就有翻盘的机会；一旦重仓，一次黑天鹅就足以让你永久出局。仓位管理不是技术，是「活下来」的纪律。</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：仓位管理系统篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>期权亏钱的原因千千万，但致命的只有一个——仓位失控。方向判断可以错，止损可以晚，但只要仓位没失控，你就有翻盘的机会；一旦重仓，一次黑天鹅就足以让你永久出局。仓位管理不是技术，是「活下来」的纪律。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>散户期权亏损归因分析</td><td>各原因占比</td></tr>
+<tr><td>图 2</td><td>仓位大小与爆仓概率关系</td><td>重仓爆仓概率指数级上升</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 300" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="300" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">散户期权亏损归因（示意）</text>
+        <rect x="60" y="60" width="80" height="160" rx="6" fill="#b8763a" opacity="0.85"/>
+        <text x="100" y="52" fill="#2a2419" font-size="12" text-anchor="middle">35%</text>
+        <text x="100" y="245" fill="#5e4f37" font-size="11" text-anchor="middle">仓位过大</text>
+      
+        <rect x="184" y="105.71428571428571" width="80" height="114.28571428571429" rx="6" fill="#b8763a" opacity="0.85"/>
+        <text x="224" y="97.71428571428571" fill="#2a2419" font-size="12" text-anchor="middle">25%</text>
+        <text x="224" y="245" fill="#5e4f37" font-size="11" text-anchor="middle">不止损</text>
+      
+        <rect x="308" y="137.71428571428572" width="80" height="82.28571428571428" rx="6" fill="#b8763a" opacity="0.85"/>
+        <text x="348" y="129.71428571428572" fill="#2a2419" font-size="12" text-anchor="middle">18%</text>
+        <text x="348" y="245" fill="#5e4f37" font-size="11" text-anchor="middle">逆势摊平</text>
+      
+        <rect x="432" y="165.14285714285714" width="80" height="54.85714285714286" rx="6" fill="#b8763a" opacity="0.85"/>
+        <text x="472" y="157.14285714285714" fill="#2a2419" font-size="12" text-anchor="middle">12%</text>
+        <text x="472" y="245" fill="#5e4f37" font-size="11" text-anchor="middle">不懂 IV</text>
+      
+        <rect x="556" y="174.28571428571428" width="80" height="45.71428571428571" rx="6" fill="#b8763a" opacity="0.85"/>
+        <text x="596" y="166.28571428571428" fill="#2a2419" font-size="12" text-anchor="middle">10%</text>
+        <text x="596" y="245" fill="#5e4f37" font-size="11" text-anchor="middle">其他</text>
+      
+    </svg></div>
+  <figcaption class="lesson-chart-cap">各原因占比</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 300" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="300" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">仓位大小与爆仓风险</text>
+      <path d="M48.0,260.0 L58.8,259.9 L69.6,259.5 L80.4,259.0 L91.2,258.4 L102.0,257.6 L112.8,256.6 L123.6,255.6 L134.4,254.4 L145.2,253.0 L156.0,251.6 L166.8,250.0 L177.6,248.3 L188.4,246.5 L199.2,244.6 L210.0,242.5 L220.8,240.4 L231.6,238.1 L242.4,235.7 L253.2,233.2 L264.0,230.7 L274.8,228.0 L285.6,225.2 L296.4,222.3 L307.2,219.3 L318.0,216.2 L328.8,212.9 L339.6,209.6 L350.4,206.2 L361.2,202.7 L372.0,199.1 L382.8,195.4 L393.6,191.6 L404.4,187.7 L415.2,183.7 L426.0,179.6 L436.8,175.5 L447.6,171.2 L458.4,166.8 L469.2,162.4 L480.0,157.8 L490.8,153.2 L501.6,148.4 L512.4,143.6 L523.2,138.7 L534.0,133.7 L544.8,128.6 L555.6,123.4 L566.4,118.1 L577.2,112.8 L588.0,107.3 L598.8,101.8 L609.6,96.1 L620.4,90.4 L631.2,84.6 L642.0,78.7 L652.8,72.8 L663.6,66.7 L674.4,60.6 L685.2,54.3 L696.0,48.0 " fill="none" stroke="#b85959" stroke-width="2.6"/>
+      <text x="360" y="288" fill="#786747" font-size="10" text-anchor="middle">风险随变量上升（示意）</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">重仓爆仓概率指数级上升</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、先看一个残酷的数据</h3>
+<p>期权市场的统计规律：<strong>约 80–90% 的散户期权交易者长期亏损</strong>。这跟股票市场「七亏二平一赚」类似，但期权更极端——因为杠杆更大、归零更快。</p>
+<p>为什么会这样？如果你去问亏钱的散户，他们会给你各种各样的理由：</p>
+<ul>
+<li>「方向看错了」</li>
+<li>「被财报坑了」</li>
+<li>「时间不够，期权归零了」</li>
+<li>「IV 砸了，方向对了还亏」</li>
+<li>「止损没执行」</li>
+</ul>
+<p>这些理由都对，但都不是<strong>根本原因</strong>。方向看错、被财报坑、归零——这些都是交易的<strong>常态</strong>，专业交易者也天天遇到。区别在于：<strong>专业交易者遇到这些情况后还能继续玩，散户遇到一次就出局了。</strong></p>
+<p>这个区别的根本，就是<strong>仓位管理</strong>。</p>
+<h3>二、亏损归因：仓位是「放大器」</h3>
+<p>我们拆解一下散户亏损的真正机制：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>表面原因</th><th>根本原因</th><th>仓位的作用</th></tr></thead><tbody>
+<tr><td>方向看错</td><td>正常</td><td>仓位小 = 小亏；仓位大 = 大亏</td></tr>
+<tr><td>财报黑天鹅</td><td>不可预测</td><td>仓位小 = 可承受；仓位大 = 爆仓</td></tr>
+<tr><td>期权归零</td><td>高概率事件</td><td>仓位小 = 可恢复；仓位大 = 元气大伤</td></tr>
+<tr><td>没止损</td><td>纪律问题</td><td>仓位小 = 拖一拖还行；仓位大 = 拖不起</td></tr>
+<tr><td>IV 变化</td><td>常态</td><td>仓位小 = 波动；仓位大 = 致命</td></tr>
+</tbody></table></div>
+<p><strong>核心洞察</strong>：所有亏损原因，在「仓位失控」的放大下都会变成致命伤；在「仓位合理」的前提下都只是「正常波动」。</p>
+<p><strong>仓位是亏损的「放大器」，也是爆仓的「决定因素」。</strong></p>
+<h3>三、为什么重仓必然爆仓（数学必然）</h3>
+<p>很多散户有一种错觉：「我看准了，重仓一把赚回来。」这是赌徒谬误。我们用数学证明为什么重仓必然出局。</p>
+<h4>凯利公式与破产风险</h4>
+<p>假设你的期权策略：</p>
+<ul>
+<li>胜率 40%（典型买方）</li>
+<li>赢的时候赚 200%，输的时候亏 100%</li>
+</ul>
+<p>凯利公式告诉你最优下注比例 ≈ 10%。但如果你下注 50% 呢？</p>
+<p><strong>破产风险计算</strong>（简化）：</p>
+<ul>
+<li>每次重仓 50%，连续亏 2 次就剩 25%</li>
+<li>连续亏 3 次剩 12.5%</li>
+<li>连续亏 4 次剩 6%</li>
+<li>期权策略连亏 4 次的概率？相当高（胜率 40% 时，连亏 4 次的概率约 13%）</li>
+</ul>
+<p><strong>结论</strong>：重仓 + 必然存在的连亏 = 数学上的必然爆仓。这不是运气问题，是概率问题。</p>
+<h4>一次黑天鹅足以致命</h4>
+<p>就算你前面 99 次都赚，第 100 次遇到黑天鹅（如 2020 疫情、2022 加息），如果仓位重，一次就能亏掉前面 99 次的积累。</p>
+<p><strong>期权市场的铁律</strong>：黑天鹅一定会来，问题只是什么时候。重仓的人，等不到自己变专业就被清出场。</p>
+<h3>四、仓位失控的五种典型表现</h3>
+<h4>表现 ①：单笔重仓</h4>
+<p>把账户 30%+ 押在一笔交易上。一次错就伤筋动骨。</p>
+<h4>表现 ②：总仓位过高</h4>
+<p>期权总持仓占账户 60%+。一旦市场系统性波动，全面亏损，没有缓冲。</p>
+<h4>表现 ③：摊平加仓（最危险）</h4>
+<p>亏损后加仓「拉低均价」。期权不能摊平——时间是敌人，越摊越深（详见 5.6）。</p>
+<h4>表现 ④：卖方保证金占用过高</h4>
+<p>卖方保证金占 80%+，遇到波动无法追加，被强平。</p>
+<h4>表现 ⑤：「全押」心态</h4>
+<p>「这次不一样，我重仓一把」。每次「这次不一样」的，最后都一样。</p>
+<h3>五、仓位管理的本质：先活下来，再谈赚钱</h3>
+<p><strong>仓位管理的第一目标不是赚钱，是「活下来」。</strong></p>
+<p>为什么活下来这么重要？因为期权交易是<strong>长期概率游戏</strong>：</p>
+<ul>
+<li>单笔结果有随机性（可能亏）</li>
+<li>长期结果由期望值决定（详见 9.3）</li>
+<li>但前提是——<strong>你得在牌桌上</strong></li>
+</ul>
+<p>重仓的人，还没等到「长期」发挥效力，就因为短期波动出局了。<strong>仓位管理，就是确保你永远有机会等到长期。</strong></p>
+<p>这就是为什么巴菲特说投资第一原则是「不要亏钱」，第二原则是「记住第一原则」。在期权市场，这翻译成：<strong>「不要爆仓」比「赚多少」重要一万倍。</strong></p>
+<h3>六、仓位管理的三大原则（本模块总纲）</h3>
+<p>接下来的 6 篇会详细展开，这里先给出三大原则：</p>
+<h4>原则 ①：单笔风险可控（详见 5.2）</h4>
+<ul>
+<li>单笔交易的最大亏损 ≤ 账户的 1–2%</li>
+<li>期权买方：权利金支出 ≤ 账户 1–2%</li>
+<li>期权卖方：按「最坏情况亏损」算，≤ 账户 1–2%</li>
+</ul>
+<h4>原则 ②：总仓位有上限（详见 5.3）</h4>
+<ul>
+<li>期权总仓位 ≤ 账户 20–30%</li>
+<li>留足现金缓冲（应对追加保证金、新机会）</li>
+</ul>
+<h4>原则 ③：绝不摊平（详见 5.6）</h4>
+<ul>
+<li>亏损的头寸不加仓</li>
+<li>只有盈利的头寸才考虑加仓</li>
+</ul>
+<p><strong>这三大原则，是期权交易的「保命符」。</strong> 违反任何一条，都可能让你从玩家变成观众。</p>
+<h3>七、仓位管理的心理障碍</h3>
+<p>知道原则容易，执行难。最大的障碍是心理：</p>
+<h4>障碍 ①：贪婪</h4>
+<p>「小仓位赚太少，重仓才能发财。」——错。期权杠杆已经很大，小仓位也能有高收益。重仓不是赚更多，是死更快。</p>
+<h4>障碍 ②：侥幸</h4>
+<p>「这次我看得很准，例外一次。」——每次爆仓前都有这次「例外」。例外做多了，就成了规则。</p>
+<h4>障碍 ③：报复性交易</h4>
+<p>亏了之后想「一把赚回来」，加重仓。这是赌徒心理，是爆仓的高速公路。</p>
+<h4>障碍 ④：不认错</h4>
+<p>「再扛一扛就回来了。」期权不能扛（详见 1.6）。扛 = 慢性自杀。</p>
+<p><strong>克服这些障碍的方法</strong>：把仓位规则<strong>写成铁律，机械化执行</strong>。不让情绪参与仓位决策。这就是为什么模块九要讲「交易系统」——系统化才能克服人性。</p>
+<hr>
+<h3>老李案例</h3>
+<p>老李差点在仓位上栽大跟头：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody>
+<tr><td>账户</td><td>50000 美元</td></tr>
+<tr><td>老李的「自信交易」</td><td>强烈看多某股，预期翻倍</td></tr>
+<tr><td>错误操作</td><td>重仓买入 50 张虚值 Call，花 15000（30%）</td></tr>
+<tr><td>结果</td><td>标的横盘 1 个月，Call 归零，<strong>亏 15000（30%）</strong></td></tr>
+<tr><td>老李的反应</td><td>想加仓回本，又押了 10000</td></tr>
+<tr><td>第二次结果</td><td>又归零，账户剩 25000（腰斩）</td></tr>
+</tbody></table></div>
+<p>老李崩溃了。后来他反思：</p>
+<p><strong>「我方向判断其实没错（那股后来确实涨了），但我死在了仓位上。重仓虚值 Call，时间一过就归零，我连等到它涨的机会都没有。而且亏了之后报复性加仓，加速死亡。这不是技术问题，是仓位管理问题。」</strong></p>
+<p>从那以后，老李立下铁律：</p>
+<ul>
+<li>单笔权利金 ≤ 账户 1.5%</li>
+<li>期权总仓位 ≤ 25%</li>
+<li>亏了绝不加仓摊平</li>
+<li>仓位决策机械化，不让情绪插手</li>
+</ul>
+<p><strong>老李的笔记</strong>：「我花 25000 美元学到了期权最重要的课——仓位。如果早学这一课，我不会亏那么多。这一课的价值，远超 25000。」</p>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>单笔重仓</strong>：30%+ 押一笔，一次错重伤。正确做法：单笔 ≤ 2%。</li>
+<li><strong>总仓位过高</strong>：60%+ 在期权上，无缓冲。正确做法：总仓位 ≤ 25–30%。</li>
+<li><strong>摊平加仓</strong>：亏损加仓，越陷越深。正确做法：亏损绝不加仓。</li>
+<li><strong>报复性交易</strong>：亏了想一把回，加重仓。正确做法：亏损后减仓冷静。</li>
+<li><strong>「这次不一样」</strong>：每次例外都致命。正确做法：规则无例外。</li>
+<li><strong>不计算最坏情况</strong>：卖方按保证金而非风险算仓位。正确做法：按最坏亏损算（详见 5.4）。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ 为什么说仓位是亏损的「放大器」？</li>
+<li>☐ 重仓为什么必然爆仓？（概率角度）</li>
+<li>☐ 仓位管理的第一目标是什么？</li>
+<li>☐ 仓位管理的三大原则是什么？</li>
+<li>☐ 仓位管理最大的心理障碍有哪些？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇模块：<a href="strategy-cheatsheet.html" class="content-next-link" data-go="advanced:04-12">4.12 策略速查表</a></li>
+<li>下一篇：<a href="per-trade-risk-model.html" class="content-next-link" data-go="advanced:05-02">5.2 单笔风险模型：1–2% 法则</a></li>
+<li>相关：<a href="probabilistic-thinking.html" class="content-next-link" data-go="advanced:09-03">9.3 概率思维：期望值 &gt; 胜率</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="strategy-cheatsheet.html">← 4.12 策略速查表：一张表按「方向 × 波动率 × 时间」选策略</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="per-trade-risk-model.html">5.2 单笔风险模型：1–2% 法则的实战落地 →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/advanced/05-01">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script>window.__CF$cv$params={r:'a646f542a9a3191b',t:'MTc5NjM0NjkwNg==',u:'01a23e9e860874e1b0a12191b9f37793',ut:'jrzs1v.xUyFY2VmqkaOJTtznmuCyiiGRa.TEqVR7VFw-1796346906-1.2.1.1-YcnkQGRJonBTZfWFuEPhTX6fF3g6O1.fxlCRRkP8bvrITbQeVmEI7eS0IKWnxtT_TaJFWZztE6fvnWRmMV094Yel6NfAZNmeMeIbeHWJyHU',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f542a9a3191b',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

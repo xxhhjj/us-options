@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5.3 期权总仓位红线：建议不超过账户的 20–30%，为什么 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="5.3 期权总仓位红线：建议不超过账户的 20–30%，为什么。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/portfolio-risk-redlines.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="5.3 期权总仓位红线：建议不超过账户的 20–30%，为什么 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="5.3 期权总仓位红线：建议不超过账户的 20–30%，为什么。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/portfolio-risk-redlines.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="5.3 期权总仓位红线：建议不超过账户的 20–30%，为什么 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="5.3 期权总仓位红线：建议不超过账户的 20–30%，为什么。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"5.3 期权总仓位红线：建议不超过账户的 20–30%，为什么","description":"5.3 期权总仓位红线：建议不超过账户的 20–30%，为什么。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/portfolio-risk-redlines.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"5.3 期权总仓位红线：建议不超过账户的 20–30%，为什么","item":"https://lianyanshe.com/courses/us-options/portfolio-risk-redlines.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="5.3 期权总仓位红线：建议不超过账户的 20–30%，为什么" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 05-03 课</span>
+  </nav>
+  <h1>5.3 期权总仓位红线：建议不超过账户的 20–30%，为什么</h1>
+  <p class="lesson-lead">单笔仓位管住了还不够，总仓位也要有红线。期权总敞口建议 ≤ 账户 20–30%，剩下 70%+ 是现金缓冲。这不是浪费资金，是为黑天鹅、追加保证金、和突如其来的机会留「救命钱」。期权是高风险资产，满仓</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：仓位管理系统篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>单笔仓位管住了还不够，总仓位也要有红线。期权总敞口建议 ≤ 账户 20–30%，剩下 70%+ 是现金缓冲。这不是浪费资金，是为黑天鹅、追加保证金、和突如其来的机会留「救命钱」。期权是高风险资产，满仓期权 = 把命交给市场。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>账户资金分配饼图</td><td>期权/股票/现金的建议比例</td></tr>
+<tr><td>图 2</td><td>总仓位与爆仓风险曲线</td><td>越满仓风险越高</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 300" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="300" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">账户资金分配建议</text><path d="M260,160 L260,70 A90,90 0 0 1 312.90067270632255,232.81152949374527 Z" fill="#4a7c8c" stroke="#fdfaf2" stroke-width="2"/><path d="M260,160 L312.90067270632255,232.81152949374527 A90,90 0 0 1 170,160 Z" fill="#5a8c5a" stroke="#fdfaf2" stroke-width="2"/><path d="M260,160 L170,160 A90,90 0 0 1 232.18847050625473,74.40491353343619 Z" fill="#b8763a" stroke="#fdfaf2" stroke-width="2"/><path d="M260,160 L232.18847050625473,74.40491353343619 A90,90 0 0 1 260,70 Z" fill="#b85959" stroke="#fdfaf2" stroke-width="2"/><text x="420" y="100" fill="#2a2419" font-size="13">现金/防守 40%</text><text x="420" y="128" fill="#2a2419" font-size="13">核心持仓 35%</text><text x="420" y="156" fill="#2a2419" font-size="13">期权 20%</text><text x="420" y="184" fill="#2a2419" font-size="13">实验 5%</text>
+    </svg></div>
+  <figcaption class="lesson-chart-cap">期权/股票/现金的建议比例</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 300" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="300" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">仓位大小与爆仓风险</text>
+      <path d="M48.0,260.0 L58.8,259.9 L69.6,259.5 L80.4,259.0 L91.2,258.4 L102.0,257.6 L112.8,256.6 L123.6,255.6 L134.4,254.4 L145.2,253.0 L156.0,251.6 L166.8,250.0 L177.6,248.3 L188.4,246.5 L199.2,244.6 L210.0,242.5 L220.8,240.4 L231.6,238.1 L242.4,235.7 L253.2,233.2 L264.0,230.7 L274.8,228.0 L285.6,225.2 L296.4,222.3 L307.2,219.3 L318.0,216.2 L328.8,212.9 L339.6,209.6 L350.4,206.2 L361.2,202.7 L372.0,199.1 L382.8,195.4 L393.6,191.6 L404.4,187.7 L415.2,183.7 L426.0,179.6 L436.8,175.5 L447.6,171.2 L458.4,166.8 L469.2,162.4 L480.0,157.8 L490.8,153.2 L501.6,148.4 L512.4,143.6 L523.2,138.7 L534.0,133.7 L544.8,128.6 L555.6,123.4 L566.4,118.1 L577.2,112.8 L588.0,107.3 L598.8,101.8 L609.6,96.1 L620.4,90.4 L631.2,84.6 L642.0,78.7 L652.8,72.8 L663.6,66.7 L674.4,60.6 L685.2,54.3 L696.0,48.0 " fill="none" stroke="#b85959" stroke-width="2.6"/>
+      <text x="360" y="288" fill="#786747" font-size="10" text-anchor="middle">风险随变量上升（示意）</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">越满仓风险越高</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、为什么需要「总仓位」红线</h3>
+<p>5.2 讲了单笔风险（每笔 ≤ 2%）。但如果你同时开 20 笔，每笔 2%，总仓位就是 40%——单笔合规，总量依然危险。</p>
+<p><strong>总仓位红线</strong>解决的是「同时持有多笔时，整体暴露是否过大」的问题。</p>
+<p>期权市场的特点：</p>
+<ol>
+<li><strong>系统性波动</strong>：大盘一跌，所有多头期权一起亏</li>
+<li><strong>相关性高</strong>：你以为是分散，实际多笔高度相关</li>
+<li><strong>黑天鹅冲击</strong>：一次事件冲击所有持仓</li>
+<li><strong>追加保证金</strong>：卖方可能被要求追加，没现金就被强平</li>
+</ol>
+<p>所以，<strong>只管单笔不管总量，等于只防火不防洪。</strong></p>
+<h3>二、20–30% 红线的依据</h3>
+<p>为什么是 20–30%（不是 50% 或 10%）？</p>
+<h4>依据 ①：历史最大回撤的可承受性</h4>
+<p>期权组合在极端行情下，单日可能回撤 20–50%（如 2020 年 3 月、2022 年加息）。如果总仓位 30%，极端回撤 50% = 账户亏 15%。可承受。</p>
+<p>如果总仓位 80%，同样回撤 = 账户亏 40%。致命。</p>
+<h4>依据 ②：保证金缓冲</h4>
+<p>卖方策略需要保证金。如果保证金占用 80%，一次波动就可能触发追加，没有缓冲就被强平。<strong>留 70% 现金 = 留足保证金缓冲。</strong></p>
+<h4>依据 ③：机会储备</h4>
+<p>市场总有新机会。满仓后遇到更好的机会，要么错过，要么割肉换仓——都很被动。<strong>现金是「机会的期权」</strong>，留着随时能用。</p>
+<h3>三、账户资金的建议分配</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>资金类别</th><th>建议比例</th><th>用途</th></tr></thead><tbody>
+<tr><td><strong>现金缓冲</strong></td><td>50–70%</td><td>保证金、追加、新机会、应急</td></tr>
+<tr><td><strong>期权持仓</strong></td><td>20–30%</td><td>期权权利金 + 卖方保证金</td></tr>
+<tr><td><strong>股票持仓</strong>（可选）</td><td>0–20%</td><td>长期持股、Covered Call 标的</td></tr>
+</tbody></table></div>
+<p><strong>关键</strong>：现金比例 ≥ 50%。这不是「资金闲置」，而是「风险准备金」。</p>
+<h3>四、不同策略类型的总仓位控制</h3>
+<h4>买方为主（Long Call/Put/Straddle）</h4>
+<ul>
+<li>总权利金支出 ≤ 账户 15–20%</li>
+<li>因为买方可能全部归零，总量不能大</li>
+<li>即使每笔 2%，同时持仓不超过 8–10 笔</li>
+</ul>
+<h4>卖方为主（CSP/Covered Call/Iron Condor）</h4>
+<ul>
+<li>卖方保证金占用 ≤ 账户 30%</li>
+<li>注意：保证金占用 ≠ 风险，但保证金满 = 无缓冲</li>
+<li>严格计算「最坏情况总亏损」</li>
+</ul>
+<h4>混合</h4>
+<ul>
+<li>买方 + 卖方总敞口 ≤ 30%</li>
+<li>卖方保证金 + 买方权利金合计控制</li>
+</ul>
+<h3>五、相关性：分散不等于减风险</h3>
+<p>很多散户以为「我开了 10 笔不同股票，分散了」。但期权市场的相关性很高：</p>
+<ul>
+<li>大盘下跌时，80% 的股票跟跌</li>
+<li>你的 10 个多头期权，可能 8 个同时亏</li>
+<li>「分散」在系统性风险面前失效</li>
+</ul>
+<p><strong>真正有效的分散</strong>：</p>
+<ul>
+<li>方向分散（多空对冲）</li>
+<li>策略分散（买方 + 卖方 + 中性）</li>
+<li>时间分散（不同到期日）</li>
+<li>标的分散（不同行业/板块）</li>
+</ul>
+<p>而不是「10 个同方向的买单」。</p>
+<h3>六、总仓位超标的危险信号</h3>
+<p>如果你出现以下情况，说明总仓位可能超标：</p>
+<ol>
+<li><strong>保证金占用 &gt; 50%</strong>：缓冲不足</li>
+<li><strong>单日账户波动 &gt; 5%</strong>：暴露过大</li>
+<li><strong>晚上睡不着</strong>：心理信号，仓位超承受力</li>
+<li><strong>无法开新仓（没资金）</strong>：满仓</li>
+<li><strong>一个标的占总仓位 &gt; 30%</strong>：集中风险</li>
+</ol>
+<p><strong>遇到这些信号，立刻减仓。</strong></p>
+<h3>七、动态调整总仓位</h3>
+<p>总仓位不是固定 25%，要根据市场状态动态调整：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>市场状态</th><th>总仓位建议</th><th>理由</th></tr></thead><tbody>
+<tr><td>牛市、低波动</td><td>25–30%</td><td>机会多，可适度</td></tr>
+<tr><td>震荡市</td><td>20–25%</td><td>中性</td></tr>
+<tr><td>高波动/恐慌期</td><td>10–15%</td><td>风险大，降仓</td></tr>
+<tr><td>财报季</td><td>&lt; 15%</td><td>跳空风险（详见模块七）</td></tr>
+<tr><td>亏损期（连亏 3 次）</td><td>降到 10%</td><td>保护心态</td></tr>
+</tbody></table></div>
+<p><strong>核心心法</strong>：<strong>不确定时降仓，确定时也别满仓。</strong> 永远留余地。</p>
+<hr>
+<h3>老李案例</h3>
+<p>老李经历过一次「总仓位超标」的教训：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody>
+<tr><td>账户</td><td>50000</td></tr>
+<tr><td>老李的操作</td><td>同时开了 8 笔买方 + 3 笔卖方，总敞口 38000（76%）</td></tr>
+<tr><td>事件</td><td>某周市场恐慌，大盘跌 5%</td></tr>
+<tr><td>结果</td><td>8 笔买方集体被 IV 升 + Theta 双杀，3 笔卖方方向错，<strong>单周亏 9000（18%）</strong></td></tr>
+<tr><td>老李的反应</td><td>想加仓反扑，但保证金已满，无法操作，只能眼睁睁看亏损扩大</td></tr>
+</tbody></table></div>
+<p><strong>老李的复盘</strong>：「我以为分散了（11 笔不同股票），但其实全是多头，一次系统性下跌全军覆没。更糟的是满仓后无法调仓，连止损的灵活性都没有。从此我把总仓位严格控在 25%，留 75% 现金。哪怕少赚，也要有调仓的余地。」</p>
+<p><strong>老李现在的资金分配</strong>：</p>
+<ul>
+<li>现金 70%（35000）：保证金 + 缓冲 + 机会</li>
+<li>期权 25%（12500）：买方权利金 + 卖方保证金</li>
+<li>股票 5%（2500）：长期持股</li>
+</ul>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>只管单笔不管总量</strong>：8 笔每笔 2% = 16% 单笔合规但总量危险（若高相关）。正确做法：总仓位 ≤ 30%。</li>
+<li><strong>满仓期权</strong>：无缓冲，一次波动致命。正确做法：留 50%+ 现金。</li>
+<li><strong>假分散</strong>：10 笔同方向 ≠ 分散。正确做法：方向/策略/标的真分散。</li>
+<li><strong>保证金占用过高</strong>：卖方保证金 80%，无法追加。正确做法：保证金 ≤ 30%。</li>
+<li><strong>不动态调整</strong>：恐慌期还满仓。正确做法：高波动期降仓。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ 期权总仓位的红线是多少？为什么？</li>
+<li>☐ 账户资金的建议分配比例是什么？</li>
+<li>☐ 为什么「10 笔同方向」不等于分散？</li>
+<li>☐ 总仓位超标的危险信号有哪些？</li>
+<li>☐ 不同市场状态下总仓位如何调整？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="per-trade-risk-model.html" class="content-next-link" data-go="advanced:05-02">5.2 单笔风险模型</a></li>
+<li>下一篇：<a href="long-vs-short-position-sizing.html" class="content-next-link" data-go="advanced:05-04">5.4 买方 vs 卖方仓位逻辑差异</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="per-trade-risk-model.html">← 5.2 单笔风险模型：1–2% 法则的实战落地</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="long-vs-short-position-sizing.html">5.4 买方 vs 卖方的仓位逻辑差异（卖方要按「最坏情况」算） →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/advanced/05-03">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>window.__CF$cv$params={r:'a646f5241e049972',t:'MTc5NjM0NjkwMQ==',u:'01a23e9e72c776b1b7ca321c68533526',ut:'l5hkCqcb1rOwtKTjhE4iHhv0yT8UeRTevfgM8lXwV5g-1796346901-1.2.1.1-r0gh2HuU919ymla.W2vPWhLbU7UCLke1UMYtdl_IgKtIA2OsUcfq35HkcHD9J2NDlLW7QzR8vGNiajOBtmsfRS9kiX8xnZHohuXQ.RFfBOg',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f5241e049972',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>

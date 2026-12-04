@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3.2 Gamma：Delta 的加速度，也是爆炸与爆仓的源头 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="3.2 Gamma：Delta 的加速度，也是爆炸与爆仓的源头。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/gamma-greek.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="3.2 Gamma：Delta 的加速度，也是爆炸与爆仓的源头 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="3.2 Gamma：Delta 的加速度，也是爆炸与爆仓的源头。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/gamma-greek.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="3.2 Gamma：Delta 的加速度，也是爆炸与爆仓的源头 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="3.2 Gamma：Delta 的加速度，也是爆炸与爆仓的源头。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"3.2 Gamma：Delta 的加速度，也是爆炸与爆仓的源头","description":"3.2 Gamma：Delta 的加速度，也是爆炸与爆仓的源头。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/gamma-greek.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"3.2 Gamma：Delta 的加速度，也是爆炸与爆仓的源头","item":"https://lianyanshe.com/courses/us-options/gamma-greek.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="3.2 Gamma：Delta 的加速度，也是爆炸与爆仓的源头" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 03-02 课</span>
+  </nav>
+  <h1>3.2 Gamma：Delta 的加速度，也是爆炸与爆仓的源头</h1>
+  <p class="lesson-lead">Gamma 是 Delta 的变化率——衡量「Delta 自己变化得多快」。Gamma 在平值期权最大，是期权「突然爆发」和卖方「突然爆仓」的根源。Gamma Squeeze（伽马挤压）能让股价在短时</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：Greeks 希腊字母篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>Gamma 是 Delta 的变化率——衡量「Delta 自己变化得多快」。Gamma 在平值期权最大，是期权「突然爆发」和卖方「突然爆仓」的根源。Gamma Squeeze（伽马挤压）能让股价在短时间翻倍，也能让裸卖方一夜归零。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>Gamma 随行权价变化的曲线</td><td>平值处驼峰最高</td></tr>
+<tr><td>图 2</td><td>Gamma 随到期时间变化</td><td>临近到期 Gamma 暴增</td></tr>
+<tr><td>图 3</td><td>Gamma Squeeze 示意</td><td>做市商被迫买入推高股价</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 320" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="320" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Gamma 曲线（ATM 最大）</text>
+      <line x1="56" y1="280" x2="696" y2="280" stroke="#e8dcc4"/>
+      <line x1="56" y1="48" x2="56" y2="280" stroke="#e8dcc4"/>
+      <path d="M56.0,257.7 L64.0,254.1 L72.0,250.2 L80.0,245.9 L88.0,241.2 L96.0,236.1 L104.0,230.6 L112.0,224.8 L120.0,218.6 L128.0,212.1 L136.0,205.3 L144.0,198.2 L152.0,190.9 L160.0,183.5 L168.0,175.8 L176.0,168.1 L184.0,160.3 L192.0,152.6 L200.0,144.9 L208.0,137.3 L216.0,129.9 L224.0,122.8 L232.0,115.9 L240.0,109.4 L248.0,103.2 L256.0,97.4 L264.0,92.1 L272.0,87.3 L280.0,83.1 L288.0,79.3 L296.0,76.2 L304.0,73.6 L312.0,71.6 L320.0,70.2 L328.0,69.3 L336.0,69.1 L344.0,69.4 L352.0,70.3 L360.0,71.7 L368.0,73.6 L376.0,76.0 L384.0,78.9 L392.0,82.2 L400.0,85.8 L408.0,89.9 L416.0,94.2 L424.0,98.9 L432.0,103.8 L440.0,108.9 L448.0,114.2 L456.0,119.7 L464.0,125.2 L472.0,130.9 L480.0,136.6 L488.0,142.4 L496.0,148.1 L504.0,153.8 L512.0,159.5 L520.0,165.2 L528.0,170.7 L536.0,176.1 L544.0,181.4 L552.0,186.6 L560.0,191.7 L568.0,196.6 L576.0,201.3 L584.0,205.9 L592.0,210.3 L600.0,214.5 L608.0,218.5 L616.0,222.4 L624.0,226.1 L632.0,229.6 L640.0,233.0 L648.0,236.2 L656.0,239.2 L664.0,242.0 L672.0,244.7 L680.0,247.3 L688.0,249.6 L696.0,251.9" fill="none" stroke="#b8763a" stroke-width="2.6"/>
+      <text x="360" y="310" fill="#786747" font-size="10" text-anchor="middle">标的价格 →</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">平值处驼峰最高</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 220" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="220" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#b8763a"/></marker></defs>
+      <text x="360" y="32" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Gamma Squeeze 示意</text>
+        <rect x="40" y="80" width="118" height="60" rx="8" fill="#f5efe1" stroke="#d6c9aa"/>
+        <text x="99" y="105" fill="#2a2419" font-size="11" text-anchor="middle" font-family="system-ui,sans-serif">大量买 Call</text>
+        <path d="M162,110 L160,110" stroke="#b8763a" stroke-width="2" marker-end="url(#arr)"/>
+      
+        <rect x="168" y="80" width="118" height="60" rx="8" fill="#f5efe1" stroke="#d6c9aa"/>
+        <text x="227" y="105" fill="#2a2419" font-size="11" text-anchor="middle" font-family="system-ui,sans-serif">做市商对冲买现货</text>
+        <path d="M290,110 L288,110" stroke="#b8763a" stroke-width="2" marker-end="url(#arr)"/>
+      
+        <rect x="296" y="80" width="118" height="60" rx="8" fill="#f5efe1" stroke="#d6c9aa"/>
+        <text x="355" y="105" fill="#2a2419" font-size="11" text-anchor="middle" font-family="system-ui,sans-serif">股价被推高</text>
+        <path d="M418,110 L416,110" stroke="#b8763a" stroke-width="2" marker-end="url(#arr)"/>
+      
+        <rect x="424" y="80" width="118" height="60" rx="8" fill="#f5efe1" stroke="#d6c9aa"/>
+        <text x="483" y="105" fill="#2a2419" font-size="11" text-anchor="middle" font-family="system-ui,sans-serif">更多 Call 买入</text>
+        <path d="M546,110 L544,110" stroke="#b8763a" stroke-width="2" marker-end="url(#arr)"/>
+      
+        <rect x="552" y="80" width="118" height="60" rx="8" fill="#f5efe1" stroke="#d6c9aa"/>
+        <text x="611" y="105" fill="#2a2419" font-size="11" text-anchor="middle" font-family="system-ui,sans-serif">螺旋加速</text>
+        
+      
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">临近到期 Gamma 暴增</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、为什么需要 Gamma</h3>
+<p>上一节我们讲了 Delta——标的涨 1 美元，期权变多少。但有个问题：<strong>Delta 自己也是变的</strong>。</p>
+<p>举例：一张平值 Call，Delta = 0.5。</p>
+<ul>
+<li>标的涨 1 美元：Delta 可能从 0.5 升到 0.55（变得更实值）</li>
+<li>标的跌 1 美元：Delta 可能从 0.5 降到 0.45（变得更虚值）</li>
+</ul>
+<p><strong>Delta 的这种变化速度，就是 Gamma。</strong></p>
+<p><strong>Gamma = 标的价格变动 1 美元时，Delta 变动多少。</strong></p>
+<ul>
+<li>一张 Gamma = 0.05 的 Call：标的涨 1 美元，Delta 增加 0.05</li>
+<li>一张 Gamma = 0.10 的 Call：标的涨 1 美元，Delta 增加 0.10</li>
+</ul>
+<p><strong>Gamma 是「Delta 的加速度」</strong>——就像速度（Delta）和加速度（Gamma）的物理关系。</p>
+<h3>二、Gamma 的核心特征</h3>
+<h4>特征 ①：买方 Gamma 为正，卖方 Gamma 为负</h4>
+<ul>
+<li><strong>买方（Long）</strong>：Gamma 为正。标的涨，Delta 升（涨得更快）；标的跌，Delta 降（跌得变慢）。<strong>对买方有利</strong>——赚的时候加速赚，亏的时候减速亏。</li>
+<li><strong>卖方（Short）</strong>：Gamma 为负。标的涨，卖 Call 的 Delta 越来越负（亏得加速）；标的跌，卖 Put 的 Delta 越来越正（亏得加速）。<strong>对卖方不利</strong>——亏的时候加速亏。</li>
+</ul>
+<p><strong>这就是为什么卖方怕 Gamma</strong>：方向错了，亏损会自我加速，像滚雪球。</p>
+<h4>特征 ②：平值期权 Gamma 最大</h4>
+<p>把不同行权价的 Gamma 画出来，是一个<strong>以平值为顶点的驼峰</strong>：</p>
+<pre class="lesson-code"><code>Gamma
+ │        ●●●
+ │      ●     ●
+ │    ●         ●
+ │   ●           ●
+ │  ●             ●
+ │ ●               ●
+ └──────────────────→ 行权价
+    深虚  平值  深实</code></pre>
+<p><strong>为什么平值 Gamma 最大</strong>：平值期权的「命运」最不确定——标的稍微一动，它就从虚值变实值（或反之），Delta 变化最剧烈。深度实值/虚值的 Delta 已经接近极值（1 或 0），变化空间小。</p>
+<p><strong>实战含义</strong>：</p>
+<ul>
+<li>买平值期权 = 买最大的 Gamma = 最大的「爆发力」（行情来了涨得最快）</li>
+<li>卖平值期权 = 承担最大的 Gamma 风险 = 最大的「爆仓风险」（方向错了亏得最快）</li>
+</ul>
+<h4>特征 ③：临近到期 Gamma 暴增</h4>
+<p>这是 Gamma 最危险的一面：<strong>离到期越近，平值期权的 Gamma 越大，趋向无穷。</strong></p>
+<p>直觉理解：到期前一天，平值期权还在「实值/虚值」之间摇摆，标的动 0.1 美元可能决定它值 0 还是值几美元，所以 Delta 变化极其剧烈。</p>
+<p><strong>实战含义</strong>：</p>
+<ul>
+<li><strong>卖方最怕末日期权</strong>：临近到期的平值期权，Gamma 极大，一旦方向走错，亏损瞬间失控</li>
+<li><strong>Gamma 风险在最后几天最集中</strong>：很多卖方在到期前 1 周就平仓，避开「末日 Gamma」</li>
+</ul>
+<h3>三、Gamma 对买方：爆炸的引擎</h3>
+<p>对买方来说，正 Gamma 是「免费的杠杆」——</p>
+<p>假设你买了一张平值 Call，Delta = 0.5，Gamma = 0.10：</p>
+<ul>
+<li>标的涨 1 美元：Delta 从 0.5 → 0.6，你的期权涨了 0.5（按 0.5 Delta 算）</li>
+<li>标的再涨 1 美元：Delta 从 0.6 → 0.7，你的期权涨了 0.6</li>
+<li>标的再涨 1 美元：Delta 从 0.7 → 0.8，你的期权涨了 0.7</li>
+</ul>
+<p><strong>看到了吗？越涨，每涨 1 美元赚得越多</strong>。这就是 Gamma 的「加速效应」，也是期权在突破行权价后「突然爆发」的数学原因。</p>
+<p>这就是为什么<strong>「买方喜欢 Gamma」</strong>——赚的时候加速度赚，是复利式的快感。</p>
+<h3>四、Gamma 对卖方：爆仓的引信</h3>
+<p>对卖方来说，负 Gamma 是「失控的加速」——</p>
+<p>假设你卖了一张平值 Call，Delta = -0.5，Gamma = -0.10（裸卖）：</p>
+<ul>
+<li>标的涨 1 美元：Delta 从 -0.5 → -0.6，你亏 0.5</li>
+<li>标的再涨 1 美元：Delta 从 -0.6 → -0.7，你亏 0.6</li>
+<li>标的再涨 1 美元：Delta 从 -0.7 → -0.8，你亏 0.7</li>
+</ul>
+<p><strong>越亏，每涨 1 美元亏得越多</strong>。如果标的大涨（如财报利好、Gamma Squeeze），卖方的亏损会指数级放大，来不及止损就被强平。</p>
+<p><strong>这就是为什么裸卖 Call 是期权世界最危险的操作</strong>——Gamma 会让你的亏损自我加速，没有上限。</p>
+<h3>五、Gamma Squeeze（伽马挤压）：实战中的核弹</h3>
+<p><strong>Gamma Squeeze</strong> 是一种由期权市场反噬现货市场的现象，常见于散户狂热追捧某只股票时：</p>
+<p>机制：</p>
+<ol>
+<li>散户大量买入虚值 Call（如 GME、<a href="https://lianyanshe.com/stockanalysis/?ticker=TSLA">TSLA</a>、<a href="https://lianyanshe.com/stockanalysis/?ticker=NVDA">NVDA</a>）</li>
+<li>卖 Call 的做市商持有负 Gamma（空头 Call）</li>
+<li>股价上涨 → 做 Call 变实值，做市商 Delta 暴增（负得更多）</li>
+<li>做 Delta 中性的做市商被迫<strong>买入股票</strong>对冲</li>
+<li>买入推高股价 → Call 更实值 → 做市商被迫买更多 → 螺旋上升</li>
+</ol>
+<p><strong>经典案例</strong>：</p>
+<ul>
+<li>2021 年 GME 事件：散户狂买 Call，做市商被迫买入，股价几周内从 20 涨到 480</li>
+<li>TSLA、NVDA 在大涨期间都出现过 Gamma Squeeze 效应</li>
+</ul>
+<p><strong>对卖方的警示</strong>：在 Gamma Squeeze 中，裸卖 Call 的可能瞬间爆仓。这就是为什么模块六反复强调「<strong>裸卖 Call = 找死</strong>」。</p>
+<h3>六、Gamma 的实战应用</h3>
+<h4>应用 ①：选合约时考虑 Gamma</h4>
+<div class="lesson-table-wrap"><table><thead><tr><th>你的策略</th><th>Gamma 考量</th></tr></thead><tbody>
+<tr><td>买方博爆发</td><td>选平值（Gamma 大），行情来了加速赚</td></tr>
+<tr><td>买方求稳健</td><td>选实值（Gamma 小），Delta 稳定</td></tr>
+<tr><td>卖方收租</td><td>选虚值（Gamma 小），方向风险可控</td></tr>
+<tr><td>卖方避开末日</td><td>到期前 1 周平仓，避开 Gamma 暴增</td></tr>
+</tbody></table></div>
+<h4>应用 ②：管理 Gamma 风险</h4>
+<p>卖方尤其要管理 Gamma：</p>
+<ul>
+<li><strong>不要在单一行权价上卖太多</strong>：Gamma 集中风险</li>
+<li><strong>临近到期降仓</strong>：最后 1–2 周 Gamma 暴增，减仓避险</li>
+<li><strong>做价差而非裸卖</strong>：价差策略通过买入另一腿，对冲掉部分 Gamma</li>
+</ul>
+<h4>应用 ③：识别 Gamma Squeeze 机会与陷阱</h4>
+<ul>
+<li>看到某股 Call Volume 异常暴增（散户狂买），警惕 Gamma Squeeze</li>
+<li>此时<strong>做多</strong>（买 Call 或买股票）可能吃到 Squeeze 红利</li>
+<li>此时<strong>裸卖 Call</strong> 极度危险，可能被 Squeeze 碾压</li>
+</ul>
+<hr>
+<h3>老李案例</h3>
+<p>老李差点在 Gamma Squeeze 中爆仓：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody>
+<tr><td>标的</td><td>某热门股，现价 100</td></tr>
+<tr><td>老李操作</td><td>裸卖 1 张 110C（30 天），Delta = -0.35，Gamma = -0.05</td></tr>
+<tr><td>收到的权利金</td><td>200 美元</td></tr>
+<tr><td>事件</td><td>散户狂买 Call，触发 Gamma Squeeze，股价 3 天涨到 145</td></tr>
+</tbody></table></div>
+<p>老李的噩梦：</p>
+<ul>
+<li>Day 1：股价 110，Delta 变 -0.50（亏 500）</li>
+<li>Day 2：股价 125，Delta 变 -0.75（亏 1500）</li>
+<li>Day 3：股价 145，Delta 接近 -0.95（亏 3500）</li>
+</ul>
+<p><strong>老李收了 200 美元权利金，亏了 3500 美元</strong>，是权利金的 17 倍。他连夜平仓认赔，险些被强平。</p>
+<p><strong>老李的复盘</strong>：「我以前以为卖 Call 最多亏权利金那点钱（错，那是买方），现在才知道<strong>卖方的亏损没有上限，而且 Gamma 会让它加速</strong>。一次 Gamma Squeeze 就能要了我的命。」</p>
+<p>从此老李立下铁律：</p>
+<ol>
+<li><strong>永不裸卖 Call</strong>（改用 Covered Call 或 Bull Call Spread）</li>
+<li><strong>卖方到期前 2 周必须减仓</strong>（避开末日 Gamma）</li>
+<li><strong>关注 Call Volume 异常</strong>（识别 Squeeze 风险）</li>
+</ol>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>裸卖平值 Call</strong>：Gamma 最大 + 风险无限，是最危险的组合。正确做法：永远不裸卖 Call。</li>
+<li><strong>持有卖方头寸到最后一天</strong>：末日 Gamma 暴增，方向一错瞬间失控。正确做法：到期前 1–2 周减仓。</li>
+<li><strong>忽视 Gamma Squeeze 信号</strong>：在 Squeeze 中裸卖 Call 被碾压。正确做法：Call Volume 异常时警惕。</li>
+<li><strong>以为卖方风险固定</strong>：卖方风险随股价变化（Gamma），不像买方封顶。正确做法：动态监控卖方 Delta 和 Gamma。</li>
+<li><strong>买方错过 Gamma 优势</strong>：选太虚值的合约，Gamma 小，爆发力不足。正确做法：博爆发选平值附近。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ Gamma 衡量什么？它和 Delta 是什么关系？</li>
+<li>☐ 为什么平值期权 Gamma 最大？</li>
+<li>☐ 买方和卖方的 Gamma 符号分别是？为什么对卖方不利？</li>
+<li>☐ 临近到期时，平值期权的 Gamma 会怎么变化？</li>
+<li>☐ Gamma Squeeze 是怎么形成的？对裸卖 Call 意味着什么？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="delta-greek.html" class="content-next-link" data-go="beginner:03-01">3.1 Delta</a></li>
+<li>下一篇：<a href="theta-greek.html" class="content-next-link" data-go="beginner:03-03">3.3 Theta：每天开盘先扣钱</a></li>
+<li>相关：<a href="unlimited-risk-for-sellers.html" class="content-next-link" data-go="advanced:06-03">6.3 卖方的无限风险与保护机制</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="delta-greek.html">← 3.1 Delta：方向 + 到期实值概率 + 对冲比率（一身三职）</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="theta-greek.html">3.3 Theta：每天开盘就先扣你的钱 →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/beginner/03-02">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script>window.__CF$cv$params={r:'a646f4400ac583d5',t:'MTc5NjM0Njg2NA==',u:'01a23e9de43c7397acce33f6463425f9',ut:'t7tTTXCLPpJNU3M4ar4vKefXNOWElOU3XC6lN1BdX2o-1796346864-1.2.1.1-UIIl_RDdV4Z8j2JOfxSvTJj4iUEOsaO603SnugXfNMJ5r3jmYB.1K.YQDlJEbwcCUqcarQd1SiZxpe0RNmOKbE.Snvl7RngOyVdvtlGtGQQ',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f4400ac583d5',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

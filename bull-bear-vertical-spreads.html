@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4.4 牛市 / 熊市价差（Bull/Bear Call &amp; Put Spread） | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="4.4 牛市 / 熊市价差（Bull/Bear Call &amp; Put Spread）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/bull-bear-vertical-spreads.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="4.4 牛市 / 熊市价差（Bull/Bear Call &amp; Put Spread） | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="4.4 牛市 / 熊市价差（Bull/Bear Call &amp; Put Spread）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/bull-bear-vertical-spreads.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="4.4 牛市 / 熊市价差（Bull/Bear Call &amp; Put Spread） | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="4.4 牛市 / 熊市价差（Bull/Bear Call &amp; Put Spread）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"4.4 牛市 / 熊市价差（Bull/Bear Call & Put Spread）","description":"4.4 牛市 / 熊市价差（Bull/Bear Call & Put Spread）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/bull-bear-vertical-spreads.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"4.4 牛市 / 熊市价差（Bull/Bear Call & Put Spread）","item":"https://lianyanshe.com/courses/us-options/bull-bear-vertical-spreads.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="4.4 牛市 / 熊市价差（Bull/Bear Call &amp; Put Spread）" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 04-04 课</span>
+  </nav>
+  <h1>4.4 牛市 / 熊市价差（Bull/Bear Call &amp; Put Spread）</h1>
+  <p class="lesson-lead">价差策略 = 买一条腿 + 卖一条腿，用卖出的权利金补贴买入的成本。它把单腿买方的「无限亏损/封顶收益」改造成「亏损封顶 + 收益也封顶」，是用更低成本、更小风险表达方向判断的标准化武器。</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：交易策略大全篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>价差策略 = 买一条腿 + 卖一条腿，用卖出的权利金补贴买入的成本。它把单腿买方的「无限亏损/封顶收益」改造成「亏损封顶 + 收益也封顶」，是用更低成本、更小风险表达方向判断的标准化武器。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>Bull Call Spread 收益图</td><td>收益亏损双封顶</td></tr>
+<tr><td>图 2</td><td>Bear Put Spread 收益图</td><td>镜像</td></tr>
+<tr><td>图 3</td><td>四种垂直价差对比表</td><td>牛/熊 × Call/Put</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 340" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="340" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Bull Call Spread</text>
+      
+      <line x1="56" y1="174" x2="696" y2="174" stroke="#8a7958" stroke-width="1.2"/>
+      <line x1="56" y1="48" x2="56" y2="300" stroke="#e8dcc4" stroke-width="1"/>
+      <text x="696" y="168" fill="#786747" font-size="10" text-anchor="end">标的价格 →</text>
+      <text x="60" y="60" fill="#786747" font-size="10">盈亏</text>
+    
+      <path d="M56.0,215.1 L62.4,215.1 L68.8,215.1 L75.2,215.1 L81.6,215.1 L88.0,215.1 L94.4,215.1 L100.8,215.1 L107.2,215.1 L113.6,215.1 L120.0,215.1 L126.4,215.1 L132.8,215.1 L139.2,215.1 L145.6,215.1 L152.0,215.1 L158.4,215.1 L164.8,215.1 L171.2,215.1 L177.6,215.1 L184.0,215.1 L190.4,215.1 L196.8,215.1 L203.2,215.1 L209.6,215.1 L216.0,215.1 L222.4,215.1 L228.8,215.1 L235.2,215.1 L241.6,215.1 L248.0,215.1 L254.4,215.1 L260.8,215.1 L267.2,215.1 L273.6,215.1 L280.0,215.1 L286.4,215.1 L292.8,215.1 L299.2,215.1 L305.6,215.1 L312.0,215.1 L318.4,215.1 L324.8,212.3 L331.2,204.1 L337.6,195.9 L344.0,187.7 L350.4,179.5 L356.8,171.3 L363.2,163.0 L369.6,154.8 L376.0,146.6 L382.4,138.4 L388.8,130.2 L395.2,122.0 L401.6,113.7 L408.0,105.5 L414.4,97.3 L420.8,89.1 L427.2,80.9 L433.6,78.1 L440.0,78.1 L446.4,78.1 L452.8,78.1 L459.2,78.1 L465.6,78.1 L472.0,78.1 L478.4,78.1 L484.8,78.1 L491.2,78.1 L497.6,78.1 L504.0,78.1 L510.4,78.1 L516.8,78.1 L523.2,78.1 L529.6,78.1 L536.0,78.1 L542.4,78.1 L548.8,78.1 L555.2,78.1 L561.6,78.1 L568.0,78.1 L574.4,78.1 L580.8,78.1 L587.2,78.1 L593.6,78.1 L600.0,78.1 L606.4,78.1 L612.8,78.1 L619.2,78.1 L625.6,78.1 L632.0,78.1 L638.4,78.1 L644.8,78.1 L651.2,78.1 L657.6,78.1 L664.0,78.1 L670.4,78.1 L676.8,78.1 L683.2,78.1 L689.6,78.1 L696.0,78.1" fill="none" stroke="#b8763a" stroke-width="2.8"/>
+      <line x1="376" y1="48" x2="376" y2="300" stroke="#4a7c8c" stroke-dasharray="3,3"/>
+      <text x="376" y="316" fill="#4a7c8c" font-size="11" text-anchor="middle">现价 100</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">收益亏损双封顶</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 340" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="340" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Bear Put Spread</text>
+      
+      <line x1="56" y1="174" x2="696" y2="174" stroke="#8a7958" stroke-width="1.2"/>
+      <line x1="56" y1="48" x2="56" y2="300" stroke="#e8dcc4" stroke-width="1"/>
+      <text x="696" y="168" fill="#786747" font-size="10" text-anchor="end">标的价格 →</text>
+      <text x="60" y="60" fill="#786747" font-size="10">盈亏</text>
+    
+      <path d="M56.0,78.1 L62.4,78.1 L68.8,78.1 L75.2,78.1 L81.6,78.1 L88.0,78.1 L94.4,78.1 L100.8,78.1 L107.2,78.1 L113.6,78.1 L120.0,78.1 L126.4,78.1 L132.8,78.1 L139.2,78.1 L145.6,78.1 L152.0,78.1 L158.4,78.1 L164.8,78.1 L171.2,78.1 L177.6,78.1 L184.0,78.1 L190.4,78.1 L196.8,78.1 L203.2,78.1 L209.6,78.1 L216.0,78.1 L222.4,78.1 L228.8,78.1 L235.2,78.1 L241.6,78.1 L248.0,78.1 L254.4,78.1 L260.8,78.1 L267.2,78.1 L273.6,78.1 L280.0,78.1 L286.4,78.1 L292.8,78.1 L299.2,78.1 L305.6,78.1 L312.0,78.1 L318.4,78.1 L324.8,80.9 L331.2,89.1 L337.6,97.3 L344.0,105.5 L350.4,113.7 L356.8,122.0 L363.2,130.2 L369.6,138.4 L376.0,146.6 L382.4,154.8 L388.8,163.0 L395.2,171.3 L401.6,179.5 L408.0,187.7 L414.4,195.9 L420.8,204.1 L427.2,212.3 L433.6,215.1 L440.0,215.1 L446.4,215.1 L452.8,215.1 L459.2,215.1 L465.6,215.1 L472.0,215.1 L478.4,215.1 L484.8,215.1 L491.2,215.1 L497.6,215.1 L504.0,215.1 L510.4,215.1 L516.8,215.1 L523.2,215.1 L529.6,215.1 L536.0,215.1 L542.4,215.1 L548.8,215.1 L555.2,215.1 L561.6,215.1 L568.0,215.1 L574.4,215.1 L580.8,215.1 L587.2,215.1 L593.6,215.1 L600.0,215.1 L606.4,215.1 L612.8,215.1 L619.2,215.1 L625.6,215.1 L632.0,215.1 L638.4,215.1 L644.8,215.1 L651.2,215.1 L657.6,215.1 L664.0,215.1 L670.4,215.1 L676.8,215.1 L683.2,215.1 L689.6,215.1 L696.0,215.1" fill="none" stroke="#b8763a" stroke-width="2.8"/>
+      <line x1="376" y1="48" x2="376" y2="300" stroke="#4a7c8c" stroke-dasharray="3,3"/>
+      <text x="376" y="316" fill="#4a7c8c" font-size="11" text-anchor="middle">现价 100</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">镜像</figcaption>
+</figure>
+<hr>
+<h2>一、什么是价差策略</h2>
+<p><strong>价差（Spread）= 同时买入和卖出同类型期权（都 Call 或都 Put），但行权价或到期日不同。</strong></p>
+<p>本篇讲<strong>垂直价差（Vertical Spread）</strong>——行权价不同、到期日相同。</p>
+<p>价差的核心价值：</p>
+<ol>
+<li><strong>降低成本</strong>：卖出腿的权利金补贴买入腿</li>
+<li><strong>封顶风险</strong>：最大亏损和最大收益都已知</li>
+<li><strong>降低 Greeks 敞口</strong>：Theta、Vega 部分对冲</li>
+</ol>
+<hr>
+<h2>二、四种垂直价差总览</h2>
+<div class="lesson-table-wrap"><table><thead><tr><th>策略</th><th>结构</th><th>方向</th><th>净支出/收入</th></tr></thead><tbody>
+<tr><td><strong>Bull Call Spread</strong></td><td>买低 Call + 卖高 Call</td><td>看多</td><td>净支出（Debit）</td></tr>
+<tr><td><strong>Bear Put Spread</strong></td><td>买高 Put + 卖低 Put</td><td>看空</td><td>净支出（Debit）</td></tr>
+<tr><td><strong>Bull Put Spread</strong></td><td>卖低 Put + 买高 Put</td><td>看多</td><td>净收入（Credit）</td></tr>
+<tr><td><strong>Bear Call Spread</strong></td><td>卖低 Call + 买高 Call</td><td>看空</td><td>净收入（Credit）</td></tr>
+</tbody></table></div>
+<p><strong>记忆</strong>：</p>
+<ul>
+<li>「Bull」= 看多，「Bear」= 看空</li>
+<li>「Call 价差」和「Put 价差」只是构造方式不同，方向可以一样</li>
+<li>Bull Call 和 Bull Put 都看多（一个净支出一个净收入）</li>
+</ul>
+<hr>
+<h2>三、Bull Call Spread（牛市看涨价差）详解</h2>
+<h3>结构</h3>
+<ul>
+<li><strong>买入</strong>：行权价较低的 Call（如 100C）</li>
+<li><strong>卖出</strong>：行权价较高的 Call（如 110C），同行权日</li>
+<li><strong>净支出</strong>：买入权利金 − 卖出权利金</li>
+</ul>
+<h3>适用场景</h3>
+<p>温和看多，预期标的会涨，但<strong>不会暴涨</strong>。</p>
+<h3>盈亏结构（假设买 100C 花 5，卖 110C 收 2，净支出 3）</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>到期标的价</th><th>盈亏</th></tr></thead><tbody>
+<tr><td>&lt; 100</td><td>−300（全亏净支出）</td></tr>
+<tr><td>100–103</td><td>亏损递减</td></tr>
+<tr><td>103</td><td>盈亏平衡</td></tr>
+<tr><td>103–110</td><td>盈利递增</td></tr>
+<tr><td>≥ 110</td><td><strong>+700（最大收益封顶）</strong></td></tr>
+</tbody></table></div>
+<pre class="lesson-code"><code>盈亏
+ │        ┌───── +700（封顶）
+ │       ╱
+ │     ╱
+─┼──╱──────→ 标的价格
+  100  103  110
+  -300（封顶）</code></pre>
+<h3>核心特征</h3>
+<ul>
+<li><strong>最大亏损</strong>：净支出（封顶）</li>
+<li><strong>最大收益</strong>：行权价差 − 净支出（封顶）</li>
+<li><strong>胜率</strong>：比单腿买 Call 高（因为盈亏平衡点更低）</li>
+</ul>
+<h3>为什么比单腿买 Call 好</h3>
+<ul>
+<li>成本更低（卖腿补贴）</li>
+<li>盈亏平衡点更低（更容易达到）</li>
+<li>Theta、Vega 敞口更小</li>
+<li>代价：收益封顶（放弃暴涨利润）</li>
+</ul>
+<p><strong>适用判断</strong>：温和看多比强烈看多更适合 Bull Call Spread。</p>
+<hr>
+<h2>四、Bear Put Spread（熊市看跌价差）详解</h2>
+<p>Bull Call Spread 的镜像（看空版）：</p>
+<ul>
+<li><strong>买入</strong>：行权价较高的 Put（如 110P）</li>
+<li><strong>卖出</strong>：行权价较低的 Put（如 100P）</li>
+<li><strong>净支出</strong></li>
+</ul>
+<p>适用场景：温和看空，预期跌但不会暴跌。</p>
+<p>盈亏结构与 Bull Call Spread 对称（标的越跌越赚，封顶）。</p>
+<hr>
+<h2>五、贷方价差（Credit Spread）：Bull Put / Bear Call</h2>
+<p>跟上面的借方价差对应，贷方价差是<strong>净收入权利金</strong>：</p>
+<h3>Bull Put Spread（牛市看跌价差，看多）</h3>
+<ul>
+<li><strong>卖出</strong>：行权价较高的 Put（如 100P）</li>
+<li><strong>买入</strong>：行权价较低的 Put（如 90P，做保护）</li>
+<li><strong>净收入</strong>权利金</li>
+<li>看多：标的不跌就能赚</li>
+</ul>
+<h3>Bear Call Spread（熊市看涨价差，看空）</h3>
+<ul>
+<li><strong>卖出</strong>：行权价较低的 Call（如 100C）</li>
+<li><strong>买入</strong>：行权价较高的 Call（如 110C，做保护）</li>
+<li><strong>净收入</strong>权利金</li>
+<li>看空：标的不涨就能赚</li>
+</ul>
+<h3>贷方价差的核心优势</h3>
+<ul>
+<li><strong>时间是你朋友</strong>：标的横盘也赚（Theta 正）</li>
+<li><strong>胜率高</strong>：只要方向不大幅走错就赚</li>
+<li><strong>风险封顶</strong>：有买腿保护，亏损有限</li>
+</ul>
+<hr>
+<h2>六、借方 vs 贷方价差：怎么选</h2>
+<div class="lesson-table-wrap"><table><thead><tr><th>维度</th><th>借方价差（Bull Call/Bear Put）</th><th>贷方价差（Bull Put/Bear Call）</th></tr></thead><tbody>
+<tr><td>净现金流</td><td>支出</td><td>收入</td></tr>
+<tr><td>Theta</td><td>负（时间损耗）</td><td>正（时间收益）</td></tr>
+<tr><td>胜率</td><td>较低（需要方向走对）</td><td>较高（横盘也赚）</td></tr>
+<tr><td>适合 IV</td><td>低 IV（买方思维）</td><td>高 IV（卖方思维）</td></tr>
+<tr><td>心理</td><td>「我要赢」</td><td>「我等时间」</td></tr>
+</tbody></table></div>
+<p><strong>决策</strong>：</p>
+<ul>
+<li><strong>IV 低 + 强方向判断</strong> → 借方价差</li>
+<li><strong>IV 高 + 温和方向/横盘</strong> → 贷方价差</li>
+</ul>
+<hr>
+<h2>七、价差策略的实战要点</h2>
+<h3>要点 ①：行权价间距决定风险收益比</h3>
+<ul>
+<li>间距宽（如 100/120）：潜在收益大，但成本高/风险大</li>
+<li>间距窄（如 100/105）：成本低/风险小，但收益有限</li>
+<li><strong>新手推荐 5 美元左右间距</strong></li>
+</ul>
+<h3>要点 ②：盈亏比 vs 胜率</h3>
+<p>价差策略通常盈亏比 &lt; 1（赚的少、亏的多），但胜率高。靠「多次小赚」覆盖「偶发小亏」。</p>
+<h3>要点 ③：流动性更重要</h3>
+<p>价差涉及两条腿，流动性差的合约价差更宽，进出成本翻倍。<strong>只做流动性好的票</strong>。</p>
+<h3>要点 ④：提前平仓锁利</h3>
+<p>权利金跌到一定程度（如赚 80%）可以提前平仓，锁定利润 + 释放保证金。</p>
+<h3>要点 ⑤：单腿平仓要小心</h3>
+<p>价差的两条腿是组合，平掉一条会变成裸露头寸。要么一起平，要么按计划管理。</p>
+<hr>
+<h2>八、价差策略的最大价值：风险量化</h2>
+<p>价差策略最大的好处是<strong>所有风险都已知、可量化</strong>：</p>
+<ul>
+<li>最大亏损 = 净支出（借方）或 行权价差 − 净收入（贷方）</li>
+<li>最大收益 = 行权价差 − 净支出（借方）或 净收入（贷方）</li>
+<li>盈亏平衡点 = 可精确计算</li>
+</ul>
+<p>这让仓位管理（模块五）和止损（模块六）变得清晰可执行。<strong>这是价差策略相对单腿的最大优势。</strong></p>
+<hr>
+<h3>老李案例</h3>
+<p>老李对比了「单腿买 Call」和「Bull Call Spread」：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>单腿买 Call</th><th>Bull Call Spread</th></tr></thead><tbody>
+<tr><td>标的</td><td><a href="https://lianyanshe.com/stockanalysis/?ticker=AAPL">AAPL</a> 200</td><td>AAPL 200</td></tr>
+<tr><td>操作</td><td>买 200C，花 5</td><td>买 200C 花 5 + 卖 210C 收 2，净花 3</td></tr>
+<tr><td>最大亏损</td><td>500</td><td>300</td></tr>
+<tr><td>盈亏平衡</td><td>205</td><td>203</td></tr>
+<tr><td>最大收益</td><td>无限</td><td>700（210−200−3）</td></tr>
+</tbody></table></div>
+<p><strong>老李的领悟</strong>：</p>
+<ul>
+<li>同样看多，Bull Call Spread 成本只有 60%（3 vs 5）</li>
+<li>盈亏平衡点更低（203 vs 205），更容易达到</li>
+<li>代价是涨破 210 后收益封顶</li>
+</ul>
+<p><strong>老李的决策规则</strong>：</p>
+<ul>
+<li><strong>强烈看多 + 预期大涨</strong> → 单腿买 Call（博无限收益）</li>
+<li><strong>温和看多 + 预期小涨</strong> → Bull Call Spread（封顶但胜率高）</li>
+</ul>
+<p><strong>老李的笔记</strong>：「价差策略是『用确定性换想象力』。我放弃暴涨的幻想，换来更低的成本和更高的胜率。对大多数行情，价差比单腿更划算。」</p>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>价差选太窄</strong>：收益太小，扣掉手续费不划算。正确做法：间距至少 5 美元。</li>
+<li><strong>价差选太宽</strong>：成本高，跟单腿没区别。正确做法：根据资金和判断选合适间距。</li>
+<li><strong>单腿平仓变裸卖</strong>：不小心平掉保护腿，变成无限风险。正确做法：价差当组合管理。</li>
+<li><strong>忽视流动性</strong>：两腿价差叠加，进出成本高。正确做法：只做流动性好的票。</li>
+<li><strong>借方贷方选错</strong>：高 IV 做借方（Theta + Vega 双杀）。正确做法：高 IV 做贷方，低 IV 做借方。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ 四种垂直价差分别是什么？方向和净收支如何？</li>
+<li>☐ Bull Call Spread 的最大收益和最大亏损怎么算？</li>
+<li>☐ 借方价差和贷方价差在 Theta、胜率、适用 IV 上有什么区别？</li>
+<li>☐ 为什么说价差策略让风险管理更清晰？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="covered-call-strategy.html" class="content-next-link" data-go="advanced:04-03">4.3 Covered Call</a></li>
+<li>下一篇：<a href="calendar-spread-strategy.html" class="content-next-link" data-go="advanced:04-05">4.5 日历价差 Calendar Spread</a></li>
+<li>相关：<a href="greeks-four-risks.html" class="content-next-link" data-go="beginner:03-06">3.6 四维风险同框看</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="covered-call-strategy.html">← 4.3 Covered Call：持股党的稳健增收</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="calendar-spread-strategy.html">4.5 日历价差 Calendar Spread：用时间维度套利 →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/advanced/04-04">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script>window.__CF$cv$params={r:'a646f32b9c0b1ddd',t:'MTc5NjM0NjgyMA==',u:'01a23e9d375b7092897aed3a4a08bef5',ut:'kjrjbaa_x.DhdVqjd9cKzInjQw61l8iA8FjcYAa7Zrk-1796346820-1.2.1.1-_0XK2EBjGQ9QRgsluV6E3e4BjrVGUsoKEVlLQNxnvmpuanfpNCFNtfvhm8ipBQHGHppGd9H28wc_7nBXX7SjJnWeZsPqzl6w6OX1FlvpkWQ',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f32b9c0b1ddd',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

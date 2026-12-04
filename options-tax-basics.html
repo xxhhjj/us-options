@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10.3 税务简述：Section 1256 与 Wash Sale 基础 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="10.3 税务简述：Section 1256 与 Wash Sale 基础。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/options-tax-basics.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="10.3 税务简述：Section 1256 与 Wash Sale 基础 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="10.3 税务简述：Section 1256 与 Wash Sale 基础。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/options-tax-basics.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="10.3 税务简述：Section 1256 与 Wash Sale 基础 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="10.3 税务简述：Section 1256 与 Wash Sale 基础。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"10.3 税务简述：Section 1256 与 Wash Sale 基础","description":"10.3 税务简述：Section 1256 与 Wash Sale 基础。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/options-tax-basics.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"10.3 税务简述：Section 1256 与 Wash Sale 基础","item":"https://lianyanshe.com/courses/us-options/options-tax-basics.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="10.3 税务简述：Section 1256 与 Wash Sale 基础" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 10-03 课</span>
+  </nav>
+  <h1>10.3 税务简述：Section 1256 与 Wash Sale 基础</h1>
+  <p class="lesson-lead">美股期权税务不复杂，但有几个关键点必须知道：Section 1256 合约享 60/40 优惠税率（美国税法），Wash Sale 规则会让你的亏损被「追回」。本篇给你税务基础框架，但税务因个人情况和</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：工具、税务与进阶资源篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>美股期权税务不复杂，但有几个关键点必须知道：Section 1256 合约享 60/40 优惠税率（美国税法），Wash Sale 规则会让你的亏损被「追回」。本篇给你税务基础框架，但税务因个人情况和地区而异，最终请咨询专业税务顾问。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>期权税务分类</td><td>1256 vs 普通期权</td></tr>
+<tr><td>图 2</td><td>Wash Sale 示意</td><td>30 天规则</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 260" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="260" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="32" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">期权税务要点（示意）</text>
+        <rect x="62" y="80" width="140" height="120" rx="10" fill="#f5efe1" stroke="#b8763a" stroke-width="1.4"/>
+        <text x="132" y="130" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          短期 vs 长期
+        </text>
+        <text x="132" y="150" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          
+        </text>
+        <circle cx="132" cy="100" r="12" fill="#b8763a"/>
+        <text x="132" y="104" fill="#fdfaf2" font-size="12" font-weight="700" text-anchor="middle">1</text>
+      
+        <rect x="214" y="80" width="140" height="120" rx="10" fill="#f5efe1" stroke="#b8763a" stroke-width="1.4"/>
+        <text x="284" y="130" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          1256 合约
+        </text>
+        <text x="284" y="150" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          
+        </text>
+        <circle cx="284" cy="100" r="12" fill="#b8763a"/>
+        <text x="284" y="104" fill="#fdfaf2" font-size="12" font-weight="700" text-anchor="middle">2</text>
+      
+        <rect x="366" y="80" width="140" height="120" rx="10" fill="#f5efe1" stroke="#b8763a" stroke-width="1.4"/>
+        <text x="436" y="130" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          Wash Sal
+        </text>
+        <text x="436" y="150" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          e
+        </text>
+        <circle cx="436" cy="100" r="12" fill="#b8763a"/>
+        <text x="436" y="104" fill="#fdfaf2" font-size="12" font-weight="700" text-anchor="middle">3</text>
+      
+        <rect x="518" y="80" width="140" height="120" rx="10" fill="#f5efe1" stroke="#b8763a" stroke-width="1.4"/>
+        <text x="588" y="130" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          记录每笔成交
+        </text>
+        <text x="588" y="150" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          
+        </text>
+        <circle cx="588" cy="100" r="12" fill="#b8763a"/>
+        <text x="588" y="104" fill="#fdfaf2" font-size="12" font-weight="700" text-anchor="middle">4</text>
+      
+    </svg></div>
+  <figcaption class="lesson-chart-cap">1256 vs 普通期权</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 260" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="260" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="32" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">期权税务要点（示意）</text>
+        <rect x="62" y="80" width="140" height="120" rx="10" fill="#f5efe1" stroke="#b8763a" stroke-width="1.4"/>
+        <text x="132" y="130" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          短期 vs 长期
+        </text>
+        <text x="132" y="150" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          
+        </text>
+        <circle cx="132" cy="100" r="12" fill="#b8763a"/>
+        <text x="132" y="104" fill="#fdfaf2" font-size="12" font-weight="700" text-anchor="middle">1</text>
+      
+        <rect x="214" y="80" width="140" height="120" rx="10" fill="#f5efe1" stroke="#b8763a" stroke-width="1.4"/>
+        <text x="284" y="130" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          1256 合约
+        </text>
+        <text x="284" y="150" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          
+        </text>
+        <circle cx="284" cy="100" r="12" fill="#b8763a"/>
+        <text x="284" y="104" fill="#fdfaf2" font-size="12" font-weight="700" text-anchor="middle">2</text>
+      
+        <rect x="366" y="80" width="140" height="120" rx="10" fill="#f5efe1" stroke="#b8763a" stroke-width="1.4"/>
+        <text x="436" y="130" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          Wash Sal
+        </text>
+        <text x="436" y="150" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          e
+        </text>
+        <circle cx="436" cy="100" r="12" fill="#b8763a"/>
+        <text x="436" y="104" fill="#fdfaf2" font-size="12" font-weight="700" text-anchor="middle">3</text>
+      
+        <rect x="518" y="80" width="140" height="120" rx="10" fill="#f5efe1" stroke="#b8763a" stroke-width="1.4"/>
+        <text x="588" y="130" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          记录每笔成交
+        </text>
+        <text x="588" y="150" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          
+        </text>
+        <circle cx="588" cy="100" r="12" fill="#b8763a"/>
+        <text x="588" y="104" fill="#fdfaf2" font-size="12" font-weight="700" text-anchor="middle">4</text>
+      
+    </svg></div>
+  <figcaption class="lesson-chart-cap">30 天规则</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、重要声明</h3>
+<blockquote class="lesson-pull-quote">⚠️ <strong>税务因个人情况、居住地、税收居民身份而异。本篇仅介绍美国税法的一般概念，不构成税务建议。请务必咨询持牌税务专业人士（CPA/税务律师）获取适用于你的具体建议。</strong></blockquote>
+<p>以下内容针对<strong>美国税务居民</strong>，非美国税务居民的规定不同。</p>
+<h3>二、期权税务的两个分类</h3>
+<p>美股期权的税务处理，分两大类：</p>
+<h4>类别 ①：Section 1256 合约（优惠税率）</h4>
+<p><strong>包含</strong>：</p>
+<ul>
+<li><strong>宽基指数期权</strong>（如 SPX、NDX）</li>
+<li><strong>期货期权</strong></li>
+<li><strong>某些 ETF 期权</strong>（如 SPY 部分情况，需查证）</li>
+</ul>
+<p><strong>税务优惠（60/40 规则）</strong>：</p>
+<ul>
+<li>60% 的盈利按<strong>长期资本利得税率</strong>（最高 20%）</li>
+<li>40% 的盈利按<strong>短期资本利得税率</strong>（最高 37%）</li>
+<li><strong>无论持有多久</strong>，都按 60/40 分配</li>
+</ul>
+<p><strong>优势</strong>：即使短期交易，也能享受部分长期税率，<strong>省税显著</strong>。</p>
+<p><strong>年底按市价结算</strong>（Mark-to-Market）：所有未平仓的 1256 合约，年底按市价「视为卖出」，盈亏计入当年。</p>
+<h4>类别 ②：普通股权期权（股票期权）</h4>
+<p><strong>包含</strong>：</p>
+<ul>
+<li><strong>个股期权</strong>（如 <a href="https://lianyanshe.com/stockanalysis/?ticker=AAPL">AAPL</a>、<a href="https://lianyanshe.com/stockanalysis/?ticker=TSLA">TSLA</a>）</li>
+<li><strong>部分 ETF 期权</strong></li>
+</ul>
+<p><strong>税务处理</strong>：</p>
+<ul>
+<li>按普通资本利得规则</li>
+<li>持有 &lt; 1 年：短期（普通税率）</li>
+<li>持有 &gt; 1 年：长期（优惠税率）——但期权通常短期交易</li>
+<li><strong>无 60/40 优惠</strong></li>
+</ul>
+<p><strong>比较</strong>：同样短期交易，SPX 期权（1256）比 AAPL 期权（普通）省税。</p>
+<h3>三、60/40 规则的省税效果（示例）</h3>
+<p>假设你短期交易盈利 $10000：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>类型</th><th>税务处理</th><th>最高税率</th><th>税（假设最高档）</th></tr></thead><tbody>
+<tr><td>股票期权（普通）</td><td>全部短期</td><td>37%</td><td>$3700</td></tr>
+<tr><td>SPX 期权（1256）</td><td>60% 长期 + 40% 短期</td><td>60%×20% + 40%×37%</td><td>$1480 + $1480 = <strong>$2680</strong></td></tr>
+</tbody></table></div>
+<p><strong>省税 $1020（约 28%）</strong>。这是 1256 合约的巨大优势。</p>
+<h3>四、Wash Sale 规则（重要陷阱）</h3>
+<h4>什么是 Wash Sale</h4>
+<p><strong>Wash Sale</strong> = 卖出亏损证券后，<strong>前后 30 天内</strong>，买入「相同或实质相同」的证券，则亏损<strong>不能立即抵扣</strong>，要顺延到新头寸卖出时。</p>
+<h4>时间窗口</h4>
+<ul>
+<li>卖出日<strong>前 30 天</strong></li>
+<li>卖出日<strong>当天</strong></li>
+<li>卖出日<strong>后 30 天</strong></li>
+<li>合计 <strong>61 天窗口</strong></li>
+</ul>
+<h4>触发 Wash Sale 的操作</h4>
+<ul>
+<li>卖出亏损的 AAPL 股票，30 天内买回 AAPL</li>
+<li>卖出亏损的 AAPL Call，30 天内买回 AAPL Call（或 AAPL 股票）</li>
+<li><strong>甚至卖出股票亏损，30 天内买相关 Call 也可能触发</strong></li>
+</ul>
+<h4>后果</h4>
+<ul>
+<li>亏损被「追回」，加到新头寸的成本基础</li>
+<li>当年不能抵税</li>
+<li>增加了报税复杂度</li>
+</ul>
+<h4>如何避免 Wash Sale</h4>
+<ol>
+<li><strong>卖了亏损头寸，30 天内别买相同/相似的</strong></li>
+<li><strong>如要换仓，等 31 天</strong></li>
+<li><strong>年底特别注意</strong>（12 月卖亏损，1 月买回 = Wash Sale）</li>
+<li><strong>用不同但相关的标的</strong>（如卖 AAPL 亏，买科技 ETF——但仍有风险）</li>
+</ol>
+<h3>五、期权特有的税务问题</h3>
+<h4>问题 ①：期权行权</h4>
+<ul>
+<li>买 Call 行权买入股票：权利金加到股票成本基础</li>
+<li>买 Put 行权卖出股票：按行权价计算卖出盈亏</li>
+<li>通常行权不触发即时税务，但影响后续持仓的税务基础</li>
+</ul>
+<h4>问题 ②：期权到期</h4>
+<ul>
+<li>买方到期作废（虚值）：权利金亏损计入资本损失</li>
+<li>买方到期行权（实值）：按行权处理</li>
+<li>卖方到期作废：权利金收入计入资本利得</li>
+</ul>
+<h4>问题 ③：展期（Roll）</h4>
+<ul>
+<li>Roll 涉及「平旧 + 开新」两笔</li>
+<li><strong>平旧的盈亏立即实现</strong>（触发税务）</li>
+<li>不是递延税务</li>
+</ul>
+<p><strong>重要</strong>：Roll 不是「递延纳税」，每次平仓都要计税。</p>
+<h4>问题 ④：卖方的复杂处理</h4>
+<ul>
+<li>卖方收的权利金，到期或平仓时才确认盈亏</li>
+<li>期间的权利金不计税</li>
+<li>这让卖方的税务比买方复杂</li>
+</ul>
+<h3>六、报税实操</h3>
+<h4>表格 1099-B</h4>
+<ul>
+<li>券商每年发 1099-B，列出所有交易</li>
+<li>包含买卖价、盈亏</li>
+<li>是报税的主要依据</li>
+</ul>
+<h4>Form 8949 + Schedule D</h4>
+<ul>
+<li>Form 8949：列出每笔交易</li>
+<li>Schedule D：汇总资本利得</li>
+<li>1256 合约用 <strong>Form 6781</strong> 单独申报</li>
+</ul>
+<h4>建议用报税软件或 CPA</h4>
+<ul>
+<li>期权交易税务复杂</li>
+<li>建议用 TurboTax、H&amp;R Block 等专业软件</li>
+<li>或直接找 CPA（注册会计师）</li>
+</ul>
+<h3>七、非美国税务居民的特殊情况</h3>
+<p>如果你不是美国税务居民：</p>
+<h4>W-8BEN 表格</h4>
+<ul>
+<li>向券商提交，声明非居民身份</li>
+<li>通常美股资本利得<strong>不预扣税</strong>（美国对非居民资本利得一般不征税）</li>
+<li>但<strong>股息预扣 30%（或 treaty 税率）</strong></li>
+</ul>
+<h4>你的母国税务</h4>
+<ul>
+<li>中国、加拿大等国的税务居民，需按母国规定申报海外收入</li>
+<li>具体咨询当地税务顾问</li>
+</ul>
+<h3>八、税务优化的合法策略</h3>
+<h4>策略 ①：Tax Loss Harvesting（亏损收割）</h4>
+<ul>
+<li>年底卖出亏损头寸，实现亏损抵税</li>
+<li>注意 Wash Sale 规则</li>
+</ul>
+<h4>策略 ②：优先用 1256 合约</h4>
+<ul>
+<li>同样策略，用 SPX 期权比个股省税</li>
+<li>但要考虑流动性和策略匹配</li>
+</ul>
+<h4>策略 ③：长期持有</h4>
+<ul>
+<li>持有 &gt; 1 年享受长期税率</li>
+<li>但期权短期交易居多，这条用得少</li>
+</ul>
+<h4>策略 ④：在低税率账户交易</h4>
+<ul>
+<li>如果你有 IRA（美国退休账户）</li>
+<li>IRA 内交易不当年计税</li>
+<li>但 IRA 内有额外限制（如不能保证金卖方）</li>
+</ul>
+<p><strong>重要</strong>：所有税务策略都要合法，避免逃税。</p>
+<h3>九、记录保存</h3>
+<ul>
+<li>保存所有交易记录（券商 1099 + 自己的日志）</li>
+<li>保存至少 3–7 年（税务局追溯期）</li>
+<li>用 Excel 或日志软件记录</li>
+</ul>
+<h3>十、何时找专业人士</h3>
+<p>期权交易税务复杂，建议以下情况找 CPA：</p>
+<ul>
+<li>年交易量 &gt; 100 笔</li>
+<li>有 1256 合约</li>
+<li>有 Wash Sale 疑虑</li>
+<li>跨国税务问题</li>
+<li>盈利较大（值得花钱省税）</li>
+</ul>
+<hr>
+<h3>老李案例</h3>
+<p>老李的税务教训：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>情况</th></tr></thead><tbody>
+<tr><td>第一年交易</td><td>不知道 1256，全做个股期权</td></tr>
+<tr><td>盈利</td><td>$20000（普通短期税率 37%）</td></tr>
+<tr><td>税</td><td>$7400</td></tr>
+<tr><td>如果用 SPX（1256）</td><td>$20000 × (60%×20% + 40%×37%) = $5360</td></tr>
+<tr><td>多交的税</td><td>$2040</td></tr>
+</tbody></table></div>
+<p>老李还踩过 Wash Sale：</p>
+<ul>
+<li>卖 AAPL 亏损，1 周后买回</li>
+<li>亏损被追回，不能当年抵扣</li>
+</ul>
+<p><strong>老李的复盘</strong>：「第一年我没管税务，多交了 $2000+。第二年我开始用 SPX 期权（1256），年底注意 Wash Sale，找 CPA 报税。一年省下的税，够付 CPA 费用好几年。税务不是小事，要认真对待。」</p>
+<p><strong>老李的税务习惯</strong>：</p>
+<ol>
+<li>优先 1256 合约（SPX 等）</li>
+<li>避免 Wash Sale（卖了 30 天别买回）</li>
+<li>年底做 Tax Loss Harvesting</li>
+<li>保留所有记录</li>
+<li>找 CPA 报税</li>
+</ol>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>忽视 1256 优惠</strong>：多交税。正确做法：能用 1256 就用。</li>
+<li><strong>触发 Wash Sale</strong>：亏损不能抵。正确做法：30 天内别买回。</li>
+<li><strong>Roll 不计税</strong>：错，每次平仓计税。正确做法：Roll 前算税务。</li>
+<li><strong>不保留记录</strong>：报税时抓瞎。正确做法：完整记录。</li>
+<li><strong>不找专业人士</strong>：复杂情况出错。正确做法：找 CPA。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ Section 1256 合约的 60/40 规则是什么？</li>
+<li>☐ 1256 合约相比普通期权有什么税务优势？</li>
+<li>☐ Wash Sale 规则是什么？时间窗口？</li>
+<li>☐ Roll 是否递延税务？</li>
+<li>☐ 非美国税务居民有什么特殊情况？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="broker-comparison-options.html" class="content-next-link" data-go="advanced:10-02">10.2 主流券商期权功能对比</a></li>
+<li>下一篇：<a href="reading-list-and-disclaimer.html" class="content-next-link" data-go="advanced:10-04">10.4 进阶书单与风险声明</a></li>
+<li>相关：<a href="trade-journal-template.html" class="content-next-link" data-go="advanced:09-02">9.2 交易日志模板</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议，也不构成税务建议</strong>。文中税务信息基于美国税法一般情况，可能随税法修订而变化，且因个人情况而异。请务必咨询持牌税务专业人士（CPA/税务律师）获取适用于你的具体税务建议。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="broker-comparison-options.html">← 10.2 主流券商期权功能横向对比</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="reading-list-and-disclaimer.html">10.4 进阶书单、学习路径与风险声明 →</a></div>
+  </nav>
+  
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/advanced/10-03">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>window.__CF$cv$params={r:'a646f4f30d6e88bd',t:'MTc5NjM0Njg5Mw==',u:'01a23e9e543976cbbc55242dddedb8a8',ut:'lkzVvaZ0jlkMHffe0dd8IcP3feGRwGN8DGheAZpPgyo-1796346893-1.2.1.1-XqYSjeAkdXT33DBK0_ahaICGAc5DpVRuWPxIPuSfavd.Q982nwWGu4CnVb7OXdtmQHUfLObClCJc7YCfvXkZTvQ.74ZnVSdmykhnlQwcEk8',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f4f30d6e88bd',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>

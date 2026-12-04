@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6.1 期权止损的特殊性：为什么不能像股票一样硬扛 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="6.1 期权止损的特殊性：为什么不能像股票一样硬扛。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/options-stop-loss-quirks.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="6.1 期权止损的特殊性：为什么不能像股票一样硬扛 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="6.1 期权止损的特殊性：为什么不能像股票一样硬扛。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/options-stop-loss-quirks.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="6.1 期权止损的特殊性：为什么不能像股票一样硬扛 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="6.1 期权止损的特殊性：为什么不能像股票一样硬扛。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"6.1 期权止损的特殊性：为什么不能像股票一样硬扛","description":"6.1 期权止损的特殊性：为什么不能像股票一样硬扛。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/options-stop-loss-quirks.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"6.1 期权止损的特殊性：为什么不能像股票一样硬扛","item":"https://lianyanshe.com/courses/us-options/options-stop-loss-quirks.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="6.1 期权止损的特殊性：为什么不能像股票一样硬扛" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 06-01 课</span>
+  </nav>
+  <h1>6.1 期权止损的特殊性：为什么不能像股票一样硬扛</h1>
+  <p class="lesson-lead">股票被套可以「装死三年等回本」，期权不行——时间价值每天蒸发，到期一定结算。把股票的硬扛思维用到期权上，是新手最致命的错误。期权止损不是「愿不愿意」的问题，是「数学必然」——不止损，时间会替市场帮你止</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：止损与风控心法篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>股票被套可以「装死三年等回本」，期权不行——时间价值每天蒸发，到期一定结算。把股票的硬扛思维用到期权上，是新手最致命的错误。期权止损不是「愿不愿意」的问题，是「数学必然」——不止损，时间会替市场帮你止损，而且代价更大。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>期权 vs 股票止损逻辑</td><td>为什么期权不能扛</td></tr>
+<tr><td>图 2</td><td>硬扛的代价曲线</td><td>时间价值的必然归零</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 280" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="280" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">期权 vs 股票</text>
+      <rect x="40" y="52" width="300" height="200" rx="10" fill="#f5efe1" stroke="#5a8c5a" stroke-width="1.5"/>
+      <rect x="380" y="52" width="300" height="200" rx="10" fill="#f5efe1" stroke="#b85959" stroke-width="1.5"/>
+      <text x="190" y="82" fill="#5a8c5a" font-size="14" font-weight="700" text-anchor="middle">股票</text>
+      <text x="530" y="82" fill="#b85959" font-size="14" font-weight="700" text-anchor="middle">期权</text>
+      <text x="60" y="120" fill="#5e4f37" font-size="13">• 无到期日</text><text x="60" y="148" fill="#5e4f37" font-size="13">• 无时间损耗</text><text x="60" y="176" fill="#5e4f37" font-size="13">• 资金占用大</text><text x="60" y="204" fill="#5e4f37" font-size="13">• 亏损可达本金</text><text x="390" y="120" fill="#5e4f37" font-size="13">• 有到期日</text><text x="390" y="148" fill="#5e4f37" font-size="13">• Theta 损耗</text><text x="390" y="176" fill="#5e4f37" font-size="13">• 杠杆高</text><text x="390" y="204" fill="#5e4f37" font-size="13">• 买方亏损有限</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">为什么期权不能扛</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 300" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="300" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">硬扛 / 不止损的代价曲线</text>
+      <path d="M48.0,260.0 L58.8,249.7 L69.6,239.8 L80.4,230.5 L91.2,221.6 L102.0,213.1 L112.8,205.1 L123.6,197.4 L134.4,190.1 L145.2,183.2 L156.0,176.6 L166.8,170.3 L177.6,164.3 L188.4,158.7 L199.2,153.3 L210.0,148.1 L220.8,143.3 L231.6,138.6 L242.4,134.2 L253.2,130.0 L264.0,126.0 L274.8,122.2 L285.6,118.6 L296.4,115.1 L307.2,111.9 L318.0,108.7 L328.8,105.8 L339.6,103.0 L350.4,100.3 L361.2,97.7 L372.0,95.3 L382.8,93.0 L393.6,90.8 L404.4,88.7 L415.2,86.7 L426.0,84.8 L436.8,83.0 L447.6,81.3 L458.4,79.7 L469.2,78.2 L480.0,76.7 L490.8,75.3 L501.6,74.0 L512.4,72.7 L523.2,71.5 L534.0,70.3 L544.8,69.3 L555.6,68.2 L566.4,67.2 L577.2,66.3 L588.0,65.4 L598.8,64.6 L609.6,63.7 L620.4,63.0 L631.2,62.2 L642.0,61.6 L652.8,60.9 L663.6,60.3 L674.4,59.7 L685.2,59.1 L696.0,58.6 " fill="none" stroke="#b85959" stroke-width="2.6"/>
+      <text x="360" y="288" fill="#786747" font-size="10" text-anchor="middle">风险随变量上升（示意）</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">时间价值的必然归零</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、股票止损 vs 期权止损：本质区别</h3>
+<h4>股票止损</h4>
+<ul>
+<li>股票没有保质期，理论上可以永远持有</li>
+<li>被套后可以「等回本」（很多老股民这么干）</li>
+<li>公司基本面没变的话，长期可能回来</li>
+<li>止损是「纪律」，不是「必然」</li>
+</ul>
+<h4>期权止损</h4>
+<ul>
+<li>期权有保质期（到期日）</li>
+<li>时间价值每天蒸发（Theta）</li>
+<li>到期一定结算（行权或作废）</li>
+<li><strong>不止损 = 必然亏更多</strong>（数学必然）</li>
+</ul>
+<p><strong>核心区别</strong>：股票止损是「纪律问题」，期权止损是「数学问题」。</p>
+<h3>二、为什么期权不能硬扛</h3>
+<h4>理由 ①：时间价值必然归零</h4>
+<p>期权的权利金 = 内在价值 + 时间价值。时间价值会到期归零（详见 1.4、2.2）。</p>
+<p>你硬扛到期，时间价值清零，哪怕标的回归，你也可能亏（因为时间价值没了）。</p>
+<p><strong>举例</strong>：</p>
+<ul>
+<li>你买 Call，权利金 5（内在 0 + 时间 5）</li>
+<li>标的横盘，你硬扛到到期</li>
+<li>到期时哪怕标的回到原点，Call 权利金 = 内在价值 = 0</li>
+<li><strong>你亏光 5</strong></li>
+</ul>
+<h4>理由 ②：到期强制结算</h4>
+<p>期权到期必须结算（行权或作废）。你不能「继续等」。</p>
+<ul>
+<li>股票被套：可以等 3 年</li>
+<li>期权被套：到期就结算，没得等</li>
+</ul>
+<h4>理由 ③：Theta 加速衰减</h4>
+<p>越接近到期，Theta 衰减越快（详见 2.2）。最后 2 周是「凌迟」——每天掉一大块。</p>
+<p>硬扛到最后 = 承受最猛烈的 Theta 凌迟。</p>
+<h4>理由 ④：IV 变化放大亏损</h4>
+<p>如果你在低 IV 时买入，IV 进一步下降会让你额外亏（Vega 损失）。硬扛期间 IV 可能继续不利变化。</p>
+<h4>理由 ⑤：机会成本</h4>
+<p>硬扛占用的资金，本可用于更好的机会。期权市场机会多，死守亏钱的头寸 = 错过赚钱的机会。</p>
+<h3>三、硬扛的典型悲剧</h3>
+<h4>悲剧 ①：买方扛到期归零</h4>
+<p>新手买 Call，标的没涨，硬扛到到期，<strong>全部归零</strong>。</p>
+<p>如果中途止损（亏 50%），还能保留一半本金。</p>
+<h4>悲剧 ②：卖方扛到爆仓</h4>
+<p>卖 Put 被套，硬扛不止损，标的一路跌，最终<strong>接货巨亏</strong>或被强平。</p>
+<h4>悲剧 ③：Roll 成习惯（详见 8.5）</h4>
+<p>不止损，靠 Roll 拖延，越 Roll 越深，最终巨亏。</p>
+<h3>四、期权止损的正确心态</h3>
+<h4>心态 ①：止损是「成本」，不是「失败」</h4>
+<p>期权交易胜率通常 40%，意味着 60% 的交易会亏。止损是这 60% 的正常成本。</p>
+<p><strong>不止损 = 把小亏拖成大亏。</strong></p>
+<h4>心态 ②：止损要「早」和「果断」</h4>
+<ul>
+<li>早：亏损小时止损，代价小</li>
+<li>果断：到了止损位就执行，不犹豫</li>
+</ul>
+<p><strong>期权止损的铁律</strong>：宁可错杀（止损后反弹），不可漏放（不止损导致大亏）。</p>
+<h4>心态 ③：止损是「概率游戏」的一部分</h4>
+<p>长期盈利靠期望值（详见 9.3），不靠单次翻盘。止损让你活在概率游戏里。</p>
+<h3>五、期权止损的三个时机</h3>
+<h4>时机 ①：价格止损（最常用）</h4>
+<p>权利金亏到预设比例（如 50%）就止损。</p>
+<h4>时机 ②：时间止损</h4>
+<p>离到期还有 2 周，无论盈亏都平仓（避开 Theta 凌迟）。</p>
+<h4>时机 ③：逻辑止损</h4>
+<p>原交易逻辑失效（如基本面变化），立刻止损。</p>
+<p>详见 6.2 四种止损法。</p>
+<h3>六、为什么止损这么难执行</h3>
+<p>知道要止损，但执行难。心理障碍：</p>
+<h4>障碍 ①：损失厌恶</h4>
+<p>人天生厌恶损失，宁愿冒险博回本，也不愿实现确定的亏损。</p>
+<h4>障碍 ②：侥幸心理</h4>
+<p>「再等等，说不定反弹了。」</p>
+<h4>障碍 ③：自我否定</h4>
+<p>止损 = 承认判断错了，伤自尊。</p>
+<h4>障碍 ④：沉没成本</h4>
+<p>「已经亏这么多了，现在止损太亏。」</p>
+<p><strong>克服方法</strong>：</p>
+<ul>
+<li>机械执行（设自动止损单）</li>
+<li>提前定规则（进场前就设好止损位）</li>
+<li>接受亏损是常态</li>
+<li>关注长期，不纠结单次</li>
+</ul>
+<h3>七、止损的反面：什么时候可以不止损</h3>
+<p>极少数情况可以不止损（持有等回归）：</p>
+<h4>情况 ①：卖方 + 时间朋友</h4>
+<p>卖方被套，但标的不太可能继续大幅反向，时间站在自己这边。可以持有等权利金贬值。</p>
+<p><strong>但</strong>：如果标的趋势性突破，仍要止损。</p>
+<h4>情况 ②：小亏 + 长期看好</h4>
+<p>小亏（&lt; 1% 账户），且标的长期看好，可以持有。</p>
+<p><strong>但</strong>：买方仍要考虑 Theta，不宜久持。</p>
+<h4>情况 ③：有对冲</h4>
+<p>已开对冲头寸，风险封顶，可以持有。</p>
+<p><strong>默认</strong>：<strong>有疑问，优先止损。</strong> 止损的代价（小亏）远小于不止损的代价（大亏）。</p>
+<hr>
+<h3>老李案例</h3>
+<p>老李的「硬扛血泪史」：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody>
+<tr><td>操作</td><td>买某股 Call，花 1000（2% 仓位）</td></tr>
+<tr><td>行情</td><td>标的横盘，Call 跌到 500（亏 50%）</td></tr>
+<tr><td>老李的心态</td><td>「再等等，会涨的」</td></tr>
+<tr><td>持有</td><td>扛到到期前 1 周</td></tr>
+<tr><td>结果</td><td>Theta 凌迟 + 标的没涨，Call 归零，<strong>亏 1000</strong></td></tr>
+</tbody></table></div>
+<p>如果亏 50% 时止损：亏 500。<strong>硬扛多亏 500。</strong></p>
+<p><strong>老李的复盘</strong>：「我用股票思维做期权，以为能等回本。结果时间替我『止损』了，代价是全部归零。从此我明白：期权不能扛，止损要趁早。现在我的规则是权利金亏 50% 必须止损，到期前 2 周必须处理，绝不例外。」</p>
+<p><strong>老李的止损铁律</strong>：</p>
+<ol>
+<li>价格止损：亏 50% 必止</li>
+<li>时间止损：到期前 2 周必处理</li>
+<li>逻辑止损：判断失效必止</li>
+<li>机械执行：设自动止损单</li>
+<li>不犹豫：到了就执行</li>
+</ol>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>股票思维硬扛期权</strong>：必死。正确做法：期权必须止损。</li>
+<li><strong>侥幸不止损</strong>：「再等等」。正确做法：到了止损位就执行。</li>
+<li><strong>止损太晚</strong>：小亏拖成大亏。正确做法：早止损。</li>
+<li><strong>不设止损</strong>：靠手动，被情绪干扰。正确做法：设自动止损单。</li>
+<li><strong>止损后报复性交易</strong>：想一把回本。正确做法：止损后冷静。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ 股票止损和期权止损有什么本质区别？</li>
+<li>☐ 为什么期权不能硬扛？（5 个理由）</li>
+<li>☐ 期权止损的三个时机是什么？</li>
+<li>☐ 止损为什么难执行？怎么克服？</li>
+<li>☐ 极少数可以不止损的情况有哪些？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>下一篇：<a href="four-stop-loss-methods.html" class="content-next-link" data-go="advanced:06-02">6.2 四种止损法</a></li>
+<li>相关：<a href="options-vs-stocks.html" class="content-next-link" data-go="beginner:01-06">1.6 期权和股票到底差在哪</a></li>
+<li>相关：<a href="self-rescue-decision-tree.html" class="content-next-link" data-go="advanced:08-07">8.7 自救决策树</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="position-management-sheet.html">← 5.7 一份可复用的仓位管理表（含老李账户实战模板）</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="four-stop-loss-methods.html">6.2 四种止损法：价格止损 / Delta 止损 / 时间止损 / 技术位止损 →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/advanced/06-01">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script>window.__CF$cv$params={r:'a646f4e9edd4b0f6',t:'MTc5NjM0Njg5MQ==',u:'01a23e9e4e8570008cb1981a2ef443d4',ut:'.oCkPEKnZTD08UP_Jhhvg6joBu6NYqMZ_k_0tqjc134-1796346891-1.2.1.1-clOZPYyl3sp.4GjzMre276Xjojtk4B8_zT__tuhmRgmFyqwRNllMA9glH8PjnUmB5aqEskpuUT8ufFthj5_vOUwtqUKkPlVPWvgyNygTtI4',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f4e9edd4b0f6',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

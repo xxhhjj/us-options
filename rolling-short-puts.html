@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8.3 卖方展期 ①：被套的 Put，Roll down &amp; out 还是接盘 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="8.3 卖方展期 ①：被套的 Put，Roll down &amp; out 还是接盘。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/rolling-short-puts.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="8.3 卖方展期 ①：被套的 Put，Roll down &amp; out 还是接盘 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="8.3 卖方展期 ①：被套的 Put，Roll down &amp; out 还是接盘。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/rolling-short-puts.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="8.3 卖方展期 ①：被套的 Put，Roll down &amp; out 还是接盘 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="8.3 卖方展期 ①：被套的 Put，Roll down &amp; out 还是接盘。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"8.3 卖方展期 ①：被套的 Put，Roll down & out 还是接盘","description":"8.3 卖方展期 ①：被套的 Put，Roll down & out 还是接盘。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/rolling-short-puts.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"8.3 卖方展期 ①：被套的 Put，Roll down & out 还是接盘","item":"https://lianyanshe.com/courses/us-options/rolling-short-puts.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="8.3 卖方展期 ①：被套的 Put，Roll down &amp; out 还是接盘" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 08-03 课</span>
+  </nav>
+  <h1>8.3 卖方展期 ①：被套的 Put，Roll down &amp; out 还是接盘</h1>
+  <p class="lesson-lead">卖 Put 被套（标的跌破行权价），你有三条路：① 接货（如果真心想持有）→ 转 Covered Call；② Roll down and out（降行权价 + 延到期）→ 以时间换空间；③ 止损认赔</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：展期与自救技巧篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>卖 Put 被套（标的跌破行权价），你有三条路：① 接货（如果真心想持有）→ 转 Covered Call；② Roll down and out（降行权价 + 延到期）→ 以时间换空间；③ 止损认赔。最常见也最危险的是无脑 Roll——每次 Roll 都在累积风险。记住：Roll 不是逃避接货的借口，如果你本就不想接货，当初就不该卖这张 Put。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>卖 Put 被套处理决策树</td><td>三条路的判断</td></tr>
+<tr><td>图 2</td><td>Roll down and out 示意</td><td>调整行权价和到期</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 320" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="320" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">决策树（示意）</text>
+      <rect x="260" y="55" width="200" height="50" rx="10" fill="#b8763a"/>
+      <text x="360" y="85" fill="#fdfaf2" font-size="12" font-weight="700" text-anchor="middle">评估：时间 / 方向 / 成本</text>
+    
+        <line x1="360" y1="105" x2="110" y2="170" stroke="#d6c9aa" stroke-width="1.5"/>
+        <rect x="40" y="170" width="140" height="50" rx="8" fill="#f5efe1" stroke="#d6c9aa"/>
+        <text x="110" y="200" fill="#2a2419" font-size="11" text-anchor="middle">止损离场</text>
+      
+        <line x1="360" y1="105" x2="280" y2="170" stroke="#d6c9aa" stroke-width="1.5"/>
+        <rect x="210" y="170" width="140" height="50" rx="8" fill="#f5efe1" stroke="#d6c9aa"/>
+        <text x="280" y="200" fill="#2a2419" font-size="11" text-anchor="middle">Roll 换月</text>
+      
+        <line x1="360" y1="105" x2="450" y2="170" stroke="#d6c9aa" stroke-width="1.5"/>
+        <rect x="380" y="170" width="140" height="50" rx="8" fill="#f5efe1" stroke="#d6c9aa"/>
+        <text x="450" y="200" fill="#2a2419" font-size="11" text-anchor="middle">转股 / 对冲</text>
+      
+        <line x1="360" y1="105" x2="620" y2="170" stroke="#d6c9aa" stroke-width="1.5"/>
+        <rect x="550" y="170" width="140" height="50" rx="8" fill="#f5efe1" stroke="#d6c9aa"/>
+        <text x="620" y="200" fill="#2a2419" font-size="11" text-anchor="middle">持有观察</text>
+      
+    </svg></div>
+  <figcaption class="lesson-chart-cap">三条路的判断</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 260" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="260" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Roll Down and Out</text>
+      <rect x="60" y="90" width="200" height="80" rx="10" fill="#f5efe1" stroke="#b85959"/>
+      <text x="160" y="125" fill="#2a2419" font-size="13" font-weight="700" text-anchor="middle">平仓当前合约</text>
+      <text x="160" y="148" fill="#786747" font-size="11" text-anchor="middle">Close</text>
+      <path d="M270,130 L340,130" stroke="#b8763a" stroke-width="2.5"/>
+      <polygon points="340,130 328,124 328,136" fill="#b8763a"/>
+      <rect x="350" y="90" width="200" height="80" rx="10" fill="#f5efe1" stroke="#5a8c5a"/>
+      <text x="450" y="125" fill="#2a2419" font-size="13" font-weight="700" text-anchor="middle">开更远/更优合约</text>
+      <text x="450" y="148" fill="#786747" font-size="11" text-anchor="middle">Open (Roll)</text>
+      <text x="600" y="135" fill="#5e4f37" font-size="12">降行权价 + 延月</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">调整行权价和到期</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、卖 Put 被套的情境</h3>
+<p>回顾 4.2：卖 Put（CSP）时，你承诺「如果标的跌破行权价，以行权价接货」。</p>
+<p><strong>被套情境</strong>：标的真的跌破了行权价，你的 Put 变实值，面临：</p>
+<ol>
+<li>被行权接货（以行权价买入 100 股）</li>
+<li>浮亏（权利金不够覆盖接货后的浮亏）</li>
+</ol>
+<p>例：你卖 100P（标的当时 105），收权利金 3。现在标的跌到 92。</p>
+<ul>
+<li>如果接货：以 100 买入，市价 92，浮亏 (100−92)×100 = 800，扣权利金净亏 500</li>
+<li>Put 现在市价约 8（你亏 500）</li>
+</ul>
+<h3>二、被套后的三条路</h3>
+<h4>路 ①：接货（如果你真心想持有）</h4>
+<p><strong>前提</strong>：你卖 Put 时就做好了接货准备，这只股票你长期看好。</p>
+<p><strong>操作</strong>：</p>
+<ul>
+<li>接受被行权，以行权价买入 100 股</li>
+<li>转为持股后，卖 Covered Call（Wheel 策略，详见 4.2）</li>
+</ul>
+<p><strong>优点</strong>：</p>
+<ul>
+<li>心理简单（按计划执行）</li>
+<li>转 Covered Call 后继续收租</li>
+<li>长期看好就能回本</li>
+</ul>
+<p><strong>缺点</strong>：</p>
+<ul>
+<li>占用大量资金（接货现金）</li>
+<li>接货后继续跌 → 浮亏扩大</li>
+</ul>
+<p><strong>适用</strong>：长期看好 + 资金充足 + 本来就想持有。</p>
+<h4>路 ②：Roll Down and Out（以时间换空间）</h4>
+<p><strong>前提</strong>：你不想现在接货，想降低行权价 + 延长到期，等标的反弹。</p>
+<p><strong>操作</strong>：</p>
+<ul>
+<li>平掉当前 Put（Buy to Close）</li>
+<li>卖一张更低行权价 + 更远到期的 Put（Sell to Open）</li>
+<li>通常能收到净权利金（降低行权价的风险，用更远到期补偿）</li>
+</ul>
+<p><strong>例</strong>：</p>
+<ul>
+<li>平 100P（花 8 买回）</li>
+<li>卖 95P + 60 天到期（收 5）</li>
+<li>净支出 3（补了 3 美元，但行权价降到 95）</li>
+</ul>
+<p><strong>优点</strong>：</p>
+<ul>
+<li>行权价降低，接货价更合理</li>
+<li>延长到期，给标的反弹时间</li>
+<li>避免立即接货</li>
+</ul>
+<p><strong>缺点</strong>：</p>
+<ul>
+<li>补了钱（净支出）</li>
+<li>风险敞口仍在（甚至更大）</li>
+<li>可能再次被套（继续跌 → 再 Roll）</li>
+</ul>
+<p><strong>适用</strong>：不想立即接货 + 标的支撑位在更低 + 愿意承担更多时间风险。</p>
+<h4>路 ③：止损认赔</h4>
+<p><strong>前提</strong>：情况恶化（标的暴跌、基本面变坏），不再适合持有或 Roll。</p>
+<p><strong>操作</strong>：</p>
+<ul>
+<li>直接 Buy to Close 平掉 Put</li>
+<li>接受亏损</li>
+</ul>
+<p><strong>优点</strong>：</p>
+<ul>
+<li>干脆利落，不再承担风险</li>
+<li>释放保证金和精力</li>
+<li>避免越 Roll 越深</li>
+</ul>
+<p><strong>缺点</strong>：</p>
+<ul>
+<li>实现亏损</li>
+<li>心理难受</li>
+</ul>
+<p><strong>适用</strong>：基本面恶化 + 标的可能继续跌 + 不想接货也不想 Roll。</p>
+<h3>三、三条路的决策树</h3>
+<pre class="lesson-code"><code>卖 Put 被套
+    │
+    ├─ 你真心想长期持有这只股票吗？
+    │     │
+    │     ├─ 是 → 路①接货 + 转 Covered Call
+    │     │
+    │     └─ 否 → 继续
+    │              │
+    │              ├─ 标的支撑位清晰，可能反弹吗？
+    │              │     │
+    │              │     ├─ 是 → 路②Roll down and out（最多 2 次）
+    │              │     │
+    │              │     └─ 否 → 路③止损
+    │              │
+    │              └─ 已经 Roll 过 2 次仍被套？→ 路③止损</code></pre>
+<h3>四、Roll Down and Out 的详细操作</h3>
+<p>这是最常用也最容易出问题的操作，详细讲：</p>
+<h4>Step 1：评估支撑位</h4>
+<ul>
+<li>标的跌到哪里有支撑？（技术面）</li>
+<li>Roll 到那个行权价下方</li>
+</ul>
+<h4>Step 2：选择新到期</h4>
+<ul>
+<li>通常延长 30–60 天</li>
+<li>不要太长（资金占用久）也不要太短（来不及反弹）</li>
+</ul>
+<h4>Step 3：算净成本</h4>
+<ul>
+<li>平旧 Put 的成本 − 卖新 Put 的收入 = 净支出/收入</li>
+<li>通常净支出（因为你在调低行权价，新 Put 权利金少）</li>
+</ul>
+<h4>Step 4：评估新风险</h4>
+<ul>
+<li>新 Put 的最坏亏损 = 新行权价 − 新权利金</li>
+<li>确保新风险在可控范围</li>
+</ul>
+<h4>Step 5：执行 + 重新设止损</h4>
+<ul>
+<li>执行 Roll（用 Roll 订单或分两步）</li>
+<li>Roll 后设新的止损点</li>
+</ul>
+<h3>五、Roll 的累积风险（重要警告）</h3>
+<p>每次 Roll 都在累积风险：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>Roll 次数</th><th>行权价</th><th>累计补钱</th><th>累计风险</th></tr></thead><tbody>
+<tr><td>原始</td><td>100</td><td>0</td><td>接货风险 100</td></tr>
+<tr><td>第 1 次</td><td>95</td><td>+3</td><td>接货风险 95</td></tr>
+<tr><td>第 2 次</td><td>90</td><td>+5</td><td>接货风险 90</td></tr>
+<tr><td>第 3 次</td><td>85</td><td>+8</td><td>接货风险 85</td></tr>
+</tbody></table></div>
+<p><strong>问题</strong>：行权价越降越低，累计补的钱越来越多，但标的一直在跌。最终你 Roll 到一个很低的行权价，补了一大堆钱，标的还是跌穿了。</p>
+<p><strong>这就是「Roll 成习惯」的悲剧</strong>：本想以时间换空间，结果时间和空间都亏掉了。</p>
+<h3>六、Roll 的红线</h3>
+<h4>红线 ①：最多 Roll 2 次</h4>
+<p>第 3 次被套，必须选择接货或止损。</p>
+<h4>红线 ②：累计补钱 ≤ 原始权利金的 2 倍</h4>
+<p>如果补的钱超过原始权利金 2 倍，止损。</p>
+<h4>红线 ③：行权价不低于强支撑位</h4>
+<p>Roll 到强支撑位下方即可，不要无脑向下 Roll。</p>
+<h4>红线 ④：标的不能是「下跌趋势」</h4>
+<p>如果标的是趋势性下跌（基本面恶化），Roll 没意义，止损。</p>
+<h3>七、最根本的问题：你当初为什么卖这张 Put？</h3>
+<p>很多卖 Put 被套的悲剧，根源在<strong>当初卖错了</strong>：</p>
+<ul>
+<li>卖了不想持有的股票（被套后纠结）</li>
+<li>行权价定得太高（接货风险大）</li>
+<li>没评估清楚基本面（标的暴雷）</li>
+</ul>
+<p><strong>预防 &gt; 自救</strong>：卖 Put 前的灵魂拷问（详见 4.2）——「我真心想以行权价接货吗？」如果答案是否，就别卖。</p>
+<hr>
+<h3>老李案例</h3>
+<p>老李的卖 Put 被套处理：</p>
+<p><strong>情境</strong>：老李卖了某股 100P（标的当时 105），收权利金 3。标的跌到 92。</p>
+<p>老李的自我问答：</p>
+<ul>
+<li>真心想持有？一般，不是强烈看好</li>
+<li>支撑位？90 有支撑</li>
+<li>已经 Roll 过？没有</li>
+</ul>
+<p><strong>决策</strong>：路 ② Roll down and out（一次）</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>操作</th><th>数值</th></tr></thead><tbody>
+<tr><td>平旧 100P</td><td>花 8 买回</td></tr>
+<tr><td>卖新 90P + 45 天</td><td>收 4</td></tr>
+<tr><td>净支出</td><td>4</td></tr>
+<tr><td>新行权价</td><td>90（支撑位下方）</td></tr>
+</tbody></table></div>
+<p><strong>后续</strong>：</p>
+<ul>
+<li>标的在 90 企稳，反弹到 95</li>
+<li>新 Put 贬值，老李平仓锁利</li>
+<li>最终小赚</li>
+</ul>
+<p><strong>老李的复盘</strong>：「这次 Roll 成功，因为：① 只 Roll 一次；② 行权价 Roll 到支撑位；③ 标的确实反弹。但如果标的一直跌，我会止损——不会无脑 Roll。」</p>
+<p>对比老李的失败案例：连续 Roll 3 次，行权价从 100 滚到 80，补钱累计 15，最终标的跌到 70，<strong>巨亏</strong>。</p>
+<p><strong>老李的铁律</strong>：</p>
+<ul>
+<li>卖 Put 前就想清楚接货意愿</li>
+<li>被套最多 Roll 2 次</li>
+<li>Roll 到支撑位下方</li>
+<li>趋势性下跌直接止损</li>
+</ul>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>无脑 Roll 不接货</strong>：越 Roll 越深。正确做法：Roll 有红线（最多 2 次）。</li>
+<li><strong>不想持有的股票卖 Put</strong>：被套后纠结。正确做法：只卖想持有的股票。</li>
+<li><strong>行权价 Roll 太低</strong>：累积补钱太多。正确做法：Roll 到支撑位即可。</li>
+<li><strong>趋势下跌还 Roll</strong>：基本面恶化，Roll 没用。正确做法：止损。</li>
+<li><strong>Roll 后不止损</strong>：继续亏。正确做法：Roll 后重新设止损。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ 卖 Put 被套后有几条路？分别是什么？</li>
+<li>☐ Roll down and out 怎么操作？</li>
+<li>☐ Roll 的四条红线是什么？</li>
+<li>☐ 为什么「无脑 Roll」危险？</li>
+<li>☐ 预防卖 Put 被套的根本方法是什么？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="rolling-long-options.html" class="content-next-link" data-go="advanced:08-02">8.2 买方展期</a></li>
+<li>下一篇：<a href="rolling-covered-calls.html" class="content-next-link" data-go="advanced:08-04">8.4 卖方展期②：Covered Call 与价差展期</a></li>
+<li>相关：<a href="cash-secured-put.html" class="content-next-link" data-go="advanced:04-02">4.2 Cash-Secured Put</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="rolling-long-options.html">← 8.2 买方展期：延长持有 + 调行权价</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="rolling-covered-calls.html">8.4 卖方展期 ②：Covered Call Roll 与价差展期 →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/cash-secured-put.html">现金担保卖 Put 是什么？</a></li>
+<li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/advanced/08-03">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>window.__CF$cv$params={r:'a646f5c23c08c39e',t:'MTc5NjM0NjkyNg==',u:'01a23e9ed5bd76c58ffc17d2184c7f7b',ut:'Y0uLYyc9r_5tTTwMcPj13z7RqDL68YUgtxZXe.GENFM-1796346926-1.2.1.1-jrTK3TG.l9h5WvzVvOkEnWiD0g0ESoz57mwF1GykOT8VNcdRR12GHPKJcl5IDpKdhsksKM7P1v27Y1CcURO4zCro4EIPB.2ANkL860dbKO4',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f5c23c08c39e',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>

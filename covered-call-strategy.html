@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4.3 Covered Call：持股党的稳健增收 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="4.3 Covered Call：持股党的稳健增收。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/covered-call-strategy.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="4.3 Covered Call：持股党的稳健增收 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="4.3 Covered Call：持股党的稳健增收。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/covered-call-strategy.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="4.3 Covered Call：持股党的稳健增收 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="4.3 Covered Call：持股党的稳健增收。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"4.3 Covered Call：持股党的稳健增收","description":"4.3 Covered Call：持股党的稳健增收。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/covered-call-strategy.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"4.3 Covered Call：持股党的稳健增收","item":"https://lianyanshe.com/courses/us-options/covered-call-strategy.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="4.3 Covered Call：持股党的稳健增收" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 04-03 课</span>
+  </nav>
+  <h1>4.3 Covered Call：持股党的稳健增收</h1>
+  <p class="lesson-lead">Covered Call = 持有 100 股股票 + 卖出 1 张 Call。它给持股党一份「额外工资」——每月收权利金，降低持股成本。代价是封顶了上涨收益。最适合长期看好但认为短期不会暴涨的持股者</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：交易策略大全篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>Covered Call = 持有 100 股股票 + 卖出 1 张 Call。它给持股党一份「额外工资」——每月收权利金，降低持股成本。代价是封顶了上涨收益。最适合长期看好但认为短期不会暴涨的持股者。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>Covered Call 收益图</td><td>比纯持股多一块权利金收入</td></tr>
+<tr><td>图 2</td><td>Covered Call vs 纯持股对比</td><td>涨破行权价时少赚，其他情况多赚</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 340" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="340" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Covered Call 收益图</text>
+      
+      <line x1="56" y1="174" x2="696" y2="174" stroke="#8a7958" stroke-width="1.2"/>
+      <line x1="56" y1="48" x2="56" y2="300" stroke="#e8dcc4" stroke-width="1"/>
+      <text x="696" y="168" fill="#786747" font-size="10" text-anchor="end">标的价格 →</text>
+      <text x="60" y="60" fill="#786747" font-size="10">盈亏</text>
+    
+      <path d="M56.0,283.6 L62.4,281.1 L68.8,278.7 L75.2,276.3 L81.6,273.8 L88.0,271.4 L94.4,269.0 L100.8,266.5 L107.2,264.1 L113.6,261.7 L120.0,259.2 L126.4,256.8 L132.8,254.3 L139.2,251.9 L145.6,249.5 L152.0,247.0 L158.4,244.6 L164.8,242.2 L171.2,239.7 L177.6,237.3 L184.0,234.9 L190.4,232.4 L196.8,230.0 L203.2,227.6 L209.6,225.1 L216.0,222.7 L222.4,220.3 L228.8,217.8 L235.2,215.4 L241.6,213.0 L248.0,210.5 L254.4,208.1 L260.8,205.7 L267.2,203.2 L273.6,200.8 L280.0,198.3 L286.4,195.9 L292.8,193.5 L299.2,191.0 L305.6,188.6 L312.0,186.2 L318.4,183.7 L324.8,181.3 L331.2,178.9 L337.6,176.4 L344.0,174.0 L350.4,171.6 L356.8,169.1 L363.2,166.7 L369.6,164.3 L376.0,161.8 L382.4,159.4 L388.8,157.0 L395.2,154.5 L401.6,152.1 L408.0,149.7 L414.4,147.2 L420.8,144.8 L427.2,142.3 L433.6,139.9 L440.0,137.5 L446.4,135.0 L452.8,132.6 L459.2,130.2 L465.6,129.4 L472.0,129.4 L478.4,129.4 L484.8,129.4 L491.2,129.4 L497.6,129.4 L504.0,129.4 L510.4,129.4 L516.8,129.4 L523.2,129.4 L529.6,129.4 L536.0,129.4 L542.4,129.4 L548.8,129.4 L555.2,129.4 L561.6,129.4 L568.0,129.4 L574.4,129.4 L580.8,129.4 L587.2,129.4 L593.6,129.4 L600.0,129.4 L606.4,129.4 L612.8,129.4 L619.2,129.4 L625.6,129.4 L632.0,129.4 L638.4,129.4 L644.8,129.4 L651.2,129.4 L657.6,129.4 L664.0,129.4 L670.4,129.4 L676.8,129.4 L683.2,129.4 L689.6,129.4 L696.0,129.4" fill="none" stroke="#b8763a" stroke-width="2.8"/>
+      <line x1="376" y1="48" x2="376" y2="300" stroke="#4a7c8c" stroke-dasharray="3,3"/>
+      <text x="376" y="316" fill="#4a7c8c" font-size="11" text-anchor="middle">现价 100</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">比纯持股多一块权利金收入</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 340" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="340" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Covered Call vs 纯持股</text>
+      
+      <line x1="56" y1="174" x2="696" y2="174" stroke="#8a7958" stroke-width="1.2"/>
+      <line x1="56" y1="48" x2="56" y2="300" stroke="#e8dcc4" stroke-width="1"/>
+      <text x="696" y="168" fill="#786747" font-size="10" text-anchor="end">标的价格 →</text>
+      <text x="60" y="60" fill="#786747" font-size="10">盈亏</text>
+    
+      <path d="M56.0,300.0 L64.0,296.9 L72.0,293.7 L80.0,290.6 L88.0,287.4 L96.0,284.3 L104.0,281.1 L112.0,277.9 L120.0,274.8 L128.0,271.6 L136.0,268.5 L144.0,265.4 L152.0,262.2 L160.0,259.1 L168.0,255.9 L176.0,252.8 L184.0,249.6 L192.0,246.4 L200.0,243.3 L208.0,240.2 L216.0,237.0 L224.0,233.8 L232.0,230.7 L240.0,227.6 L248.0,224.4 L256.0,221.3 L264.0,218.1 L272.0,214.9 L280.0,211.8 L288.0,208.7 L296.0,205.5 L304.0,202.3 L312.0,199.2 L320.0,196.1 L328.0,192.9 L336.0,189.8 L344.0,186.6 L352.0,183.4 L360.0,180.3 L368.0,177.2 L376.0,174.0 L384.0,170.8 L392.0,167.7 L400.0,164.6 L408.0,161.4 L416.0,158.3 L424.0,155.1 L432.0,151.9 L440.0,148.8 L448.0,145.7 L456.0,142.5 L464.0,139.3 L472.0,136.2 L480.0,133.1 L488.0,129.9 L496.0,126.8 L504.0,123.6 L512.0,120.5 L520.0,117.3 L528.0,114.2 L536.0,111.0 L544.0,107.8 L552.0,104.7 L560.0,101.6 L568.0,98.4 L576.0,95.3 L584.0,92.1 L592.0,88.9 L600.0,85.8 L608.0,82.7 L616.0,79.5 L624.0,76.3 L632.0,73.2 L640.0,70.1 L648.0,66.9 L656.0,63.8 L664.0,60.6 L672.0,57.4 L680.0,54.3 L688.0,51.2 L696.0,48.0 " fill="none" stroke="#4a7c8c" stroke-width="2.2" stroke-dasharray="5,3"/>
+      <path d="M56.0,287.4 L64.0,284.3 L72.0,281.1 L80.0,277.9 L88.0,274.8 L96.0,271.6 L104.0,268.5 L112.0,265.4 L120.0,262.2 L128.0,259.1 L136.0,255.9 L144.0,252.8 L152.0,249.6 L160.0,246.4 L168.0,243.3 L176.0,240.2 L184.0,237.0 L192.0,233.8 L200.0,230.7 L208.0,227.6 L216.0,224.4 L224.0,221.3 L232.0,218.1 L240.0,214.9 L248.0,211.8 L256.0,208.7 L264.0,205.5 L272.0,202.3 L280.0,199.2 L288.0,196.1 L296.0,192.9 L304.0,189.8 L312.0,186.6 L320.0,183.4 L328.0,180.3 L336.0,177.2 L344.0,174.0 L352.0,170.8 L360.0,167.7 L368.0,164.6 L376.0,161.4 L384.0,158.3 L392.0,155.1 L400.0,151.9 L408.0,148.8 L416.0,145.7 L424.0,142.5 L432.0,139.3 L440.0,136.2 L448.0,133.1 L456.0,129.9 L464.0,127.8 L472.0,127.8 L480.0,127.8 L488.0,127.8 L496.0,127.8 L504.0,127.8 L512.0,127.8 L520.0,127.8 L528.0,127.8 L536.0,127.8 L544.0,127.8 L552.0,127.8 L560.0,127.8 L568.0,127.8 L576.0,127.8 L584.0,127.8 L592.0,127.8 L600.0,127.8 L608.0,127.8 L616.0,127.8 L624.0,127.8 L632.0,127.8 L640.0,127.8 L648.0,127.8 L656.0,127.8 L664.0,127.8 L672.0,127.8 L680.0,127.8 L688.0,127.8 L696.0,127.8 " fill="none" stroke="#b8763a" stroke-width="2.6"/>
+      <text x="696" y="60" fill="#4a7c8c" font-size="11" text-anchor="end">纯持股</text>
+      <text x="696" y="76" fill="#b8763a" font-size="11" text-anchor="end">Covered Call</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">涨破行权价时少赚，其他情况多赚</figcaption>
+</figure>
+<hr>
+<h2>一、策略速览</h2>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody>
+<tr><td><strong>结构</strong></td><td>持有 100 股股票 + 卖出 1 张 Call（行权价高于现价）</td></tr>
+<tr><td><strong>适用场景</strong></td><td>持有股票，温和看多，认为短期不会大涨</td></tr>
+<tr><td><strong>最大收益</strong></td><td>（行权价 − 现价）+ 权利金</td></tr>
+<tr><td><strong>最大亏损</strong></td><td>股票跌到 0 − 权利金（仍是持股风险）</td></tr>
+<tr><td><strong>盈亏平衡点</strong></td><td>现价 − 权利金</td></tr>
+<tr><td><strong>净 Greeks</strong></td><td>+Delta（减弱）, −Gamma, +Theta, −Vega</td></tr>
+</tbody></table></div>
+<hr>
+<h2>二、核心逻辑：用「上涨上限」换「权利金收入」</h2>
+<p>Covered Call 本质是：<strong>你承诺在股价涨到行权价时卖出股票，换取一笔权利金。</strong></p>
+<h3>两种结果</h3>
+<h4>结果 ①：股价没涨到行权价</h4>
+<p>Call 作废，你<strong>白赚权利金</strong>，股票还在手里。</p>
+<h4>结果 ②：股价涨破行权价</h4>
+<p>Call 被行权，你<strong>以行权价卖出股票</strong>。你赚了（行权价 − 现价）+ 权利金，但<strong>少赚了</strong>超出行权价的那部分涨幅。</p>
+<h3>心态关键</h3>
+<p><strong>卖 Covered Call 前，问自己：「如果这只股票涨破行权价，我愿不愿意在这个价位卖出？」</strong></p>
+<ul>
+<li>愿意 → 卖（无论涨不涨你都满意）</li>
+<li>不愿意（觉得会大涨）→ 别卖，或者把行权价定高一点</li>
+</ul>
+<blockquote class="lesson-pull-quote">💡 这是 Covered Call 的「灵魂拷问」——跟 CSP 类似，必须接受「可能被卖飞」的现实。</blockquote>
+<hr>
+<h2>三、Covered Call 的收益结构对比</h2>
+<p>假设持有 100 股 <a href="https://lianyanshe.com/stockanalysis/?ticker=AAPL">AAPL</a>（成本 200），卖 210C，收权利金 3：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>到期股价</th><th>纯持股盈亏</th><th>Covered Call 盈亏</th><th>差异</th></tr></thead><tbody>
+<tr><td>190</td><td>−1000</td><td>−700（+权利金）</td><td>CC 多赚 300</td></tr>
+<tr><td>200</td><td>0</td><td>+300</td><td>CC 多赚 300</td></tr>
+<tr><td>210</td><td>+1000</td><td>+1300</td><td>CC 多赚 300</td></tr>
+<tr><td>220</td><td>+2000</td><td>+1300（封顶）</td><td>CC 少赚 700</td></tr>
+<tr><td>250</td><td>+5000</td><td>+1300（封顶）</td><td>CC 少赚 3700</td></tr>
+</tbody></table></div>
+<p><strong>核心洞察</strong>：</p>
+<ul>
+<li>股价 ≤ 行权价：Covered Call <strong>稳赚权利金</strong>，比纯持股多赚</li>
+<li>股价 &gt; 行权价：Covered Call <strong>收益封顶</strong>，少赚超出部分</li>
+</ul>
+<hr>
+<h2>四、选合约的三个维度</h2>
+<h3>维度 ①：行权价（卖出价）</h3>
+<ul>
+<li>选<strong>你愿意卖出的价格</strong>（通常是阻力位或目标价）</li>
+<li>越虚值（越高）→ 被行权概率低，但权利金少</li>
+<li>越实值（越低）→ 权利金多，但容易卖飞</li>
+<li><strong>新手推荐 Delta 0.2–0.3 的虚值 Call</strong>（胜率高 + 权利金尚可）</li>
+</ul>
+<h3>维度 ②：到期日</h3>
+<ul>
+<li><strong>30–45 天</strong>是甜区：Theta 加速，权利金可观</li>
+<li>跟 CSP 类似</li>
+</ul>
+<h3>维度 ③：IV</h3>
+<ul>
+<li><strong>IV 越高，权利金越多</strong>，Covered Call 越划算</li>
+<li>高 IV 股票（如 <a href="https://lianyanshe.com/stockanalysis/?ticker=TSLA">TSLA</a>）的 Covered Call 权利金丰厚，但被卖飞概率也高</li>
+</ul>
+<hr>
+<h2>五、Covered Call 的优势与代价</h2>
+<h3>优势</h3>
+<ol>
+<li><strong>持续现金流</strong>：每月收权利金，降低持股成本</li>
+<li><strong>风险低于纯持股</strong>：权利金提供下行缓冲（盈亏平衡点降低）</li>
+<li><strong>简单易懂</strong>：持股党最容易上手的期权策略</li>
+<li><strong>权限要求低</strong>：Level 1 就能做</li>
+</ol>
+<h3>代价</h3>
+<ol>
+<li><strong>上涨封顶</strong>：错失暴涨收益</li>
+<li><strong>下行风险仍在</strong>：股票跌你还是亏（只是少亏一点权利金）</li>
+<li><strong>股票可能被卖飞</strong>：被行权后失去股票</li>
+</ol>
+<hr>
+<h2>六、实战流程与 Roll 技巧</h2>
+<h3>标准流程</h3>
+<ol>
+<li>持有 100 股（整数倍）长期看好的股票</li>
+<li>卖 30–45 天到期的虚值 Call（Delta 0.2–0.3）</li>
+<li>管理：</li>
+</ol>
+<ul>
+<li style="margin-left:2.2em">权利金跌到 80% 利润时平仓（提前锁定 + 重新卖下一张）</li>
+<li style="margin-left:2.2em">股价接近行权价时决定：接受被行权，或 Roll（详见 8.4）</li>
+</ul>
+<ol>
+<li>到期：</li>
+</ol>
+<ul>
+<li style="margin-left:2.2em">没被行权：权利金落袋，卖下一张</li>
+<li style="margin-left:2.2em">被行权：股票卖出，获利了结</li>
+</ul>
+<h3>Roll（展期）技巧</h3>
+<p>当股价涨到行权价附近，你又不想卖飞，可以 Roll：</p>
+<ul>
+<li>买回当前 Call（平仓）</li>
+<li>卖一张更高行权价 + 更远到期的 Call</li>
+<li>净效果：延长持有 + 抬高卖出价</li>
+</ul>
+<p>详见 8.4 Covered Call Roll。</p>
+<hr>
+<h2>七、什么样的股票适合 Covered Call</h2>
+<div class="lesson-table-wrap"><table><thead><tr><th>特征</th><th>适合度</th></tr></thead><tbody>
+<tr><td>长期看好、基本面稳健</td><td>★★★★★</td></tr>
+<tr><td>温和波动、不太暴涨</td><td>★★★★★</td></tr>
+<tr><td>高 IV（权利金丰厚）</td><td>★★★★</td></tr>
+<tr><td>高分红蓝筹（如 JNJ/KO）</td><td>★★★★</td></tr>
+<tr><td>暴涨型成长股（怕卖飞）</td><td>★★</td></tr>
+<tr><td>高危投机股（怕暴跌）</td><td>★</td></tr>
+</tbody></table></div>
+<p><strong>核心</strong>：Covered Call 适合「想持有 + 不怕卖飞 + 想增收」的稳健持股。</p>
+<hr>
+<h3>老李案例</h3>
+<p>老李持有 200 股 KO（可口可乐，成本 60），长期收息。他开始做 Covered Call 增收：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody>
+<tr><td>持股</td><td>200 股 KO，现价 62</td></tr>
+<tr><td>操作</td><td>卖 2 张 65C（30 天），每张收 0.80，共收 160</td></tr>
+<tr><td>心理准备</td><td>涨到 65 愿意卖（目标价）</td></tr>
+<tr><td>结果 1（横盘）</td><td>KO 30 天后 63，Call 作废，<strong>白赚 160</strong></td></tr>
+<tr><td>结果 2（涨破）</td><td>KO 涨到 67，Call 被行权，65 卖出 200 股</td></tr>
+</tbody></table></div>
+<p>老李的算账（以结果 2 为例）：</p>
+<ul>
+<li>卖出价 65，成本 62，每股赚 3，共 600</li>
+<li>加权利金 160</li>
+<li><strong>总赚 760</strong>（如果没有 Covered Call，涨到 67 能赚 1000，少赚 240，但老李觉得 65 卖也满意）</li>
+</ul>
+<p><strong>老李的复盘</strong>：「Covered Call 是持股党的『打工赚外快』。我本来就想在 65 减仓，卖 Call 让我多收 160 美元。就算被卖飞，我也接受——因为我定的是真心想卖的价格。」</p>
+<p><strong>老李的铁律</strong>：</p>
+<ul>
+<li>只在「真心想卖出」的行权价上卖 Call</li>
+<li>不在暴涨型股票上卖低行权价 Call（怕卖飞）</li>
+<li>每月稳定做，年化能多收 10–15% 权利金</li>
+</ul>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>在暴涨股上卖低行权价 Call</strong>：被卖飞，错过大涨。正确做法：行权价定在「愿意卖」的位置。</li>
+<li><strong>以为 Covered Call 是「稳赚」</strong>：股票跌你还是亏。正确做法：CC 只是增收，不消除下行风险。</li>
+<li><strong>重仓单一股票做 CC</strong>：股票暴跌，权利金杯水车薪。正确做法：分散 + 选稳健股。</li>
+<li><strong>不计算被行权的后果</strong>：被行权后资金/仓位变化没预案。正确做法：提前想好接不接受。</li>
+<li><strong>Roll 成坏习惯</strong>：每次快被行权就 Roll，越 Roll 越深（详见 8.5）。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ Covered Call 的结构和两种结果是什么？</li>
+<li>☐ 卖 Covered Call 前的「灵魂拷问」是什么？</li>
+<li>☐ Covered Call 相比纯持股，优势和代价分别是什么？</li>
+<li>☐ 什么样的股票适合做 Covered Call？</li>
+<li>☐ 股价涨破行权价时，你有哪两种处理方式？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="cash-secured-put.html" class="content-next-link" data-go="advanced:04-02">4.2 Cash-Secured Put</a></li>
+<li>下一篇：<a href="bull-bear-vertical-spreads.html" class="content-next-link" data-go="advanced:04-04">4.4 牛市 / 熊市价差</a></li>
+<li>相关：<a href="rolling-covered-calls.html" class="content-next-link" data-go="advanced:08-04">8.4 卖方展期：Covered Call</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="cash-secured-put.html">← 4.2 Cash-Secured Put：被低估的「抄底 + 收租」利器</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="bull-bear-vertical-spreads.html">4.4 牛市 / 熊市价差（Bull/Bear Call &amp; Put Spread） →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/covered-call.html">备兑开仓 Covered Call 是什么？</a></li>
+<li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/advanced/04-03">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script>window.__CF$cv$params={r:'a646f37dcca02b78',t:'MTc5NjM0NjgzMw==',u:'01a23e9d6acd77c39e6d21864896db9a',ut:'iPYRX8B_P.5K2LltNeAt4N4Mi0gdxceUM3SJhfIL_9I-1796346833-1.2.1.1-xFN3wpnAcjYZlGGiquJXTGJlsGnE4gPNxiCe1u71.DasZQEU.EidYFvIwRxcbaZX8fgLX2kk15iHuTWq_B4nHSwAW8HPj8xogcMeW5dIDIk',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f37dcca02b78',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

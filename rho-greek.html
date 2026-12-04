@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3.5 Rho：利率因子（为什么实战中可以忽略） | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="3.5 Rho：利率因子（为什么实战中可以忽略）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/rho-greek.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="3.5 Rho：利率因子（为什么实战中可以忽略） | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="3.5 Rho：利率因子（为什么实战中可以忽略）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/rho-greek.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="3.5 Rho：利率因子（为什么实战中可以忽略） | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="3.5 Rho：利率因子（为什么实战中可以忽略）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"3.5 Rho：利率因子（为什么实战中可以忽略）","description":"3.5 Rho：利率因子（为什么实战中可以忽略）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/rho-greek.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"3.5 Rho：利率因子（为什么实战中可以忽略）","item":"https://lianyanshe.com/courses/us-options/rho-greek.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="3.5 Rho：利率因子（为什么实战中可以忽略）" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 03-05 课</span>
+  </nav>
+  <h1>3.5 Rho：利率因子（为什么实战中可以忽略）</h1>
+  <p class="lesson-lead">Rho = 利率每变动 1%，期权变动多少。它是五大 Greeks 里最被冷落的一个——因为利率变化慢、影响小，实战中通常可以忽略。但理解它的逻辑，能帮你搞懂「为什么 Call 略贵于 Put」的深层</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：Greeks 希腊字母篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>Rho = 利率每变动 1%，期权变动多少。它是五大 Greeks 里最被冷落的一个——因为利率变化慢、影响小，实战中通常可以忽略。但理解它的逻辑，能帮你搞懂「为什么 Call 略贵于 Put」的深层原因。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>Rho 对 Call/Put 的影响方向</td><td>Call 正、Put 负</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 280" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="280" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Rho 对 Call / Put</text>
+      <rect x="40" y="52" width="300" height="200" rx="10" fill="#f5efe1" stroke="#5a8c5a" stroke-width="1.5"/>
+      <rect x="380" y="52" width="300" height="200" rx="10" fill="#f5efe1" stroke="#b85959" stroke-width="1.5"/>
+      <text x="190" y="82" fill="#5a8c5a" font-size="14" font-weight="700" text-anchor="middle">Call · Rho &gt; 0</text>
+      <text x="530" y="82" fill="#b85959" font-size="14" font-weight="700" text-anchor="middle">Put · Rho &lt; 0</text>
+      <text x="60" y="120" fill="#5e4f37" font-size="13">• 利率↑ → Call 更贵</text><text x="60" y="148" fill="#5e4f37" font-size="13">• 远期成本上升</text><text x="60" y="176" fill="#5e4f37" font-size="13">• 实战影响通常较小</text><text x="390" y="120" fill="#5e4f37" font-size="13">• 利率↑ → Put 更便宜</text><text x="390" y="148" fill="#5e4f37" font-size="13">• 影响弱于 Vega/Theta</text><text x="390" y="176" fill="#5e4f37" font-size="13">• 长周期 LEAPS 才明显</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">Call 正、Put 负</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、Rho 的定义</h3>
+<p><strong>Rho = 无风险利率每变动 1%（绝对百分点），期权权利金变动多少美元。</strong></p>
+<ul>
+<li>一张 Rho = 0.05 的 Call：利率升 1% → 权利金涨 0.05 美元/股</li>
+<li>一张 Rho = -0.03 的 Put：利率升 1% → 权利金跌 0.03 美元/股</li>
+</ul>
+<h3>二、符号：Call 为正，Put 为负</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th></th><th>Rho</th><th>含义</th></tr></thead><tbody>
+<tr><td><strong>Call</strong></td><td>正</td><td>利率升 → Call 升</td></tr>
+<tr><td><strong>Put</strong></td><td>负</td><td>利率升 → Put 跌</td></tr>
+</tbody></table></div>
+<h4>为什么 Call 的 Rho 为正？</h4>
+<p>买 Call 等于「延迟付款买股票」——你不用现在付全款，只付权利金。利率越高，延迟付款越划算（省下的钱可以赚利息），所以 Call 越值钱。</p>
+<h4>为什么 Put 的 Rho 为负？</h4>
+<p>买 Put 等于「延迟收款卖股票」——你以后才拿到卖股票的钱。利率越高，延迟收款越亏（晚拿到的钱贬值更多），所以 Put 越不值钱。</p>
+<h3>三、为什么实战中可以忽略 Rho</h3>
+<h4>理由 ①：利率变化慢</h4>
+<p>无风险利率（如美国国债收益率）变化非常缓慢，不像股价那样天天大幅波动。短期（几周到几个月）内，利率可能完全不动，或只动 0.25%。</p>
+<h4>理由 ②：Rho 数值极小</h4>
+<p>典型 30 天期权的 Rho：&lt; 0.02</p>
+<ul>
+<li>利率变 0.25% → 权利金变 0.02 × 0.25 = 0.005 美元</li>
+<li>一张合约影响：0.5 美元</li>
+</ul>
+<p>对比 Delta、Theta、Vega 的影响（几十到几百美元），Rho 的影响可以忽略不计。</p>
+<h4>理由 ③：被其他 Greek 完全盖过</h4>
+<p>实战中期权盈亏主要由 Delta（方向）、Theta（时间）、Vega（波动率）决定。Rho 的影响通常小一个数量级以上，淹没在噪声里。</p>
+<h3>四、什么时候 Rho 才有意义</h3>
+<p>Rho 并非完全没用，在以下场景需要考虑：</p>
+<h4>场景 ①：超长期期权（LEAPS）</h4>
+<p>LEAPS（1–3 年到期）的 Rho 较大，因为利率在长期内影响累积。一张 2 年期 LEAPS Call 的 Rho 可能 0.20+，利率变 1% 影响就 20 美元/张，开始值得考虑。</p>
+<h4>场景 ②：利率剧烈变化期</h4>
+<p>如美联储加息周期，利率几个月内变 2–3%，长期期权的 Rho 影响就会显现。</p>
+<h4>场景 ③：理论分析</h4>
+<p>做期权定价模型、套利分析时，Rho 不能忽略（虽然实务交易可以）。</p>
+<h3>五、Rho 的实战建议</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>场景</th><th>是否考虑 Rho</th></tr></thead><tbody>
+<tr><td>短中期期权交易（&lt; 6 个月）</td><td>忽略</td></tr>
+<tr><td>超长期 LEAPS</td><td>略微考虑</td></tr>
+<tr><td>利率剧烈变化期</td><td>略微考虑</td></tr>
+<tr><td>日常盯盘</td><td>不用看</td></tr>
+<tr><td>理论分析</td><td>必须算</td></tr>
+</tbody></table></div>
+<p><strong>新手结论</strong>：<strong>Rho 知道概念即可，实战中基本不用管</strong>。把精力放在 Delta、Gamma、Theta、Vega 上，那才是真正的战场。</p>
+<h3>六、五大 Greeks 总览（阶段性总结）</h3>
+<p>到这里，五大 Greeks 都讲完了，做个总览：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>Greek</th><th>衡量</th><th>买方</th><th>卖方</th><th>实战重要度</th></tr></thead><tbody>
+<tr><td><strong>Delta</strong></td><td>方向</td><td>正</td><td>负</td><td>★★★★★</td></tr>
+<tr><td><strong>Gamma</strong></td><td>加速度</td><td>正（有利）</td><td>负（不利）</td><td>★★★★★</td></tr>
+<tr><td><strong>Theta</strong></td><td>时间</td><td>负（成本）</td><td>正（收益）</td><td>★★★★★</td></tr>
+<tr><td><strong>Vega</strong></td><td>波动率</td><td>正</td><td>负</td><td>★★★★★</td></tr>
+<tr><td><strong>Rho</strong></td><td>利率</td><td>Call 正 / Put 负</td><td>反之</td><td>★</td></tr>
+</tbody></table></div>
+<p><strong>核心四件套</strong>：Delta（方向）+ Gamma（爆发/爆仓）+ Theta（时间成本）+ Vega（IV 风险）。下一篇 3.6 我们会把它们综合起来，教你怎么「同框看」。</p>
+<hr>
+<h3>老李案例</h3>
+<p>老李问朋友：「Rho 到底要不要看？」朋友说：「我做了 5 年期权，从没因为 Rho 亏过钱，也没因为 Rho 赚过钱。」</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody>
+<tr><td>老李的某张 Call</td><td>30 天到期，Rho = 0.03</td></tr>
+<tr><td>假设利率升 0.5%</td><td>权利金影响 = 0.03 × 0.5 = 0.015 美元/股</td></tr>
+<tr><td>一张合约影响</td><td>1.5 美元</td></tr>
+</tbody></table></div>
+<p>对比同一张 Call 的其他 Greek：</p>
+<ul>
+<li>Delta 0.5：标的涨 1 美元 → 影响合约束 50 美元</li>
+<li>Theta -0.05：每天影响约 5 美元</li>
+<li>Vega 0.08：IV 升 1% → 影响合约 8 美元</li>
+</ul>
+<p><strong>老李的领悟</strong>：「Rho 的影响是 Delta 的 1/30、Theta 的 1/3、Vega 的 1/5。完全淹没在其他 Greek 里。所以我盯盘只看前四个，Rho 当它不存在。」</p>
+<p>但他也记住一个例外：「<strong>如果做 1 年以上的 LEAPS，Rho 会变大，到时候再考虑。日常短期交易，Rho = 0。</strong>」</p>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>过度关注 Rho</strong>：浪费时间，影响小。正确做法：忽略。</li>
+<li><strong>完全不知道 Rho</strong>：被问到时答不上来。正确做法：知道概念和方向即可。</li>
+<li><strong>做 LEAPS 忽视 Rho</strong>：超长期期权 Rho 较大，利率变化有影响。正确做法：长期期权略微考虑。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ Rho 衡量什么？Call 和 Put 的 Rho 符号分别是？</li>
+<li>☐ 为什么实战中可以忽略 Rho？</li>
+<li>☐ 什么情况下 Rho 才需要考虑？</li>
+<li>☐ 五大 Greeks 里，实战最重要的是哪四个？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="vega-greek.html" class="content-next-link" data-go="beginner:03-04">3.4 Vega</a></li>
+<li>下一篇：<a href="greeks-four-risks.html" class="content-next-link" data-go="beginner:03-06">3.6 四维风险同框看</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="vega-greek.html">← 3.4 Vega：波动率一跳，账户变多少</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="greeks-four-risks.html">3.6 四维风险同框看：一张图读懂「我到底在赌什么」 →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/beginner/03-05">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>window.__CF$cv$params={r:'a646f564eb6219b7',t:'MTc5NjM0NjkxMQ==',u:'01a23e9e9b7b76c3bb43dd008ce20929',ut:'RXb4ezZc19dWcekjn6sAOjzDRDxtgI.FcsdCK3TdlN4-1796346911-1.2.1.1-eBMOScD9IAZylOToUdxH31kER2hHiXY7G0z6yO9YJVCg3qG.LbW1RhWiueXKC6MFn8YFNyRgBKYaR.dnxBOP6dPwtZb1EEsUBf7YOHuK3SM',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f564eb6219b7',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>

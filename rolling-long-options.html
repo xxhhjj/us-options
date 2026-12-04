@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8.2 买方展期：延长持有 + 调行权价 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="8.2 买方展期：延长持有 + 调行权价。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/rolling-long-options.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="8.2 买方展期：延长持有 + 调行权价 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="8.2 买方展期：延长持有 + 调行权价。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/rolling-long-options.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="8.2 买方展期：延长持有 + 调行权价 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="8.2 买方展期：延长持有 + 调行权价。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"8.2 买方展期：延长持有 + 调行权价","description":"8.2 买方展期：延长持有 + 调行权价。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/rolling-long-options.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"8.2 买方展期：延长持有 + 调行权价","item":"https://lianyanshe.com/courses/us-options/rolling-long-options.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="8.2 买方展期：延长持有 + 调行权价" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 08-02 课</span>
+  </nav>
+  <h1>8.2 买方展期：延长持有 + 调行权价</h1>
+  <p class="lesson-lead">买方展期（Roll）= 「再给判断一次机会」。当你方向判断仍成立，只是时间不够，可以平掉快到期的合约，换一张更远到期的。但记住：时间是买方的敌人，展期是「花钱买时间」，每次展期都在追加成本——展期不是</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：展期与自救技巧篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>买方展期（Roll）= 「再给判断一次机会」。当你方向判断仍成立，只是时间不够，可以平掉快到期的合约，换一张更远到期的。但记住：时间是买方的敌人，展期是「花钱买时间」，每次展期都在追加成本——展期不是无限续命，最多两次，否则越展越深。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>买方 Roll out 示意</td><td>平近月 + 开远月</td></tr>
+<tr><td>图 2</td><td>展期成本累积图</td><td>每次展期的追加</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 260" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="260" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">买方 Roll Out（换更远月）</text>
+      <rect x="60" y="90" width="200" height="80" rx="10" fill="#f5efe1" stroke="#b85959"/>
+      <text x="160" y="125" fill="#2a2419" font-size="13" font-weight="700" text-anchor="middle">平仓当前合约</text>
+      <text x="160" y="148" fill="#786747" font-size="11" text-anchor="middle">Close</text>
+      <path d="M270,130 L340,130" stroke="#b8763a" stroke-width="2.5"/>
+      <polygon points="340,130 328,124 328,136" fill="#b8763a"/>
+      <rect x="350" y="90" width="200" height="80" rx="10" fill="#f5efe1" stroke="#5a8c5a"/>
+      <text x="450" y="125" fill="#2a2419" font-size="13" font-weight="700" text-anchor="middle">开更远/更优合约</text>
+      <text x="450" y="148" fill="#786747" font-size="11" text-anchor="middle">Open (Roll)</text>
+      <text x="600" y="135" fill="#5e4f37" font-size="12">同执行价延月</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">平近月 + 开远月</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 260" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="260" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">买方 Roll Out（换更远月）</text>
+      <rect x="60" y="90" width="200" height="80" rx="10" fill="#f5efe1" stroke="#b85959"/>
+      <text x="160" y="125" fill="#2a2419" font-size="13" font-weight="700" text-anchor="middle">平仓当前合约</text>
+      <text x="160" y="148" fill="#786747" font-size="11" text-anchor="middle">Close</text>
+      <path d="M270,130 L340,130" stroke="#b8763a" stroke-width="2.5"/>
+      <polygon points="340,130 328,124 328,136" fill="#b8763a"/>
+      <rect x="350" y="90" width="200" height="80" rx="10" fill="#f5efe1" stroke="#5a8c5a"/>
+      <text x="450" y="125" fill="#2a2419" font-size="13" font-weight="700" text-anchor="middle">开更远/更优合约</text>
+      <text x="450" y="148" fill="#786747" font-size="11" text-anchor="middle">Open (Roll)</text>
+      <text x="600" y="135" fill="#5e4f37" font-size="12">同执行价延月</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">每次展期的追加</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、买方展期的典型场景</h3>
+<h4>场景 ①：时间不够，判断仍成立</h4>
+<p>你买了一张 30 天 Call，预期标的涨 10%。20 天过去，标的只涨了 3%（方向对，但慢了）。Call 还有 10 天到期，时间价值快没了。</p>
+<p><strong>选择</strong>：Roll out 到 60 天到期，给判断更多时间。</p>
+<h4>场景 ②：临近到期，不想归零</h4>
+<p>买方头寸接近到期，虚值，即将归零。你仍看好方向，不想认亏。</p>
+<p><strong>选择</strong>：Roll out（但风险大，详见下文）。</p>
+<h4>场景 ③：调整行权价</h4>
+<p>标的涨了一些，你的 Call 变实值。你想锁定部分利润 + 继续持有。</p>
+<p><strong>选择</strong>：Roll up（卖掉当前 Call + 买更高行权价 Call + 远月）。</p>
+<h3>二、买方 Roll 的基本操作</h3>
+<h4>Roll Out（延长到期）</h4>
+<ul>
+<li>平掉近月 Call（Sell to Close）</li>
+<li>开远月同行权价 Call（Buy to Open）</li>
+<li>通常净支出（远月更贵）</li>
+</ul>
+<h4>Roll Up（调高行权价，Call）</h4>
+<ul>
+<li>平掉当前 Call</li>
+<li>开更高行权价 + 远月 Call</li>
+<li>可能净收入（更高行权价更便宜）</li>
+</ul>
+<h4>Roll Out and Up（综合）</h4>
+<ul>
+<li>平掉当前 Call</li>
+<li>开更高行权价 + 远月 Call</li>
+<li>净成本视情况</li>
+</ul>
+<h3>三、买方展期的成本计算</h3>
+<p><strong>关键</strong>：展期不是免费的，每次都要算清楚。</p>
+<h4>成本 ①：时间价值差</h4>
+<p>远月比近月贵，Roll out 通常要补钱。</p>
+<p>例：</p>
+<ul>
+<li>平 30 天 Call（收 3.0）</li>
+<li>开 60 天 Call（花 4.5）</li>
+<li><strong>净支出 1.5/股，一张补 150 美元</strong></li>
+</ul>
+<h4>成本 ②：累计追加</h4>
+<p>如果你连续展期，成本累积：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>展期次数</th><th>累计成本</th></tr></thead><tbody>
+<tr><td>原始</td><td>500</td></tr>
+<tr><td>第 1 次 Roll</td><td>+150 = 650</td></tr>
+<tr><td>第 2 次 Roll</td><td>+200 = 850</td></tr>
+<tr><td>第 3 次 Roll</td><td>+250 = 1100</td></tr>
+</tbody></table></div>
+<p><strong>越展越贵</strong>（因为每次标的可能更远离行权价，远月更贵）。</p>
+<h4>成本 ③：盈亏平衡点抬升</h4>
+<p>每次 Roll 补钱，你的总成本增加，<strong>盈亏平衡点也抬升</strong>。标的要涨更多才能让你回本。</p>
+<h3>四、买方展期的决策标准</h3>
+<h4>标准 ①：原判断必须仍然成立</h4>
+<ul>
+<li>标的基本面/技术面没变</li>
+<li>方向判断仍有效</li>
+<li>只是因为「时间慢了」或「波动不及预期」</li>
+</ul>
+<p><strong>如果判断已失效 → 止损，不展期。</strong></p>
+<h4>标准 ②：展期后胜率要提升</h4>
+<ul>
+<li>展期给了更多时间 → 标的有更大概率涨到目标</li>
+<li>展期后盈亏平衡点抬升 → 但仍在合理范围</li>
+</ul>
+<p><strong>如果展期后盈亏平衡点离谱 → 不展期。</strong></p>
+<h4>标准 ③：累计成本可控</h4>
+<ul>
+<li>展期的追加成本在风险预算内</li>
+<li>总成本（原始 + 追加）不超过单笔上限</li>
+</ul>
+<p><strong>如果累计超标 → 止损。</strong></p>
+<h4>标准 ④：展期次数 ≤ 2</h4>
+<ul>
+<li>第一次展期：合理</li>
+<li>第二次展期：谨慎</li>
+<li>第三次展期：<strong>禁止</strong>（越展越深）</li>
+</ul>
+<h3>五、买方展期的正确姿势</h3>
+<h4>姿势 ①：提前规划，不要拖到最后</h4>
+<ul>
+<li>离到期 2 周就开始评估是否展期</li>
+<li>不要等到最后 1–2 天（流动性差 + Theta 凌迟）</li>
+</ul>
+<h4>姿势 ②：展期 + 调整行权价</h4>
+<ul>
+<li>如果标的已经涨了一些，Roll up（调高行权价）锁定部分利润</li>
+<li>不要死守原行权价</li>
+</ul>
+<h4>姿势 ③：展期后重新评估止损</h4>
+<ul>
+<li>展期 = 新的交易，要重新设止损</li>
+<li>展期后继续亏 → 果断止损</li>
+</ul>
+<h4>姿势 ④：考虑直接换策略</h4>
+<ul>
+<li>与其展期，不如平仓后用更优策略重新进场</li>
+<li>如：展期 Call → 平仓后改用 Bull Call Spread（成本更低）</li>
+</ul>
+<h3>六、买方展期的反面：为什么不展期可能更好</h3>
+<h4>理由 ①：时间是敌人</h4>
+<p>买方展期 = 花钱买时间。但时间还是敌人，远月也有 Theta。你只是把亏损延后了。</p>
+<h4>理由 ②：可能越展越深</h4>
+<p>如果方向错了，展期只是让你多亏追加的钱。</p>
+<h4>理由 ③：止损更干脆</h4>
+<p>亏 500 止损，vs 展期后亏 800 止损——前者更好。</p>
+<h4>理由 ④：机会成本</h4>
+<p>展期占用的资金，本可用于更好的机会。</p>
+<h3>七、买方展期 vs 卖方展期</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th></th><th>买方展期</th><th>卖方展期</th></tr></thead><tbody>
+<tr><td>目的</td><td>延长持有，等回本</td><td>调整行权价，降低风险</td></tr>
+<tr><td>成本</td><td>通常净支出</td><td>通常净收入（卖方收权利金）</td></tr>
+<tr><td>风险</td><td>越展越亏（时间敌人）</td><td>越展风险敞口越大</td></tr>
+<tr><td>适合</td><td>判断仍成立 + 时间不够</td><td>被套但可调整</td></tr>
+<tr><td>不适合</td><td>判断失效</td><td>严重被套</td></tr>
+</tbody></table></div>
+<p><strong>买方展期更危险</strong>，因为时间是敌人。卖方展期至少时间站在自己这边。</p>
+<hr>
+<h3>老李案例</h3>
+<p>老李的一次成功买方展期：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody>
+<tr><td>原始</td><td>买 <a href="https://lianyanshe.com/stockanalysis/?ticker=NVDA">NVDA</a> 120C（30 天），花 500</td></tr>
+<tr><td>20 天后</td><td>NVDA 124（涨了但慢），Call 值 350</td></tr>
+<tr><td>判断</td><td>NVDA 基本面强，方向对，只是慢</td></tr>
+<tr><td>操作</td><td>Roll out：平 30 天 Call（收 350），开 60 天 120C（花 550），净支出 200</td></tr>
+<tr><td>累计成本</td><td>500 + 200 = 700</td></tr>
+<tr><td>40 天后</td><td>NVDA 涨到 135，Call 值 1600</td></tr>
+<tr><td>平仓</td><td>赚 1600 − 700 = <strong>900</strong></td></tr>
+</tbody></table></div>
+<p><strong>老李的复盘</strong>：「这次展期成功，因为：① 判断仍成立；② 展期成本可控（200）；③ 只展了一次；④ 展期后重新设了止损。但我知道，如果 NVDA 没涨，我会多亏 200。」</p>
+<p>对比老李的失败展期：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody>
+<tr><td>原始</td><td>买某股 Call，花 500</td></tr>
+<tr><td>第 1 次展期</td><td>补 200，累计 700</td></tr>
+<tr><td>第 2 次展期</td><td>补 300，累计 1000</td></tr>
+<tr><td>第 3 次展期</td><td>补 400，累计 1400</td></tr>
+<tr><td>最终</td><td>标的没涨，全部归零，<strong>亏 1400</strong></td></tr>
+</tbody></table></div>
+<p>如果第一次止损，只亏 500。连续展期多亏了 900。</p>
+<p><strong>老李的铁律</strong>：</p>
+<ul>
+<li>展期最多 2 次</li>
+<li>每次展期前重新评估判断</li>
+<li>累计成本超原始 2 倍就止损</li>
+<li>展期后必须设止损</li>
+</ul>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>连续展期</strong>：越展越深。正确做法：最多 2 次。</li>
+<li><strong>判断失效还展期</strong>：方向错了，展期 = 多亏。正确做法：判断失效就止损。</li>
+<li><strong>不算累计成本</strong>：不知不觉超预算。正确做法：每次展期算总账。</li>
+<li><strong>展期后不止损</strong>：展期 = 新交易，必须设止损。正确做法：展期后重新设止损。</li>
+<li><strong>拖到最后才展期</strong>：流动性差 + Theta 凌迟。正确做法：提前 2 周评估。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ 买方展期的典型场景有哪些？</li>
+<li>☐ 买方展期的成本包括什么？</li>
+<li>☐ 买方展期的四个决策标准是什么？</li>
+<li>☐ 为什么说「时间是买方的敌人」影响展期？</li>
+<li>☐ 买方展期最多几次？为什么？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="what-is-rolling.html" class="content-next-link" data-go="advanced:08-01">8.1 Roll 是什么</a></li>
+<li>下一篇：<a href="rolling-short-puts.html" class="content-next-link" data-go="advanced:08-03">8.3 卖方展期①：被套的 Put</a></li>
+<li>相关：<a href="four-stop-loss-methods.html" class="content-next-link" data-go="advanced:06-02">6.2 四种止损法</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="what-is-rolling.html">← 8.1 Roll（展期）是什么：为什么做、何时做、怎么做</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="rolling-short-puts.html">8.3 卖方展期 ①：被套的 Put，Roll down &amp; out 还是接盘 →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/advanced/08-02">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>window.__CF$cv$params={r:'a646f5b14bf507c6',t:'MTc5NjM0NjkyMw==',u:'01a23e9ecb2472beb844afcde6685885',ut:'cjumS0zOeaRYYB3rK6HgyILTUHNu1e4PNhRLyEz4o_E-1796346923-1.2.1.1-YsX.y_ZcZwitRdHd_722iuEG8jqhjaCc4RTLLzh3jVzgAm0f73cg_AA.IgvAdke3Agq5nh7fFuWlztDEL_2F2lclVNbCH4qBTtWkRSVSoO8',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f5b14bf507c6',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3.6 四维风险同框看：一张图读懂「我到底在赌什么」 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="3.6 四维风险同框看：一张图读懂「我到底在赌什么」。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/greeks-four-risks.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="3.6 四维风险同框看：一张图读懂「我到底在赌什么」 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="3.6 四维风险同框看：一张图读懂「我到底在赌什么」。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/greeks-four-risks.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="3.6 四维风险同框看：一张图读懂「我到底在赌什么」 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="3.6 四维风险同框看：一张图读懂「我到底在赌什么」。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"3.6 四维风险同框看：一张图读懂「我到底在赌什么」","description":"3.6 四维风险同框看：一张图读懂「我到底在赌什么」。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成…","url":"https://lianyanshe.com/courses/us-options/greeks-four-risks.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"3.6 四维风险同框看：一张图读懂「我到底在赌什么」","item":"https://lianyanshe.com/courses/us-options/greeks-four-risks.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="3.6 四维风险同框看：一张图读懂「我到底在赌什么」" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 03-06 课</span>
+  </nav>
+  <h1>3.6 四维风险同框看：一张图读懂「我到底在赌什么」</h1>
+  <p class="lesson-lead">每一笔期权交易，你都在同时承担四个维度的风险：方向（Delta）、加速度（Gamma）、时间（Theta）、波动率（Vega）。把它们同框看，你才知道自己「到底在赌什么」——是赌方向、赌时间、还是赌波</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：Greeks 希腊字母篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>每一笔期权交易，你都在同时承担四个维度的风险：方向（Delta）、加速度（Gamma）、时间（Theta）、波动率（Vega）。把它们同框看，你才知道自己「到底在赌什么」——是赌方向、赌时间、还是赌波动率？这决定了你的交易逻辑和风控重点。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>四维风险同框表</td><td>一张表读懂每种头寸的四维敞口</td></tr>
+<tr><td>图 2</td><td>组合 Greeks 看板</td><td>多腿组合的净 Greeks 计算</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 280" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="280" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="32" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">四维风险同框（Δ Γ Θ ν）</text>
+        <rect x="40" y="70" width="155" height="150" rx="12" fill="#f5efe1" stroke="#5a8c5a" stroke-width="1.6"/>
+        <text x="117" y="120" fill="#5a8c5a" font-size="16" font-weight="700" text-anchor="middle">Δ Delta</text>
+        <text x="117" y="160" fill="#5e4f37" font-size="13" text-anchor="middle">方向暴露</text>
+      
+        <rect x="210" y="70" width="155" height="150" rx="12" fill="#f5efe1" stroke="#b8763a" stroke-width="1.6"/>
+        <text x="287" y="120" fill="#b8763a" font-size="16" font-weight="700" text-anchor="middle">Γ Gamma</text>
+        <text x="287" y="160" fill="#5e4f37" font-size="13" text-anchor="middle">Delta 加速度</text>
+      
+        <rect x="380" y="70" width="155" height="150" rx="12" fill="#f5efe1" stroke="#b85959" stroke-width="1.6"/>
+        <text x="457" y="120" fill="#b85959" font-size="16" font-weight="700" text-anchor="middle">Θ Theta</text>
+        <text x="457" y="160" fill="#5e4f37" font-size="13" text-anchor="middle">时间损耗</text>
+      
+        <rect x="550" y="70" width="155" height="150" rx="12" fill="#f5efe1" stroke="#4a7c8c" stroke-width="1.6"/>
+        <text x="627" y="120" fill="#4a7c8c" font-size="16" font-weight="700" text-anchor="middle">ν Vega</text>
+        <text x="627" y="160" fill="#5e4f37" font-size="13" text-anchor="middle">波动率敏感</text>
+      
+    </svg></div>
+  <figcaption class="lesson-chart-cap">一张表读懂每种头寸的四维敞口</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 280" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="280" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="32" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">四维风险同框（Δ Γ Θ ν）</text>
+        <rect x="40" y="70" width="155" height="150" rx="12" fill="#f5efe1" stroke="#5a8c5a" stroke-width="1.6"/>
+        <text x="117" y="120" fill="#5a8c5a" font-size="16" font-weight="700" text-anchor="middle">Δ Delta</text>
+        <text x="117" y="160" fill="#5e4f37" font-size="13" text-anchor="middle">方向暴露</text>
+      
+        <rect x="210" y="70" width="155" height="150" rx="12" fill="#f5efe1" stroke="#b8763a" stroke-width="1.6"/>
+        <text x="287" y="120" fill="#b8763a" font-size="16" font-weight="700" text-anchor="middle">Γ Gamma</text>
+        <text x="287" y="160" fill="#5e4f37" font-size="13" text-anchor="middle">Delta 加速度</text>
+      
+        <rect x="380" y="70" width="155" height="150" rx="12" fill="#f5efe1" stroke="#b85959" stroke-width="1.6"/>
+        <text x="457" y="120" fill="#b85959" font-size="16" font-weight="700" text-anchor="middle">Θ Theta</text>
+        <text x="457" y="160" fill="#5e4f37" font-size="13" text-anchor="middle">时间损耗</text>
+      
+        <rect x="550" y="70" width="155" height="150" rx="12" fill="#f5efe1" stroke="#4a7c8c" stroke-width="1.6"/>
+        <text x="627" y="120" fill="#4a7c8c" font-size="16" font-weight="700" text-anchor="middle">ν Vega</text>
+        <text x="627" y="160" fill="#5e4f37" font-size="13" text-anchor="middle">波动率敏感</text>
+      
+    </svg></div>
+  <figcaption class="lesson-chart-cap">多腿组合的净 Greeks 计算</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、为什么要「同框看」</h3>
+<p>前三篇我们逐个讲了 Delta、Gamma、Theta、Vega。但实战中，<strong>任何一笔期权交易都是这四个 Greek 的组合</strong>——你不可能只承担一个维度的风险。</p>
+<p>如果你只看 Delta（方向），你会困惑「为什么方向对了还亏」；只看 Theta，你会做卖方却忽视 Gamma 爆仓风险。<strong>只有把四维同框看，你才能完整理解一笔交易的盈亏来源，才能正确风控。</strong></p>
+<h3>二、四种基本头寸的四维风险表</h3>
+<p>这是期权世界的「元素周期表」，建议截图保存：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>头寸</th><th>Delta</th><th>Gamma</th><th>Theta</th><th>Vega</th><th>你在赌什么</th></tr></thead><tbody>
+<tr><td><strong>买 Call</strong></td><td>+</td><td>+</td><td>−</td><td>+</td><td>大涨（方向 + 波动放大）</td></tr>
+<tr><td><strong>卖 Call</strong></td><td>−</td><td>−</td><td>+</td><td>−</td><td>不涨（横盘 + 波动缩小）</td></tr>
+<tr><td><strong>买 Put</strong></td><td>−</td><td>+</td><td>−</td><td>+</td><td>大跌（方向 + 波动放大）</td></tr>
+<tr><td><strong>卖 Put</strong></td><td>+</td><td>−</td><td>+</td><td>−</td><td>不跌（横盘 + 波动缩小）</td></tr>
+</tbody></table></div>
+<p><strong>逐行解读</strong>：</p>
+<h4>买 Call（+Delta, +Gamma, −Theta, +Vega）</h4>
+<ul>
+<li>想赚：标的大涨（Delta）+ 爆发力（Gamma）+ IV 升（Vega）</li>
+<li>要付：时间损耗（Theta）</li>
+<li><strong>本质</strong>：赌「大涨 + 波动放大」，付时间成本。最激进的买方。</li>
+</ul>
+<h4>卖 Call（−Delta, −Gamma, +Theta, −Vega）</h4>
+<ul>
+<li>想赚：标的不涨（Delta）+ 时间流逝（Theta）+ IV 降（Vega）</li>
+<li>要担：Gamma 爆仓 + IV 升（Vega 亏损）</li>
+<li><strong>本质</strong>：赌「不涨 + 波动缩小」，收时间租金。最危险的卖方（裸卖风险无限）。</li>
+</ul>
+<h4>买 Put（−Delta, +Gamma, −Theta, +Vega）</h4>
+<ul>
+<li>想赚：标的大跌（Delta）+ IV 升（Vega）</li>
+<li>要付：时间损耗（Theta）</li>
+<li><strong>本质</strong>：赌「大跌 + 波动放大」，付时间成本。做空或买保险。</li>
+</ul>
+<h4>卖 Put（+Delta, −Gamma, +Theta, −Vega）</h4>
+<ul>
+<li>想赚：标的下跌有限（Delta）+ 时间流逝（Theta）+ IV 降（Vega）</li>
+<li>要担：Gamma + IV 升</li>
+<li><strong>本质</strong>：赌「不跌 + 波动缩小」，收租金 + 想接货。温和多头。</li>
+</ul>
+<h3>三、四维视角下的「盈亏来源拆解」</h3>
+<p>一笔期权持仓的盈亏，可以拆成四个来源：</p>
+<pre class="lesson-code"><code>总盈亏 = Delta 盈亏 + Gamma 盈亏 + Theta 盈亏 + Vega 盈亏
+        （方向）  （加速度）（时间）  （波动率）</code></pre>
+<p><strong>例子</strong>：你买了一张平值 Call，持有 10 天，标的涨 2 美元，IV 降 3%：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>来源</th><th>计算</th><th>盈亏</th></tr></thead><tbody>
+<tr><td>Delta</td><td>标的涨 2 × Delta 0.5（近似）</td><td>+1.00</td></tr>
+<tr><td>Gamma</td><td>Delta 随涨变大，额外收益</td><td>+0.15</td></tr>
+<tr><td>Theta</td><td>10 天 × −0.05/天</td><td>−0.50</td></tr>
+<tr><td>Vega</td><td>IV 降 3% × 0.08</td><td>−0.24</td></tr>
+<tr><td><strong>合计</strong></td><td></td><td><strong>+0.41</strong></td></tr>
+</tbody></table></div>
+<p><strong>看到了吗？方向赚了 1.15（Delta + Gamma），但被 Theta（−0.50）和 Vega（−0.24）吃掉一大半，最后只赚 0.41。</strong></p>
+<p>这就是为什么买方要「涨够大」——不仅要覆盖 Theta，还要覆盖 Vega 的潜在损失。</p>
+<h3>四、组合头寸的净 Greeks</h3>
+<p>如果你同时持有多个期权和股票，整个组合有「净 Greeks」：</p>
+<p><strong>计算规则</strong>：净 Greek = Σ（各腿 Greek × 张数 × 100）</p>
+<p><strong>例子 1：Covered Call（持股 + 卖 Call）</strong></p>
+<ul>
+<li>持有 100 股（Delta = 100，Gamma = 0，Theta = 0，Vega = 0）</li>
+<li>卖 1 张 Delta 0.4 的 Call（Delta = −40，Gamma = −某值，Theta = +某值，Vega = −某值）</li>
+<li>净 Delta = 100 − 40 = 60（仍偏多，但减弱）</li>
+<li>净 Theta = 正（赚时间）</li>
+<li>净 Vega = 负（怕 IV 升）</li>
+</ul>
+<p><strong>解读</strong>：Covered Call 是「减弱多头 + 卖时间」，适合温和看多 + 想增收。</p>
+<p><strong>例子 2：Bull Call Spread（买低 Call + 卖高 Call）</strong></p>
+<ul>
+<li>买 1 张 Delta 0.5 的 Call</li>
+<li>卖 1 张 Delta 0.3 的 Call</li>
+<li>净 Delta = 50 − 30 = 20（温和偏多）</li>
+<li>净 Gamma、Theta、Vega 都比单腿小（部分对冲）</li>
+</ul>
+<p><strong>解读</strong>：价差策略通过组合，降低了单维度的极端敞口，是「控制风险」的核心手段。</p>
+<h3>五、用四维视角选择策略</h3>
+<p>不同策略的四维特征不同，适合不同市场环境：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>你对市场的判断</th><th>推荐策略</th><th>四维特征</th></tr></thead><tbody>
+<tr><td>大涨 + IV 低</td><td>买 Call</td><td>+Delta, +Gamma, −Theta, +Vega</td></tr>
+<tr><td>小涨/横盘 + IV 高</td><td>卖 Put / 卖 Call 价差</td><td>+Delta, −Gamma, +Theta, −Vega</td></tr>
+<tr><td>大跌 + IV 低</td><td>买 Put</td><td>−Delta, +Gamma, −Theta, +Vega</td></tr>
+<tr><td>横盘 + IV 高</td><td>Iron Condor</td><td>Delta≈0, −Gamma, +Theta, −Vega</td></tr>
+<tr><td>大波动（方向不定）+ IV 低</td><td>Long Straddle</td><td>Delta≈0, +Gamma, −Theta, +Vega</td></tr>
+<tr><td>不确定 + 想保险</td><td>买 Put 保护持股</td><td>增加负 Delta + 正 Gamma + 正 Vega</td></tr>
+</tbody></table></div>
+<p><strong>核心心法</strong>：<strong>先判断市场环境（方向 × 波动率 × 时间），再选四维特征匹配的策略。</strong> 这就是 9.5 要讲的「市场环境策略选择表」的基础。</p>
+<h3>六、四维风险管理的实战要点</h3>
+<h4>要点 ①：知道自己最大的敞口在哪</h4>
+<p>每笔交易，找出「最大的风险维度」：</p>
+<ul>
+<li>买 Call：最大风险是 Theta（时间不够）+ 方向判断错</li>
+<li>卖 Put：最大风险是 Delta（标的暴跌）+ Gamma（加速亏损）</li>
+<li>Iron Condor：最大风险是 Delta（突破区间）</li>
+</ul>
+<p><strong>针对最大敞口设风控</strong>。</p>
+<h4>要点 ②：用组合「裁剪」不想要的维度</h4>
+<p>价差策略的本质就是裁剪：</p>
+<ul>
+<li>不想要 Vega 风险 → 做时间价差（Calendar）</li>
+<li>不想要方向风险 → 做 Delta 中性（Straddle / Iron Condor）</li>
+<li>不想要 Gamma 风险 → 做远期 + 价差</li>
+</ul>
+<h4>要点 ③：动态调整</h4>
+<p>Greeks 是动态的，需要定期复核：</p>
+<ul>
+<li>标的涨了，你的 Delta 变了，可能需要调仓</li>
+<li>时间流逝，Theta 加速，可能需要平仓</li>
+<li>IV 变化，Vega 敞口变化，可能需要换策略</li>
+</ul>
+<hr>
+<h3>老李案例</h3>
+<p>老李学会四维同框后，开始给每笔交易做「四维体检」：</p>
+<p><strong>案例：他做的一笔 Bull Call Spread</strong></p>
+<div class="lesson-table-wrap"><table><thead><tr><th>腿</th><th>操作</th><th>Delta</th><th>Gamma</th><th>Theta</th><th>Vega</th></tr></thead><tbody>
+<tr><td>腿 1</td><td>买 100C</td><td>+0.50</td><td>+0.08</td><td>−0.04</td><td>+0.07</td></tr>
+<tr><td>腿 2</td><td>卖 110C</td><td>−0.30</td><td>−0.06</td><td>+0.03</td><td>−0.05</td></tr>
+<tr><td><strong>净 Greeks</strong></td><td></td><td><strong>+0.20</strong></td><td><strong>+0.02</strong></td><td><strong>−0.01</strong></td><td><strong>+0.02</strong></td></tr>
+</tbody></table></div>
+<p><strong>老李的解读</strong>：</p>
+<ul>
+<li>净 Delta +0.20：温和偏多（赌小涨）</li>
+<li>净 Gamma +0.02：很小（爆仓/爆发风险都小）</li>
+<li>净 Theta −0.01：很小（时间损耗可忽略）</li>
+<li>净 Vega +0.02：很小（IV 影响小）</li>
+</ul>
+<p><strong>结论</strong>：这是一笔「干净的赌小涨」交易，四个维度风险都很小，比单腿买 Call 风险低得多。</p>
+<p>对比老李以前做的单腿买 Call（净 Delta +0.50, Gamma +0.08, Theta −0.04, Vega +0.07），他感慨：<strong>「以前我同时背着方向、时间、波动率三个大包袱，难怪动不动就亏。现在用价差把 Theta 和 Vega 砍到接近 0，只留方向敞口，交易清晰多了。」</strong></p>
+<p><strong>老李的笔记</strong>：「四维同框 = 给交易拍 X 光。拍完才知道，我以前买的不是期权，是一堆乱七八糟的风险敞口。」</p>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>只看 Delta 不看其他</strong>：方向对了却亏，找不到原因。正确做法：四维同框。</li>
+<li><strong>重仓单维度的极端敞口</strong>：如全买平值 Call（Theta + Vega 都大），易被时间/IV 双杀。正确做法：用价差分散敞口。</li>
+<li><strong>不计算组合净 Greeks</strong>：不知道整体风险。正确做法：定期核算组合 Greeks。</li>
+<li><strong>静态看待 Greeks</strong>：Greeks 是动态的。正确做法：定期复核，动态调仓。</li>
+<li><strong>风控没针对最大敞口</strong>：买方却防 Delta（其实最该防 Theta）。正确做法：针对最大风险维度设风控。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ 买 Call、卖 Call、买 Put、卖 Put 的四维符号分别是什么？</li>
+<li>☐ 一笔期权持仓的盈亏可以拆成哪四个来源？</li>
+<li>☐ 为什么价差策略能降低风险？（提示：部分维度对冲）</li>
+<li>☐ Covered Call 的净 Greeks 特征是什么？</li>
+<li>☐ 如何用四维视角选择策略？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="rho-greek.html" class="content-next-link" data-go="beginner:03-05">3.5 Rho</a></li>
+<li>下一篇：<a href="delta-neutral-hedging.html" class="content-next-link" data-go="beginner:03-07">3.7 Delta 中性与动态对冲入门</a></li>
+<li>相关：<a href="strategy-cheatsheet.html" class="content-next-link" data-go="advanced:04-12">4.12 策略速查表</a></li>
+<li>相关：<a href="market-regime-strategy-table.html" class="content-next-link" data-go="advanced:09-05">9.5 不同市场环境策略选择表</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="rho-greek.html">← 3.5 Rho：利率因子（为什么实战中可以忽略）</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="delta-neutral-hedging.html">3.7 Delta 中性与动态对冲入门（卖方必修） →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/theta.html">Theta 是什么？期权为什么会随时间贬值？</a></li>
+<li><a href="https://lianyanshe.com/encyclopedia/vega.html">Vega 是什么？IV 变化如何影响期权价格？</a></li>
+<li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/beginner/03-06">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>window.__CF$cv$params={r:'a646f449ec17fb2d',t:'MTc5NjM0Njg2Ng==',u:'01a23e9dea607196a6b52780c6d94788',ut:'1sY9I0A8WvfghqtEIn8TfN8BVLdaq84lJ32McjcHMvo-1796346866-1.2.1.1-FelG1XFJdZkEcsq3G5ou8ryBku4Y2SHAoDjkti_1e_JG456M3OJkdHZaU0Aa.JCQcxDTMHXhCrQDFR6cBbaA5UZjUZel9t5YUsrK7866H70',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f449ec17fb2d',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>

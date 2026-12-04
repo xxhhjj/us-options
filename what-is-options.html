@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1.1 期权是什么？用「保险」与「定金」两个比喻讲透 Call/Put | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="1.1 期权是什么？用「保险」与「定金」两个比喻讲透 Call/Put。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/what-is-options.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="1.1 期权是什么？用「保险」与「定金」两个比喻讲透 Call/Put | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="1.1 期权是什么？用「保险」与「定金」两个比喻讲透 Call/Put。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/what-is-options.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="1.1 期权是什么？用「保险」与「定金」两个比喻讲透 Call/Put | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="1.1 期权是什么？用「保险」与「定金」两个比喻讲透 Call/Put。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"1.1 期权是什么？用「保险」与「定金」两个比喻讲透 Call/Put","description":"1.1 期权是什么？用「保险」与「定金」两个比喻讲透 Call/Put。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/what-is-options.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"1.1 期权是什么？用「保险」与「定金」两个比喻讲透 Call/Put","item":"https://lianyanshe.com/courses/us-options/what-is-options.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="1.1 期权是什么？用「保险」与「定金」两个比喻讲透 Call/Put" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 01-01 课</span>
+  </nav>
+  <h1>1.1 期权是什么？用「保险」与「定金」两个比喻讲透 Call/Put</h1>
+  <p class="lesson-lead">期权 = 一份「在未来某天、以某个价格、买或卖某个东西」的合同。买方付钱买「权利」，卖方收钱担「义务」。记住这八个字：权利有价，义务有偿。</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：入门筑基篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>期权 = 一份「在未来某天、以某个价格、买或卖某个东西」的合同。买方付钱买「权利」，卖方收钱担「义务」。记住这八个字：权利有价，义务有偿。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>保险 vs 定金：两种生活比喻对比</td><td>用两个日常场景建立直觉</td></tr>
+<tr><td>图 2</td><td>Call 的四种角色收益图</td><td>买 Call / 卖 Call 的盈亏曲线</td></tr>
+<tr><td>图 3</td><td>Put 的四种角色收益图</td><td>买 Put / 卖 Put 的盈亏曲线</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 280" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="280" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">保险 vs 定金（两个比喻）</text>
+      <rect x="40" y="52" width="300" height="200" rx="10" fill="#f5efe1" stroke="#5a8c5a" stroke-width="1.5"/>
+      <rect x="380" y="52" width="300" height="200" rx="10" fill="#f5efe1" stroke="#b85959" stroke-width="1.5"/>
+      <text x="190" y="82" fill="#5a8c5a" font-size="14" font-weight="700" text-anchor="middle">保险 ≈ Put</text>
+      <text x="530" y="82" fill="#b85959" font-size="14" font-weight="700" text-anchor="middle">定金 ≈ Call</text>
+      <text x="60" y="120" fill="#5e4f37" font-size="13">• 付小钱买保护</text><text x="60" y="148" fill="#5e4f37" font-size="13">• 出事获赔</text><text x="60" y="176" fill="#5e4f37" font-size="13">• 保险公司 = 卖方</text><text x="390" y="120" fill="#5e4f37" font-size="13">• 付定金锁买权</text><text x="390" y="148" fill="#5e4f37" font-size="13">• 涨了划算</text><text x="390" y="176" fill="#5e4f37" font-size="13">• 可不执行</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">用两个日常场景建立直觉</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 420" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="420" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="26" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">四种基本头寸收益图</text>
+        <rect x="20" y="44" width="340" height="170" rx="8" fill="#f5efe1" stroke="#d6c9aa"/>
+        <text x="190" y="62" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">Long Call</text>
+        <line x1="48" y1="132" x2="348" y2="132" stroke="#8a7958" stroke-width="1"/>
+        <path d="M48.0,145.6 L51.8,145.6 L55.5,145.6 L59.3,145.6 L63.0,145.6 L66.8,145.6 L70.5,145.6 L74.3,145.6 L78.0,145.6 L81.8,145.6 L85.5,145.6 L89.3,145.6 L93.0,145.6 L96.8,145.6 L100.5,145.6 L104.3,145.6 L108.0,145.6 L111.8,145.6 L115.5,145.6 L119.3,145.6 L123.0,145.6 L126.8,145.6 L130.5,145.6 L134.3,145.6 L138.0,145.6 L141.8,145.6 L145.5,145.6 L149.3,145.6 L153.0,145.6 L156.8,145.6 L160.5,145.6 L164.3,145.6 L168.0,145.6 L171.8,145.6 L175.5,145.6 L179.3,145.6 L183.0,145.6 L186.8,145.6 L190.5,145.6 L194.3,145.6 L198.0,145.6 L201.8,143.6 L205.5,141.5 L209.3,139.5 L213.0,137.5 L216.8,135.4 L220.5,133.4 L224.3,131.3 L228.0,129.3 L231.8,127.2 L235.5,125.2 L239.3,123.1 L243.0,121.1 L246.8,119.0 L250.5,117.0 L254.3,115.0 L258.0,112.9 L261.8,110.9 L265.5,108.8 L269.3,106.8 L273.0,104.7 L276.8,102.7 L280.5,100.6 L284.3,98.6 L288.0,96.5 L291.8,94.5 L295.5,92.5 L299.3,90.4 L303.0,88.4 L306.8,86.3 L310.5,84.3 L314.3,82.2 L318.0,80.2 L321.8,78.1 L325.5,76.1 L329.3,74.0 L333.0,72.0 L336.8,70.0 L340.5,67.9 L344.3,65.9 L348.0,63.8" fill="none" stroke="#5a8c5a" stroke-width="2.2"/>
+      
+        <rect x="380" y="44" width="340" height="170" rx="8" fill="#f5efe1" stroke="#d6c9aa"/>
+        <text x="550" y="62" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">Short Call</text>
+        <line x1="408" y1="132" x2="708" y2="132" stroke="#8a7958" stroke-width="1"/>
+        <path d="M408.0,118.4 L411.8,118.4 L415.5,118.4 L419.3,118.4 L423.0,118.4 L426.8,118.4 L430.5,118.4 L434.3,118.4 L438.0,118.4 L441.8,118.4 L445.5,118.4 L449.3,118.4 L453.0,118.4 L456.8,118.4 L460.5,118.4 L464.3,118.4 L468.0,118.4 L471.8,118.4 L475.5,118.4 L479.3,118.4 L483.0,118.4 L486.8,118.4 L490.5,118.4 L494.3,118.4 L498.0,118.4 L501.8,118.4 L505.5,118.4 L509.3,118.4 L513.0,118.4 L516.8,118.4 L520.5,118.4 L524.3,118.4 L528.0,118.4 L531.8,118.4 L535.5,118.4 L539.3,118.4 L543.0,118.4 L546.8,118.4 L550.5,118.4 L554.3,118.4 L558.0,118.4 L561.8,120.4 L565.5,122.5 L569.3,124.5 L573.0,126.5 L576.8,128.6 L580.5,130.6 L584.3,132.7 L588.0,134.7 L591.8,136.8 L595.5,138.8 L599.3,140.9 L603.0,142.9 L606.8,145.0 L610.5,147.0 L614.3,149.0 L618.0,151.1 L621.8,153.1 L625.5,155.2 L629.3,157.2 L633.0,159.3 L636.8,161.3 L640.5,163.4 L644.3,165.4 L648.0,167.5 L651.8,169.5 L655.5,171.5 L659.3,173.6 L663.0,175.6 L666.8,177.7 L670.5,179.7 L674.3,181.8 L678.0,183.8 L681.8,185.9 L685.5,187.9 L689.3,190.0 L693.0,192.0 L696.8,194.0 L700.5,196.1 L704.3,198.1 L708.0,200.2" fill="none" stroke="#b85959" stroke-width="2.2"/>
+      
+        <rect x="20" y="230" width="340" height="170" rx="8" fill="#f5efe1" stroke="#d6c9aa"/>
+        <text x="190" y="248" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">Long Put</text>
+        <line x1="48" y1="318" x2="348" y2="318" stroke="#8a7958" stroke-width="1"/>
+        <path d="M48.0,249.8 L51.8,251.9 L55.5,253.9 L59.3,256.0 L63.0,258.0 L66.8,260.0 L70.5,262.1 L74.3,264.1 L78.0,266.2 L81.8,268.2 L85.5,270.3 L89.3,272.3 L93.0,274.4 L96.8,276.4 L100.5,278.5 L104.3,280.5 L108.0,282.5 L111.8,284.6 L115.5,286.6 L119.3,288.7 L123.0,290.7 L126.8,292.8 L130.5,294.8 L134.3,296.9 L138.0,298.9 L141.8,301.0 L145.5,303.0 L149.3,305.0 L153.0,307.1 L156.8,309.1 L160.5,311.2 L164.3,313.2 L168.0,315.3 L171.8,317.3 L175.5,319.4 L179.3,321.4 L183.0,323.5 L186.8,325.5 L190.5,327.5 L194.3,329.6 L198.0,331.6 L201.8,331.6 L205.5,331.6 L209.3,331.6 L213.0,331.6 L216.8,331.6 L220.5,331.6 L224.3,331.6 L228.0,331.6 L231.8,331.6 L235.5,331.6 L239.3,331.6 L243.0,331.6 L246.8,331.6 L250.5,331.6 L254.3,331.6 L258.0,331.6 L261.8,331.6 L265.5,331.6 L269.3,331.6 L273.0,331.6 L276.8,331.6 L280.5,331.6 L284.3,331.6 L288.0,331.6 L291.8,331.6 L295.5,331.6 L299.3,331.6 L303.0,331.6 L306.8,331.6 L310.5,331.6 L314.3,331.6 L318.0,331.6 L321.8,331.6 L325.5,331.6 L329.3,331.6 L333.0,331.6 L336.8,331.6 L340.5,331.6 L344.3,331.6 L348.0,331.6" fill="none" stroke="#5a8c5a" stroke-width="2.2"/>
+      
+        <rect x="380" y="230" width="340" height="170" rx="8" fill="#f5efe1" stroke="#d6c9aa"/>
+        <text x="550" y="248" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">Short Put</text>
+        <line x1="408" y1="318" x2="708" y2="318" stroke="#8a7958" stroke-width="1"/>
+        <path d="M408.0,386.2 L411.8,384.1 L415.5,382.1 L419.3,380.0 L423.0,378.0 L426.8,376.0 L430.5,373.9 L434.3,371.9 L438.0,369.8 L441.8,367.8 L445.5,365.7 L449.3,363.7 L453.0,361.6 L456.8,359.6 L460.5,357.5 L464.3,355.5 L468.0,353.5 L471.8,351.4 L475.5,349.4 L479.3,347.3 L483.0,345.3 L486.8,343.2 L490.5,341.2 L494.3,339.1 L498.0,337.1 L501.8,335.0 L505.5,333.0 L509.3,331.0 L513.0,328.9 L516.8,326.9 L520.5,324.8 L524.3,322.8 L528.0,320.7 L531.8,318.7 L535.5,316.6 L539.3,314.6 L543.0,312.5 L546.8,310.5 L550.5,308.5 L554.3,306.4 L558.0,304.4 L561.8,304.4 L565.5,304.4 L569.3,304.4 L573.0,304.4 L576.8,304.4 L580.5,304.4 L584.3,304.4 L588.0,304.4 L591.8,304.4 L595.5,304.4 L599.3,304.4 L603.0,304.4 L606.8,304.4 L610.5,304.4 L614.3,304.4 L618.0,304.4 L621.8,304.4 L625.5,304.4 L629.3,304.4 L633.0,304.4 L636.8,304.4 L640.5,304.4 L644.3,304.4 L648.0,304.4 L651.8,304.4 L655.5,304.4 L659.3,304.4 L663.0,304.4 L666.8,304.4 L670.5,304.4 L674.3,304.4 L678.0,304.4 L681.8,304.4 L685.5,304.4 L689.3,304.4 L693.0,304.4 L696.8,304.4 L700.5,304.4 L704.3,304.4 L708.0,304.4" fill="none" stroke="#b85959" stroke-width="2.2"/>
+      
+    </svg></div>
+  <figcaption class="lesson-chart-cap">买 Call / 卖 Call 的盈亏曲线</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、先别背定义，想两个生活场景</h3>
+<p>很多人一上来就被「看涨期权」「看跌期权」「美式欧式」「行权价」这些词砸晕了。我们先不碰术语，先想两个你一定经历过的场景。</p>
+<p><strong>场景一：你给车买了保险。</strong></p>
+<p>你花 3000 块给一辆 20 万的车买了盗抢险。这一年内，如果车被偷了，保险公司得赔你 20 万；如果车好好的，你那 3000 块就当喂了狗。注意这里的关键：</p>
+<ul>
+<li>你<strong>付了一笔小钱</strong>（3000 块保费）</li>
+<li>换来一个<strong>权利</strong>：出了事能拿大钱（20 万）</li>
+<li>保险公司<strong>收了这笔小钱</strong>，换来了一个<strong>义务</strong>：真出事它得赔</li>
+</ul>
+<p><strong>场景二：你看中一套房，交了定金。</strong></p>
+<p>你看中一套 500 万的房子，但还没凑齐首付，怕它涨价。你和卖家约好：我交 10 万定金，三个月内我有权以 500 万买下这套房，但我不一定要买。三个月后房价涨到 600 万，你高兴坏了——你只要花 500 万就能买到，净赚 90 万（扣掉定金）；如果房价跌到 450 万呢？你拍拍屁股走人，定金不要了，直接按市价 450 万买更划算。</p>
+<p>这两个场景，本质上就是期权。</p>
+<ul>
+<li><strong>场景一（车险）≈ 看跌期权 Put</strong>：保护你的资产不贬值</li>
+<li><strong>场景二（定金）≈ 看涨期权 Call</strong>：锁定未来的买入价</li>
+</ul>
+<div class="lesson-table-wrap"><table><thead><tr><th></th><th>保险（Put 雏形）</th><th>定金（Call 雏形）</th></tr></thead><tbody>
+<tr><td>你（买方）</td><td>付保费 3000</td><td>付定金 10 万</td></tr>
+<tr><td>你的权利</td><td>出事拿 20 万</td><td>三个月内 500 万买房</td></tr>
+<tr><td>对手（卖方）</td><td>保险公司</td><td>房东</td></tr>
+<tr><td>对手的义务</td><td>出事赔 20 万</td><td>必须按 500 万卖给你</td></tr>
+</tbody></table></div>
+<h3>二、把比喻翻译成期权语言</h3>
+<p>现在我们换上正装，把上面的场景翻译成期权的标准术语。</p>
+<p><strong>期权（Option）</strong> 是一份合约，赋予<strong>买方</strong>在未来特定时间、以特定价格买入或卖出特定资产<strong>的权利（而非义务）</strong>；而<strong>卖方</strong>则因为收取了权利金，承担了<strong>必须配合的义务</strong>。</p>
+<p>四个关键词：</p>
+<ol>
+<li><strong>权利金（Premium）</strong>：买方付的钱，就是上面例子里的保费/定金。这是买方的<strong>最大损失</strong>，也是卖方的<strong>最大收益</strong>。</li>
+<li><strong>行权价（Strike Price）</strong>：合约约定的成交价，就是例子里的「20 万」「500 万」。</li>
+<li><strong>到期日（Expiration）</strong>：权利的有效期截止日。</li>
+<li><strong>标的资产（Underlying）</strong>：合约背后的东西，美股期权通常是 100 股某只股票。</li>
+</ol>
+<p><strong>两种基本类型：</strong></p>
+<ul>
+<li><strong>看涨期权 Call</strong>：赋予买方<strong>以行权价买入</strong>标的的权利。看多后市时用。</li>
+<li><strong>看跌期权 Put</strong>：赋予买方<strong>以行权价卖出</strong>标的的权利。看空后市、或想保护持仓时用。</li>
+</ul>
+<blockquote class="lesson-pull-quote">💡 记忆窍门：Call = 「Call in（召唤）股票到你手里」= 买入权；Put = 「Put 股票甩给别人」= 卖出权。</blockquote>
+<h3>三、四种基本头寸：谁是谁的对手盘</h3>
+<p>期权市场上，每一个动作都有买卖双方。Call 有买有卖，Put 也有买有卖，于是产生了<strong>四种基本头寸</strong>。这是整个期权世界的地基，必须烂熟于心。</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>头寸</th><th>你是…</th><th>你对后市的看法</th><th>最大收益</th><th>最大损失</th></tr></thead><tbody>
+<tr><td><strong>买 Call</strong>（Long Call）</td><td>付钱买权利</td><td>看涨（大涨）</td><td>无限</td><td>权利金</td></tr>
+<tr><td><strong>卖 Call</strong>（Short Call）</td><td>收钱担义务</td><td>看跌或小涨</td><td>权利金</td><td>无限（理论）</td></tr>
+<tr><td><strong>买 Put</strong>（Long Put）</td><td>付钱买权利</td><td>看跌（大跌）</td><td>行权价 - 权利金</td><td>权利金</td></tr>
+<tr><td><strong>卖 Put</strong>（Short Put）</td><td>收钱担义务</td><td>看涨或小跌</td><td>权利金</td><td>行权价 - 权利金</td></tr>
+</tbody></table></div>
+<p><strong>最关键的一行，请大声读三遍：</strong></p>
+<blockquote class="lesson-pull-quote">买方的风险是有限的（最多亏权利金），收益理论无限；卖方的收益是有限的（最多赚权利金），风险理论无限（裸卖时）。</blockquote>
+<p>这就解释了为什么新手教程永远在劝退「裸卖 Call」——你的潜在亏损没有上限。<a href="https://lianyanshe.com/stockanalysis/?ticker=TSLA">特斯拉</a>从 200 涨到 400，你裸卖一张 Call，亏的是几万美元起。</p>
+<h3>四、用一个完整例子把 Call 讲透</h3>
+<p>假设<a href="https://lianyanshe.com/stockanalysis/?ticker=AAPL">苹果</a>（AAPL）现在股价 <strong>200 美元</strong>。你觉得它一个月后要涨，于是：</p>
+<ul>
+<li>你<strong>买入</strong>一张「行权价 210、一个月后到期」的 Call</li>
+<li>权利金 <strong>3 美元/股</strong>，一张合约 = 100 股，所以你<strong>付了 300 美元</strong></li>
+</ul>
+<p>一个月后三种情况：</p>
+<ol>
+<li><strong>AAPL 涨到 230</strong>：你有权以 210 买入（市价 230），每股赚 20 美元，扣掉权利金 3，净赚 17 × 100 = <strong>1700 美元</strong>。收益率 567%。这就是杠杆。</li>
+<li><strong>AAPL 涨到 211</strong>：有权以 210 买入，但扣掉 3 美元权利金后，每股净亏 2，<strong>亏 200 美元</strong>。涨了还亏？没错，因为没涨够覆盖权利金（详见 1.4 时间价值）。</li>
+<li><strong>AAPL 跌到 190 或没动</strong>：行权价 210 没意义了，你放弃权利，<strong>亏掉全部 300 美元权利金</strong>。</li>
+</ol>
+<p>看到了吗？同样是「看涨」，买 Call 的盈亏结构跟买股票完全不同：</p>
+<ul>
+<li>买股票：涨多少赚多少，跌多少亏多少，线性</li>
+<li>买 Call：大涨暴赚，小涨小亏，不涨或跌亏光本金，非线性 + 有保质期</li>
+</ul>
+<h3>五、那 Put 呢？对称的镜像</h3>
+<p>同样的苹果 200 美元，你担心它要跌：</p>
+<ul>
+<li><strong>买入</strong>「行权价 190、一个月到期」的 Put，权利金 2 美元，<strong>付 200 美元</strong></li>
+</ul>
+<p>到期时：</p>
+<ul>
+<li>AAPL 跌到 170：你有权以 190 卖出（市价才 170），每股赚 20，扣权利金净赚 <strong>1800 美元</strong></li>
+<li>AAPL 没跌或涨：权利作废，<strong>亏 200 美元</strong></li>
+</ul>
+<p>Put 最常见的实战用法不是「赌大跌」，而是<strong>给股票持仓买保险</strong>：你持有 100 股苹果，花 200 美元买一张 Put，等于给这 1 万多美元的持仓买了一份「跌穿 190 我就止损」的保险。这就是为什么机构几乎人手一份 Put。</p>
+<hr>
+<h3>老李案例</h3>
+<blockquote class="lesson-pull-quote">老李，散户，账户 10 万美元，这是他第一次接触期权。</blockquote>
+<p>老李盯着 <a href="https://lianyanshe.com/stockanalysis/?ticker=NVDA">NVDA</a> 已经一个月了，股价 <strong>120 美元</strong>，他强烈看好，但又怕追高被套。朋友教他可以「买 Call 代替买股票」：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody>
+<tr><td>标的 / 当时股价</td><td>NVDA / 120 美元</td></tr>
+<tr><td>操作</td><td>买入 1 张 Call，行权价 125，30 天后到期</td></tr>
+<tr><td>权利金</td><td>3 美元/股，共付 <strong>300 美元</strong></td></tr>
+<tr><td>对照</td><td>如果直接买 100 股股票，要花 12000 美元</td></tr>
+</tbody></table></div>
+<p>结果：NVDA 在 25 天后涨到 <strong>140</strong>。老李的 Call 内在价值 = 140 - 125 = 15 美元/股，加上少量时间价值，市价约 16 美元，他这张合约值 <strong>1600 美元</strong>。</p>
+<ul>
+<li>投入 300，变成 1600，<strong>收益率 +433%</strong></li>
+<li>如果当初买 100 股股票：投入 12000，市值变 14000，<strong>收益率 +16.7%</strong></li>
+</ul>
+<p>老李第一次体会到什么叫「以小博大」。但他没高兴太早——他在笔记里写下一行字：<strong>「如果 NVDA 只涨到 126，我这张 Call 扣掉权利金其实是亏的。期权不是涨了就赚，是要涨够。」</strong></p>
+<p>这句话，正是下一节 1.4「内在价值与时间价值」要讲的。</p>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>「看涨 = 买 Call 一定赚」</strong>：错。买 Call 要赚，不仅方向要对，还得<strong>涨够幅度、且在到期前涨够</strong>。慢慢阴涨往往被时间价值吃光。正确做法：先看时间和涨幅能不能覆盖权利金（详见 1.4）。</li>
+<li><strong>「卖期权就是躺赚权利金」</strong>：新手最爱裸卖。权利金确实到手了，但一次黑天鹅就能把半年利润亏光。正确做法：卖方必须有保护（备兑、价差、保证金充足），永远不要裸卖 Call。</li>
+<li><strong>「买 Put 就是在做空，违法吗」</strong>：完全合法，美股可以正常买 Put。而且买 Put 的风险比直接做空股票更可控（最大损失 = 权利金）。</li>
+<li><strong>混淆「权利」和「义务」</strong>：买方有权利可以放弃，卖方有义务必须履行。搞反了就会做出完全相反的操作。记住口诀：<strong>花钱的有权利，收钱的担义务</strong>。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<p>读完本篇，你能回答以下问题吗？</p>
+<ul>
+<li>☐ 用一句话向没接触过期权的人解释 Call 和 Put 的区别</li>
+<li>☐ 期权交易中，买方的最大损失和最大收益分别是什么？卖方呢？</li>
+<li>☐ 为什么说「卖期权躺赚权利金」是危险的想法？</li>
+<li>☐ 给定一张行权价 100、权利金 5 的 Call，标的到期价为 110 / 103 / 95 时，买方分别盈亏多少？（答案：+500 / -200 / -500）</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>下一篇：<a href="option-contract-five-elements.html" class="content-next-link" data-go="beginner:01-02">1.2 一张期权合约的 5 个要素</a></li>
+<li>相关：<a href="four-basic-positions.html" class="content-next-link" data-go="beginner:01-03">1.3 买 Call vs 卖 Call vs 买 Put vs 卖 Put</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的（AAPL/NVDA 等）仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><span class="lesson-nav-muted">已是第一课</span></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="option-contract-five-elements.html">1.2 一张期权合约的 5 个要素：标的 / 行权价 / 到期日 / 权利金 / 乘 →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/beginner/01-01">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script>window.__CF$cv$params={r:'a646f679bb8ff511',t:'MTc5NjM0Njk1NQ==',u:'01a23e9f484171b0b14ac22220590d23',ut:'xomzC.T0s00kGqrsr7Hc4C5pKP9BioxISwbIV4fdhu0-1796346955-1.2.1.1-WOzo4PpoMUTCZylIWixCvalibMkVYR43jRJXY_2Sj79wI.1rZe_foj3ji0RIG3IV9bAPMUAh9tqiR_yC7XkMBps_HLyfDmBBQhZ_2H_njAs',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f679bb8ff511',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

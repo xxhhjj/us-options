@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7.3 财报季策略矩阵（方向看多 / 看空 / 中性 / 纯防御 四象限） | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="7.3 财报季策略矩阵（方向看多 / 看空 / 中性 / 纯防御 四象限）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/earnings-strategy-matrix.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="7.3 财报季策略矩阵（方向看多 / 看空 / 中性 / 纯防御 四象限） | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="7.3 财报季策略矩阵（方向看多 / 看空 / 中性 / 纯防御 四象限）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/earnings-strategy-matrix.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="7.3 财报季策略矩阵（方向看多 / 看空 / 中性 / 纯防御 四象限） | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="7.3 财报季策略矩阵（方向看多 / 看空 / 中性 / 纯防御 四象限）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"7.3 财报季策略矩阵（方向看多 / 看空 / 中性 / 纯防御 四象限）","description":"7.3 财报季策略矩阵（方向看多 / 看空 / 中性 / 纯防御 四象限）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/earnings-strategy-matrix.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"7.3 财报季策略矩阵（方向看多 / 看空 / 中性 / 纯防御 四象限）","item":"https://lianyanshe.com/courses/us-options/earnings-strategy-matrix.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="7.3 财报季策略矩阵（方向看多 / 看空 / 中性 / 纯防御 四象限）" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 07-03 课</span>
+  </nav>
+  <h1>7.3 财报季策略矩阵（方向看多 / 看空 / 中性 / 纯防御 四象限）</h1>
+  <p class="lesson-lead">财报季交易，先问两个问题：① 我对方向有判断吗？② 我想进攻还是防御？两问一答，落在「方向 × 攻防」四象限里，策略自然浮现。记住：财报季的高 IV 让卖方占优，所以四象限里「防御 + 卖方」是最舒服</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：财报季交易生存指南篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>财报季交易，先问两个问题：① 我对方向有判断吗？② 我想进攻还是防御？两问一答，落在「方向 × 攻防」四象限里，策略自然浮现。记住：财报季的高 IV 让卖方占优，所以四象限里「防御 + 卖方」是最舒服的生存策略。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>财报季四象限策略矩阵</td><td>方向 × 攻防</td></tr>
+<tr><td>图 2</td><td>各策略的风险收益特征</td><td>横向对比</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 340" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="340" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="32" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">方向 × 波动率 四象限</text>
+      <rect x="60" y="70" width="290" height="100" rx="10" fill="#f5efe1" stroke="#d6c9aa"/>
+      <text x="205" y="110" fill="#2a2419" font-size="13" text-anchor="middle" font-family="system-ui,sans-serif">看涨 + IV 低</text><text x="205" y="126" fill="#2a2419" font-size="13" text-anchor="middle" font-family="system-ui,sans-serif">买 Call / 牛价差</text>
+    
+      <rect x="370" y="70" width="290" height="100" rx="10" fill="#f5efe1" stroke="#d6c9aa"/>
+      <text x="515" y="110" fill="#2a2419" font-size="13" text-anchor="middle" font-family="system-ui,sans-serif">看涨 + IV 高</text><text x="515" y="126" fill="#2a2419" font-size="13" text-anchor="middle" font-family="system-ui,sans-serif">卖 Put / CC</text>
+    
+      <rect x="60" y="190" width="290" height="100" rx="10" fill="#f5efe1" stroke="#d6c9aa"/>
+      <text x="205" y="230" fill="#2a2419" font-size="13" text-anchor="middle" font-family="system-ui,sans-serif">看跌 + IV 低</text><text x="205" y="246" fill="#2a2419" font-size="13" text-anchor="middle" font-family="system-ui,sans-serif">买 Put / 熊价差</text>
+    
+      <rect x="370" y="190" width="290" height="100" rx="10" fill="#f5efe1" stroke="#d6c9aa"/>
+      <text x="515" y="230" fill="#2a2419" font-size="13" text-anchor="middle" font-family="system-ui,sans-serif">看跌 + IV 高</text><text x="515" y="246" fill="#2a2419" font-size="13" text-anchor="middle" font-family="system-ui,sans-serif">买保护 / 谨慎</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">方向 × 攻防</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 270" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="270" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="32" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">策略速查（方向 × IV）</text><rect x="24" y="58" width="224" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="136" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">场景</text><rect x="248" y="58" width="224" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="360" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">优先策略</text><rect x="472" y="58" width="224" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="584" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">避免</text><rect x="24" y="94" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="136" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">温和看涨</text><rect x="248" y="94" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="360" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">牛价差 / CSP</text><rect x="472" y="94" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="584" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">裸买远月</text><rect x="24" y="130" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="136" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">大涨预期</text><rect x="248" y="130" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="360" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">Long Call</text><rect x="472" y="130" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="584" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">卖 Call</text><rect x="24" y="166" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="136" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">震荡高 IV</text><rect x="248" y="166" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="360" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">Iron Condor</text><rect x="472" y="166" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="584" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">Long Straddle</text><rect x="24" y="202" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="136" y="226" fill="#5e4f37" font-size="12" text-anchor="middle">财报前</text><rect x="248" y="202" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="360" y="226" fill="#5e4f37" font-size="12" text-anchor="middle">观望 / 卖波动</text><rect x="472" y="202" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="584" y="226" fill="#5e4f37" font-size="12" text-anchor="middle">买跨式赌方向</text>
+    </svg></div>
+  <figcaption class="lesson-chart-cap">横向对比</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、四象限决策框架</h3>
+<p>财报季交易的两个核心维度：</p>
+<p><strong>维度 ①：方向判断</strong></p>
+<ul>
+<li>有方向（看多/看空）</li>
+<li>无方向（中性）</li>
+</ul>
+<p><strong>维度 ②：攻防意图</strong></p>
+<ul>
+<li>进攻（博收益）</li>
+<li>防御（保护/收租）</li>
+</ul>
+<p>两维交叉，形成四象限：</p>
+<div class="lesson-table-wrap"><table ><thead><tr><th></th><th>有方向</th><th>无方向</th></tr></thead><tbody><tr><td>进攻</td><td>① 进攻型<br>方向交易</td><td>③ 进攻型<br>波动交易</td></tr><tr><td>防御</td><td>② 防御型<br>方向保护</td><td>④ 防御型<br>收租/避险</td></tr></tbody></table></div>
+<h3>二、象限 ①：进攻型方向交易（有方向 + 进攻）</h3>
+<p><strong>场景</strong>：你对财报方向有判断，想博收益。</p>
+<h4>策略：贷方价差（Credit Spread）</h4>
+<ul>
+<li>看多：<strong>Bull Put Spread</strong>（卖平值 Put + 买虚值 Put）</li>
+<li>看空：<strong>Bear Call Spread</strong>（卖平值 Call + 买虚值 Call）</li>
+</ul>
+<h4>为什么不用买方</h4>
+<p>财报前 IV 高，买方 Vega 风险大（IV Crush）。贷方价差是卖方，<strong>赚 IV Crush + 方向不走到卖腿就赢</strong>。</p>
+<h4>风险收益</h4>
+<ul>
+<li>最大收益：净权利金（封顶）</li>
+<li>最大亏损：行权价差 − 净权利金（封顶）</li>
+<li>胜率：较高（方向不大幅走错就赢）</li>
+</ul>
+<h4>适用条件</h4>
+<ul>
+<li>方向判断有一定把握</li>
+<li>接受收益封顶</li>
+<li>风险预算充足</li>
+</ul>
+<h3>三、象限 ②：防御型方向保护（有方向 + 防御）</h3>
+<p><strong>场景</strong>：你持有股票，担心财报反向波动，想保护。</p>
+<h4>策略 1：Collar（领口）</h4>
+<ul>
+<li>持股 + 买 Put（保护）+ 卖 Call（筹资）</li>
+<li>零成本或低成本保险</li>
+<li>详见 4.10</li>
+</ul>
+<h4>策略 2：Protective Put（保护性 Put）</h4>
+<ul>
+<li>持股 + 买 Put</li>
+<li>花钱买保险，不封顶上涨</li>
+<li>财报前临时加保护</li>
+</ul>
+<h4>策略 3：减仓</h4>
+<ul>
+<li>财报前减仓 30–50%</li>
+<li>最简单、最安全的「保护」</li>
+<li>详见 7.6</li>
+</ul>
+<h4>适用条件</h4>
+<ul>
+<li>持有股票，浮盈或仓位重</li>
+<li>担心财报风险</li>
+<li>不想全部清仓</li>
+</ul>
+<h3>四、象限 ③：进攻型波动交易（无方向 + 进攻）</h3>
+<p><strong>场景</strong>：你对方向没判断，但认为财报会大波动，想博。</p>
+<h4>策略：Long Straddle / Strangle</h4>
+<p><strong>警告</strong>：这是最危险的象限。财报前 IV 高，Straddle 极易被 IV Crush 双杀（详见 7.2）。</p>
+<h4>极少数可做的情况</h4>
+<ul>
+<li>你确信实际波动 &gt;&gt; Implied Move</li>
+<li>你愿意承担高概率亏损，博低概率暴赚</li>
+<li>严格控仓（≤ 1%）</li>
+</ul>
+<p><strong>默认建议</strong>：<strong>这个象限绝大多数时候应该放弃。</strong> 财报前买 Straddle 是赌徒行为。</p>
+<h3>五、象限 ④：防御型收租/避险（无方向 + 防御） 财报季最佳</h3>
+<p><strong>场景</strong>：你对方向没判断，想赚 IV Crush 的钱，风险封顶。</p>
+<h4>策略 1：Iron Condor（铁鹰）</h4>
+<ul>
+<li>卖虚值 Put 价差 + 卖虚值 Call 价差</li>
+<li>赌「标的波动 &lt; Implied Move」</li>
+<li>财报后 IV Crush 赚 Vega + 不突破区间赚全部权利金</li>
+<li><strong>风险封顶</strong></li>
+</ul>
+<p>这是财报季最经典的卖方策略。</p>
+<h4>策略 2：Iron Butterfly（铁蝶）</h4>
+<ul>
+<li>卖平值 Straddle + 买虚值保护</li>
+<li>权利金收入更大，但要求标的精准停在行权价</li>
+<li>风险封顶</li>
+</ul>
+<h4>策略 3：什么都不做</h4>
+<ul>
+<li>最安全的「策略」</li>
+<li>财报季旁观，等波动平息</li>
+<li><strong>有时候最好的交易就是不交易</strong></li>
+</ul>
+<h4>适用条件</h4>
+<ul>
+<li>对方向没判断</li>
+<li>想利用高 IV 赚钱</li>
+<li>风控严格</li>
+</ul>
+<h3>六、四象限策略对照表</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>象限</th><th>方向</th><th>攻防</th><th>推荐策略</th><th>胜率</th><th>风险</th><th>备注</th></tr></thead><tbody>
+<tr><td>①</td><td>有</td><td>进攻</td><td>贷方价差</td><td>高</td><td>封顶</td><td>赚 IV Crush + 方向</td></tr>
+<tr><td>②</td><td>有</td><td>防御</td><td>Collar/减仓</td><td>—</td><td>降低</td><td>持股保护</td></tr>
+<tr><td>③</td><td>无</td><td>进攻</td><td>Straddle</td><td>低</td><td>封顶</td><td>危险，多数放弃</td></tr>
+<tr><td>④</td><td>无</td><td>防御</td><td>Iron Condor</td><td>高</td><td>封顶</td><td>⭐ 财报季最佳</td></tr>
+</tbody></table></div>
+<h3>七、财报季策略选择流程</h3>
+<h4>Step 1：你有持股吗？</h4>
+<ul>
+<li>有 → 考虑象限 ②（保护）</li>
+<li>没有 → 继续</li>
+</ul>
+<h4>Step 2：你对方向有判断吗？</h4>
+<ul>
+<li>有 → 考虑象限 ①（贷方价差）</li>
+<li>没有 → 继续</li>
+</ul>
+<h4>Step 3：你想博还是稳？</h4>
+<ul>
+<li>想稳 → 象限 ④（Iron Condor 或不做）</li>
+<li>想博 → 象限 ③（Straddle，但极谨慎）</li>
+</ul>
+<h4>Step 4：评估 IV 和 Implied Move</h4>
+<ul>
+<li>IV 高 → 偏卖方</li>
+<li>IV 低 → 偏买方（但财报前 IV 通常高）</li>
+</ul>
+<h4>Step 5：控仓 + 设止损</h4>
+<ul>
+<li>单笔 ≤ 2%</li>
+<li>总仓位 ≤ 15%（财报期更严）</li>
+<li>突破区间止损</li>
+</ul>
+<h3>八、财报季的核心心法</h3>
+<ol>
+<li><strong>高 IV 让卖方占优</strong>：贷方价差、Iron Condor 是财报季主力</li>
+<li><strong>风险封顶是底线</strong>：永远不做裸卖，永远用封顶策略</li>
+<li><strong>不判断就不做</strong>：方向不明时，象限 ④ 或空仓最安全</li>
+<li><strong>Implied Move 是标尺</strong>：判断实际波动能否超过它</li>
+<li><strong>控仓比策略重要</strong>：好策略 + 重仓 = 灾难</li>
+</ol>
+<hr>
+<h3>老李案例</h3>
+<p>老李的财报季「四象限实战」：</p>
+<p><strong>情境</strong>：持有 100 股 <a href="https://lianyanshe.com/stockanalysis/?ticker=NVDA">NVDA</a>（成本 400，现价 480），下周财报。</p>
+<p>老李的自我问答：</p>
+<ul>
+<li>有持股？有 → 考虑保护</li>
+<li>方向判断？温和看多，但不确定</li>
+<li>攻防？防御为主</li>
+</ul>
+<p><strong>决策</strong>：象限 ②（防御型方向保护）</p>
+<p>老李的操作：</p>
+<ul>
+<li>Collar：买 440P（保护）+ 卖 540C（筹资），零成本</li>
+<li>减仓：卖出 30 股，降低暴露</li>
+<li>剩余 70 股用 Collar 保护</li>
+</ul>
+<p><strong>结果</strong>：财报后 NVDA 波动，但老李的 Collar 保护了下行的同时保留了部分上行，安然度过。</p>
+<p><strong>老李的复盘</strong>：「财报季我不追求赚钱，追求不亏。Collar + 减仓让我睡得着。财报季的胜负不是谁赚得多，是谁活得久。」</p>
+<p>对比老李早期（象限 ③ 的灾难）：重仓买 Straddle 赌波动，被双向收割，单次亏 30%。<strong>「现在我宁愿错过，也不在财报季赌博。」</strong></p>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>财报季做买方</strong>：IV Crush 必杀。正确做法：偏卖方。</li>
+<li><strong>裸卖赌 IV Crush</strong>：方向风险无限。正确做法：封顶价差。</li>
+<li><strong>方向不明还重仓</strong>：赌博心态。正确做法：方向不明就空仓或 Iron Condor。</li>
+<li><strong>持股不做保护</strong>：财报黑天鹅直接打穿。正确做法：Collar 或减仓。</li>
+<li><strong>忽视 Implied Move</strong>：不知道市场预期。正确做法：算 Implied Move，评估胜算。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ 财报季四象限分别是什么？各自推荐什么策略？</li>
+<li>☐ 为什么财报季卖方占优？</li>
+<li>☐ 哪个象限最危险？哪个最推荐？</li>
+<li>☐ 持股者在财报季应该怎么做？</li>
+<li>☐ 财报季的核心心法是什么？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="earnings-gambling-trap.html" class="content-next-link" data-go="advanced:07-02">7.2 财报前的赌博陷阱</a></li>
+<li>下一篇：<a href="earnings-time-windows.html" class="content-next-link" data-go="advanced:07-04">7.4 进场与离场时间窗</a></li>
+<li>相关：<a href="strategy-cheatsheet.html" class="content-next-link" data-go="advanced:04-12">4.12 策略速查表</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="earnings-gambling-trap.html">← 7.2 财报前的「赌博陷阱」：买跨式为什么常被双向收割</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="earnings-time-windows.html">7.4 财报前最佳进场与离场时间窗（含 T-1、T 日规则） →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/vega.html">Vega 是什么？IV 变化如何影响期权价格？</a></li>
+<li><a href="https://lianyanshe.com/encyclopedia/implied-volatility.html">隐含波动率 IV 是什么？为什么会影响期权价格？</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/advanced/07-03">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>window.__CF$cv$params={r:'a646f3e048590df9',t:'MTc5NjM0Njg0OQ==',u:'01a23e9da86977fd83710245e82e4320',ut:'tQSrwPjlA9DLANEz0jfDp_o9majgy8gECNU0vfdRY0o-1796346849-1.2.1.1-K6WADncq5Y914eMcYjFDUKZioC7eXlq1k8ff6lNy4fckCFGNUSdCd_UHul3X3.dn5agl1J_oDATPOiv3yK55xvHGaqLcvk.64D3_y126i1w',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f3e048590df9',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>

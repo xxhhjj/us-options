@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4.2 Cash-Secured Put：被低估的「抄底 + 收租」利器 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="4.2 Cash-Secured Put：被低估的「抄底 + 收租」利器。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/cash-secured-put.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="4.2 Cash-Secured Put：被低估的「抄底 + 收租」利器 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="4.2 Cash-Secured Put：被低估的「抄底 + 收租」利器。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/cash-secured-put.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="4.2 Cash-Secured Put：被低估的「抄底 + 收租」利器 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="4.2 Cash-Secured Put：被低估的「抄底 + 收租」利器。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"4.2 Cash-Secured Put：被低估的「抄底 + 收租」利器","description":"4.2 Cash-Secured Put：被低估的「抄底 + 收租」利器。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/cash-secured-put.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"4.2 Cash-Secured Put：被低估的「抄底 + 收租」利器","item":"https://lianyanshe.com/courses/us-options/cash-secured-put.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="4.2 Cash-Secured Put：被低估的「抄底 + 收租」利器" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 04-02 课</span>
+  </nav>
+  <h1>4.2 Cash-Secured Put：被低估的「抄底 + 收租」利器</h1>
+  <p class="lesson-lead">Cash-Secured Put（CSP）= 卖 Put + 账户里备足接货现金。它让你「要么收租金，要么以更低价格买到想买的股票」。这是卖方入门的最佳策略——风险可控（有现金接货）、胜率高、还能帮你</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：交易策略大全篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>Cash-Secured Put（CSP）= 卖 Put + 账户里备足接货现金。它让你「要么收租金，要么以更低价格买到想买的股票」。这是卖方入门的最佳策略——风险可控（有现金接货）、胜率高、还能帮你抄底。很多老手的第一桶金就是靠 CSP 攒的。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>CSP 收益图</td><td>收益封顶、亏损较大</td></tr>
+<tr><td>图 2</td><td>CSP vs 限价单对比</td><td>CSP 多收一笔权利金</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 340" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="340" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Cash-Secured Put 收益图</text>
+      
+      <line x1="56" y1="174" x2="696" y2="174" stroke="#8a7958" stroke-width="1.2"/>
+      <line x1="56" y1="48" x2="56" y2="300" stroke="#e8dcc4" stroke-width="1"/>
+      <text x="696" y="168" fill="#786747" font-size="10" text-anchor="end">标的价格 →</text>
+      <text x="60" y="60" fill="#786747" font-size="10">盈亏</text>
+    
+      <path d="M56.0,300.0 L64.0,296.2 L72.0,292.4 L80.0,288.7 L88.0,284.9 L96.0,281.1 L104.0,277.3 L112.0,273.5 L120.0,269.8 L128.0,266.0 L136.0,262.2 L144.0,258.4 L152.0,254.6 L160.0,250.9 L168.0,247.1 L176.0,243.3 L184.0,239.5 L192.0,235.7 L200.0,232.0 L208.0,228.2 L216.0,224.4 L224.0,220.6 L232.0,216.8 L240.0,213.1 L248.0,209.3 L256.0,205.5 L264.0,201.7 L272.0,197.9 L280.0,194.2 L288.0,190.4 L296.0,186.6 L304.0,182.8 L312.0,179.0 L320.0,175.3 L328.0,171.5 L336.0,167.7 L344.0,163.9 L352.0,160.1 L360.0,156.4 L368.0,152.6 L376.0,148.8 L384.0,148.8 L392.0,148.8 L400.0,148.8 L408.0,148.8 L416.0,148.8 L424.0,148.8 L432.0,148.8 L440.0,148.8 L448.0,148.8 L456.0,148.8 L464.0,148.8 L472.0,148.8 L480.0,148.8 L488.0,148.8 L496.0,148.8 L504.0,148.8 L512.0,148.8 L520.0,148.8 L528.0,148.8 L536.0,148.8 L544.0,148.8 L552.0,148.8 L560.0,148.8 L568.0,148.8 L576.0,148.8 L584.0,148.8 L592.0,148.8 L600.0,148.8 L608.0,148.8 L616.0,148.8 L624.0,148.8 L632.0,148.8 L640.0,148.8 L648.0,148.8 L656.0,148.8 L664.0,148.8 L672.0,148.8 L680.0,148.8 L688.0,148.8 L696.0,148.8" fill="none" stroke="#b85959" stroke-width="2.8"/>
+      <line x1="376" y1="48" x2="376" y2="300" stroke="#b8763a" stroke-dasharray="4,3" stroke-width="1.2"/>
+      <text x="376" y="316" fill="#b8763a" font-size="11" text-anchor="middle">K=100</text>
+      <circle cx="429.33333333333337" cy="174" r="4" fill="#b8763a"/>
+      <text x="429.33333333333337" y="164" fill="#b8763a" font-size="11" text-anchor="middle">BE 105</text>
+      <text x="696" y="62" fill="#b85959" font-size="12" text-anchor="end" font-weight="600">Short Put</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">收益封顶、亏损较大</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 280" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="280" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">CSP vs 限价单</text>
+      <rect x="40" y="52" width="300" height="200" rx="10" fill="#f5efe1" stroke="#5a8c5a" stroke-width="1.5"/>
+      <rect x="380" y="52" width="300" height="200" rx="10" fill="#f5efe1" stroke="#b85959" stroke-width="1.5"/>
+      <text x="190" y="82" fill="#5a8c5a" font-size="14" font-weight="700" text-anchor="middle">CSP 卖 Put</text>
+      <text x="530" y="82" fill="#b85959" font-size="14" font-weight="700" text-anchor="middle">限价买单</text>
+      <text x="60" y="120" fill="#5e4f37" font-size="13">• 收权利金</text><text x="60" y="148" fill="#5e4f37" font-size="13">• 可能被指派持股</text><text x="60" y="176" fill="#5e4f37" font-size="13">• 有时间价值收入</text><text x="390" y="120" fill="#5e4f37" font-size="13">• 不收权利金</text><text x="390" y="148" fill="#5e4f37" font-size="13">• 成交才持股</text><text x="390" y="176" fill="#5e4f37" font-size="13">• 资金空等</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">CSP 多收一笔权利金</figcaption>
+</figure>
+<hr>
+<h2>一、策略速览</h2>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody>
+<tr><td><strong>结构</strong></td><td>卖出 1 张 Put，账户备足接货现金（行权价 × 100）</td></tr>
+<tr><td><strong>适用场景</strong></td><td>温和看多 + 想在低位接货；或想赚权利金</td></tr>
+<tr><td><strong>最大收益</strong></td><td>权利金（封顶）</td></tr>
+<tr><td><strong>最大亏损</strong></td><td>行权价 − 权利金（标的归零时）</td></tr>
+<tr><td><strong>盈亏平衡点</strong></td><td>行权价 − 权利金</td></tr>
+<tr><td><strong>净 Greeks</strong></td><td>+Delta, −Gamma, +Theta, −Vega</td></tr>
+</tbody></table></div>
+<hr>
+<h2>二、核心逻辑：两种好结果</h2>
+<p>CSP 最妙的地方在于——<strong>两种结果对你都有利</strong>：</p>
+<h3>结果 ①：标的没跌到行权价（大概率）</h3>
+<p>Put 过期作废，你<strong>白赚权利金</strong>。</p>
+<h3>结果 ②：标的跌到行权价以下（小概率）</h3>
+<p>你<strong>以行权价（你想买的价格）买入 100 股</strong>，而且因为收了权利金，实际成本 = 行权价 − 权利金（比直接挂限价单还便宜）。</p>
+<p><strong>关键心态</strong>：<strong>卖 CSP 之前，你必须真心想以行权价买入这只股票。</strong> 如果你不想接货，那就别卖 CSP——因为被行权时你会被迫接盘。</p>
+<blockquote class="lesson-pull-quote">💡 这就是 CSP 的「灵魂拷问」：<strong>「如果这只股票跌到行权价，我愿不愿意买？」</strong> 愿意 → 卖；不愿意 → 别卖。</blockquote>
+<hr>
+<h2>三、CSP vs 限价单：为什么 CSP 更好</h2>
+<p>假设你想在 <a href="https://lianyanshe.com/stockanalysis/?ticker=AAPL">AAPL</a> 跌到 190 时买入（现价 200）：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>方式</th><th>操作</th><th>结果</th></tr></thead><tbody>
+<tr><td><strong>限价单</strong></td><td>挂 190 买单</td><td>跌到 190 买到；不跌买不到，白等</td></tr>
+<tr><td><strong>CSP</strong></td><td>卖 190P，收权利金 3</td><td>跌到 190 接货（成本 187）；不跌白赚 300 美元</td></tr>
+</tbody></table></div>
+<p><strong>CSP 比限价单多了一个好处</strong>：不跌也能赚钱（权利金）。这就是为什么很多老手用 CSP 代替限价单「挂单接货」。</p>
+<hr>
+<h2>四、选合约的三个维度</h2>
+<h3>维度 ①：行权价（接货价）</h3>
+<ul>
+<li>选<strong>你真心愿意接货的价格</strong>（通常是支撑位、低估区间）</li>
+<li>离现价的距离决定胜率：越远（越虚值）胜率越高，但权利金越少</li>
+<li><strong>新手推荐 Delta 0.20–0.30 的虚值 Put</strong>（胜率约 70–80%）</li>
+</ul>
+<h3>维度 ②：到期日</h3>
+<ul>
+<li><strong>30–45 天</strong>是 CSP 的甜区：Theta 开始加速，权利金还够看</li>
+<li>太短（&lt; 2 周）：权利金太少，不值</li>
+<li>太长（&gt; 60 天）：占用现金太久，资金效率低</li>
+</ul>
+<h3>维度 ③：IV</h3>
+<ul>
+<li><strong>IV 越高，CSP 越划算</strong>（收的权利金多）</li>
+<li>这跟买方相反——CSP 是卖方，高 IV 是朋友</li>
+<li>但要注意：高 IV 往往伴随高波动，被行权概率也大</li>
+</ul>
+<hr>
+<h2>五、CSP 的风险管理</h2>
+<p>CSP 风险可控（有现金接货），但不等于无风险：</p>
+<h3>风险 ①：标的大跌，接货后浮亏</h3>
+<p>如果标的从 200 跌到 150，你以 190 接货，浮亏 (190−150)×100 = 4000 美元（扣权利金净亏 3700）。</p>
+<p><strong>对策</strong>：</p>
+<ul>
+<li>只卖你长期看好的股票（接货了也能拿住）</li>
+<li>行权价选在强支撑位</li>
+<li>单只股票的 CSP 仓位别太大（详见 5.3）</li>
+</ul>
+<h3>风险 ②：机会成本</h3>
+<p>卖 CSP 要冻结接货现金（如 190 × 100 = 19000 美元），这笔钱不能用做别的。</p>
+<p><strong>对策</strong>：评估资金效率，别把所有现金都冻结在 CSP 上。</p>
+<h3>风险 ③：被行权后不知怎么办</h3>
+<p>接货后股票继续跌，你被套。</p>
+<p><strong>对策</strong>：接货后可以转 Covered Call（卖 Call 增收），形成「Wheel 策略」循环。</p>
+<hr>
+<h2>六、Wheel 策略：CSP 的进阶玩法</h2>
+<p><strong>Wheel（车轮策略）</strong> 是 CSP + Covered Call 的循环：</p>
+<ol>
+<li>卖 CSP → 收权利金</li>
+<li>如果被行权 → 接货（持有 100 股）</li>
+<li>持股后卖 Covered Call → 收权利金</li>
+<li>如果 Call 被行权 → 股票被卖掉</li>
+<li>回到步骤 1，重新卖 CSP</li>
+</ol>
+<p><strong>优点</strong>：持续产生现金流，适合温和看多的标的 <strong>风险</strong>：标的大跌时接货被套，需要长期看好标的</p>
+<p>详见 4.3 Covered Call。</p>
+<hr>
+<h2>七、CSP 的实战流程</h2>
+<ol>
+<li><strong>选标的</strong>：长期看好、基本面稳健、流动性好的股票</li>
+<li><strong>定接货价</strong>：选支撑位 / 你愿意买入的价格</li>
+<li><strong>卖 CSP</strong>：STO 1 张 Put，30–45 天到期，Delta 0.2–0.3</li>
+<li><strong>管理</strong>：</li>
+</ol>
+<ul>
+<li style="margin-left:2.2em">盈利 50%+ 时可提前平仓（锁定利润，释放现金）</li>
+<li style="margin-left:2.2em">临近到期若接近行权价，决定接货还是 Roll（详见 8.3）</li>
+</ul>
+<ol>
+<li><strong>了结</strong>：</li>
+</ol>
+<ul>
+<li style="margin-left:2.2em">没被行权：权利金落袋，重新卖下一张</li>
+<li style="margin-left:2.2em">被行权：接货，转 Covered Call</li>
+</ul>
+<hr>
+<h3>老李案例</h3>
+<p>老李用 CSP 在 <a href="https://lianyanshe.com/stockanalysis/?ticker=MSFT">MSFT</a> 上做了一个完整的 Wheel 循环：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>步骤</th><th>操作</th><th>结果</th></tr></thead><tbody>
+<tr><td>1</td><td>MSFT 400，卖 380P（30 天），收权利金 600</td><td>30 天后 MSFT 410，Put 作废，<strong>赚 600</strong></td></tr>
+<tr><td>2</td><td>再卖 390P，收 500</td><td>MSFT 跌到 385，被行权，以 390 接货 100 股</td></tr>
+<tr><td>3</td><td>持股，卖 410C（30 天），收 700</td><td>MSFT 涨到 415，Call 被行权，410 卖出</td></tr>
+<tr><td>4</td><td>收益汇总</td><td>接货成本 390−6=384，卖出 410+7=417，<strong>每股赚 33，共 3300</strong></td></tr>
+</tbody></table></div>
+<p><strong>老李的复盘</strong>：「CSP + Covered Call 的循环，让我在不预测方向的情况下持续赚钱。关键是选基本面好的股票——就算被接货，我也拿得住。」</p>
+<p><strong>老李的铁律</strong>：</p>
+<ul>
+<li>只在「真心想长期持有」的股票上做 CSP</li>
+<li>行权价选强支撑位</li>
+<li>单只股票 CSP 不超过账户 20%</li>
+</ul>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>在不想持有的股票上卖 CSP</strong>：被行权后接了垃圾股，越套越深。正确做法：只卖你愿意长期持有的股票。</li>
+<li><strong>行权价太近（接货概率高）</strong>：为了多收权利金卖平值，结果频繁被行权。正确做法：选 Delta 0.2–0.3 的虚值。</li>
+<li><strong>重仓单一股票 CSP</strong>：一次暴跌被套大量资金。正确做法：分散多只股票。</li>
+<li><strong>被行权后恐慌割肉</strong>：接货后继续跌，割在低点。正确做法：接货前就做好「长期持有」的心理准备。</li>
+<li><strong>忽视机会成本</strong>：冻结大量现金在低权利金的 CSP 上。正确做法：评估年化收益率。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ CSP 的两种结果分别是什么？为什么都对你有利？</li>
+<li>☐ 为什么说 CSP 比限价单更好？</li>
+<li>☐ 卖 CSP 前的「灵魂拷问」是什么？</li>
+<li>☐ Wheel 策略的流程是什么？</li>
+<li>☐ CSP 的主要风险有哪些？如何管理？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="long-call-and-put.html" class="content-next-link" data-go="advanced:04-01">4.1 Long Call / Long Put</a></li>
+<li>下一篇：<a href="covered-call-strategy.html" class="content-next-link" data-go="advanced:04-03">4.3 Covered Call</a></li>
+<li>相关：<a href="rolling-short-puts.html" class="content-next-link" data-go="advanced:08-03">8.3 卖方展期：被套的 Put</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="long-call-and-put.html">← 4.1 Long Call / Long Put：方向性杠杆，简单但难赚</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="covered-call-strategy.html">4.3 Covered Call：持股党的稳健增收 →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/cash-secured-put.html">现金担保卖 Put 是什么？</a></li>
+<li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/advanced/04-02">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>window.__CF$cv$params={r:'a646f348ccb90d83',t:'MTc5NjM0NjgyNQ==',u:'01a23e9d49a2726a9050c864a85cb362',ut:'Y90gSFK1PE9BOrcoiRbiVRXD.CwwMNH31u0zr7NyfV0-1796346825-1.2.1.1-pmb0HAQ3ftq4xBlG82GRuEfUYZSUOswvbipUceFeXM3QjO4WvMTRaP33T_DudxJri5Gp2T51oPc_TouOp9rr5wkZJPxumPT3KebAJEWCbzk',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f348ccb90d83',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>

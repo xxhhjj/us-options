@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7.5 盘后交易的流动性陷阱与宽价差 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="7.5 盘后交易的流动性陷阱与宽价差。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/after-hours-liquidity-risk.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="7.5 盘后交易的流动性陷阱与宽价差 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="7.5 盘后交易的流动性陷阱与宽价差。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/after-hours-liquidity-risk.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="7.5 盘后交易的流动性陷阱与宽价差 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="7.5 盘后交易的流动性陷阱与宽价差。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"7.5 盘后交易的流动性陷阱与宽价差","description":"7.5 盘后交易的流动性陷阱与宽价差。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/after-hours-liquidity-risk.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"7.5 盘后交易的流动性陷阱与宽价差","item":"https://lianyanshe.com/courses/us-options/after-hours-liquidity-risk.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="7.5 盘后交易的流动性陷阱与宽价差" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 07-05 课</span>
+  </nav>
+  <h1>7.5 盘后交易的流动性陷阱与宽价差</h1>
+  <p class="lesson-lead">财报多在盘后公布，而盘后期权流动性极差——Bid/Ask 价差可能 widening 到正常交易的 5–10 倍。在盘后交易期权，你买在 Ask、卖在 Bid，瞬间被价差「剪羊毛」几个点。财报后想第一</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：财报季交易生存指南篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>财报多在盘后公布，而盘后期权流动性极差——Bid/Ask 价差可能 widening 到正常交易的 5–10 倍。在盘后交易期权，你买在 Ask、卖在 Bid，瞬间被价差「剪羊毛」几个点。财报后想第一时间反应？别用期权，用股票——或者干脆等第二天开盘。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>盘中 vs 盘后期权流动性</td><td>成交量、价差对比</td></tr>
+<tr><td>图 2</td><td>宽价差的「剪羊毛」效应</td><td>买卖瞬间亏损</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 280" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="280" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">盘中 vs 盘后流动性</text>
+      <rect x="40" y="52" width="300" height="200" rx="10" fill="#f5efe1" stroke="#5a8c5a" stroke-width="1.5"/>
+      <rect x="380" y="52" width="300" height="200" rx="10" fill="#f5efe1" stroke="#b85959" stroke-width="1.5"/>
+      <text x="190" y="82" fill="#5a8c5a" font-size="14" font-weight="700" text-anchor="middle">盘中</text>
+      <text x="530" y="82" fill="#b85959" font-size="14" font-weight="700" text-anchor="middle">盘后 / 夜盘</text>
+      <text x="60" y="120" fill="#5e4f37" font-size="13">• 价差窄</text><text x="60" y="148" fill="#5e4f37" font-size="13">• 成交活跃</text><text x="60" y="176" fill="#5e4f37" font-size="13">• 报价可靠</text><text x="390" y="120" fill="#5e4f37" font-size="13">• 买卖价差极宽</text><text x="390" y="148" fill="#5e4f37" font-size="13">• 滑点大</text><text x="390" y="176" fill="#5e4f37" font-size="13">• 易被「剪羊毛」</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">成交量、价差对比</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 280" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="280" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">盘中 vs 盘后流动性</text>
+      <rect x="40" y="52" width="300" height="200" rx="10" fill="#f5efe1" stroke="#5a8c5a" stroke-width="1.5"/>
+      <rect x="380" y="52" width="300" height="200" rx="10" fill="#f5efe1" stroke="#b85959" stroke-width="1.5"/>
+      <text x="190" y="82" fill="#5a8c5a" font-size="14" font-weight="700" text-anchor="middle">盘中</text>
+      <text x="530" y="82" fill="#b85959" font-size="14" font-weight="700" text-anchor="middle">盘后 / 夜盘</text>
+      <text x="60" y="120" fill="#5e4f37" font-size="13">• 价差窄</text><text x="60" y="148" fill="#5e4f37" font-size="13">• 成交活跃</text><text x="60" y="176" fill="#5e4f37" font-size="13">• 报价可靠</text><text x="390" y="120" fill="#5e4f37" font-size="13">• 买卖价差极宽</text><text x="390" y="148" fill="#5e4f37" font-size="13">• 滑点大</text><text x="390" y="176" fill="#5e4f37" font-size="13">• 易被「剪羊毛」</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">买卖瞬间亏损</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、为什么盘后流动性差</h3>
+<p>美股期权正常交易时间：美东 9:30–16:00。盘后虽然部分期权可交易（16:00–20:00），但：</p>
+<ol>
+<li><strong>参与者少</strong>：大部分机构和个人收盘后就撤了</li>
+<li><strong>做市商减少</strong>：流动性提供者变少</li>
+<li><strong>成交量低</strong>：稀疏的成交导致价差扩大</li>
+<li><strong>报价不稳定</strong>：少量大单就能冲击价格</li>
+</ol>
+<p><strong>结果</strong>：盘后期权的 Bid/Ask 价差可能从盘中的 0.05 扩大到 0.50 甚至 1.00+。</p>
+<h3>二、宽价差如何「剪羊毛」</h3>
+<p>假设某期权盘中 Bid/Ask = 4.50/4.55（价差 0.05），盘后变成 4.00/5.00（价差 1.00）。</p>
+<h4>买方的损失</h4>
+<p>你想在盘后买入：</p>
+<ul>
+<li>盘中买价：4.55（Ask）</li>
+<li>盘后买价：5.00（Ask）</li>
+<li><strong>多付 0.45/股，一张多付 45 美元</strong></li>
+</ul>
+<h4>卖方的损失</h4>
+<p>你想在盘后卖出（平仓）：</p>
+<ul>
+<li>盘中卖价：4.50（Bid）</li>
+<li>盘后卖价：4.00（Bid）</li>
+<li><strong>少收 0.50/股，一张少收 50 美元</strong></li>
+</ul>
+<h4>双向都亏</h4>
+<p>无论买还是卖，盘后交易都被价差「剪羊毛」。这就是「流动性陷阱」。</p>
+<h3>三、财报盘后的特殊危险</h3>
+<p>财报多在盘后公布（如 <a href="https://lianyanshe.com/stockanalysis/?ticker=NVDA">NVDA</a>、<a href="https://lianyanshe.com/stockanalysis/?ticker=META">META</a> 等大盘股）。财报一出：</p>
+<ol>
+<li><strong>股价剧烈波动</strong>：可能 ±10%</li>
+<li><strong>期权价格剧烈跳动</strong>：权利金瞬间变化</li>
+<li><strong>价差进一步扩大</strong>：恐慌 + 流动性差 = 极宽价差</li>
+<li><strong>滑点巨大</strong>：市价单可能成交在离谱的价格</li>
+</ol>
+<p><strong>典型惨剧</strong>：散户财报后看到股价大涨，激动地用市价单买 Call，结果成交在比预期高 30% 的价格。</p>
+<h3>四、盘后交易的三大禁忌</h3>
+<h4>禁忌 ①：用市价单</h4>
+<p>盘后价差极宽，市价单会被瞬间吃掉几个点。<strong>永远用限价单。</strong></p>
+<h4>禁忌 ②：恐慌性平仓</h4>
+<p>财报后看到亏损就慌，立刻平仓——被宽价差再剪一刀。<strong>冷静评估，不急于操作。</strong></p>
+<h4>禁忌 ③：追涨杀跌</h4>
+<p>财报后股价大动，追着行情买卖——成交价已经离谱。<strong>等波动平息。</strong></p>
+<h3>五、正确的财报盘后应对</h3>
+<h4>策略 ①：不在盘后交易期权</h4>
+<p>最简单：<strong>财报后盘后不操作期权，等第二天开盘。</strong></p>
+<ul>
+<li>开盘后期权流动性恢复</li>
+<li>价差回到正常水平</li>
+<li>财报的初步反应也已消化</li>
+</ul>
+<h4>策略 ②：必须反应时用股票</h4>
+<p>如果你一定要在盘后反应：</p>
+<ul>
+<li><strong>用股票，不用期权</strong></li>
+<li>股票盘后流动性相对好（尤其大盘股）</li>
+<li>期权盘后流动性太差</li>
+</ul>
+<h4>策略 ③：提前布局，盘后不动</h4>
+<p>正确的做法是<strong>财报前就布好局</strong>：</p>
+<ul>
+<li>卖方：T-5 到 T-2 进场，T-1 或 T+1 离场</li>
+<li>买方：T-1 平仓，不持有过财报</li>
+<li>持股：T-5 到 T-2 加保护</li>
+</ul>
+<p><strong>这样盘后你不需要操作，自然避开流动性陷阱。</strong></p>
+<h3>六、流动性差的合约更要避开</h3>
+<p>除了盘后，平时也要注意流动性。判断流动性（详见 1.2）：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>指标</th><th>良好</th><th>警惕</th></tr></thead><tbody>
+<tr><td>Volume</td><td>&gt; 100</td><td>&lt; 50</td></tr>
+<tr><td>Open Interest</td><td>&gt; 500</td><td>&lt; 200</td></tr>
+<tr><td>Bid/Ask 价差</td><td>&lt; 5% 中间价</td><td>&gt; 10%</td></tr>
+</tbody></table></div>
+<p><strong>流动性差的合约</strong>：</p>
+<ul>
+<li>冷门股票</li>
+<li>远期/奇异到期日</li>
+<li>极深虚值/实值</li>
+<li>盘后时段</li>
+</ul>
+<p><strong>这些合约，平时也要避开，财报季更是禁区。</strong></p>
+<h3>七、识别「流动性幻觉」</h3>
+<p>有些合约看似有成交，实际是「假流动性」：</p>
+<ul>
+<li>成交量集中在开盘/收盘，盘中稀疏</li>
+<li>Open Interest 高但当日 Volume 低</li>
+<li>做市商报价但随时可能撤单</li>
+</ul>
+<p><strong>对策</strong>：</p>
+<ul>
+<li>看实时 Bid/Ask，而非历史数据</li>
+<li>小额试单，确认能成交</li>
+<li>避开冷门合约</li>
+</ul>
+<hr>
+<h3>老李案例</h3>
+<p>老李在财报盘后被流动性陷阱教训过：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody>
+<tr><td>标的</td><td>某股，财报后盘后大涨</td></tr>
+<tr><td>老李的冲动</td><td>看到涨，立刻买 Call 追</td></tr>
+<tr><td>盘后价差</td><td>Bid 2.00 / Ask 3.50（价差 1.50！）</td></tr>
+<tr><td>老李用市价单</td><td>成交在 3.50</td></tr>
+<tr><td>第二天开盘</td><td>价差回到 0.05，Bid/Ask = 2.80/2.85</td></tr>
+<tr><td>老李的 Call</td><td>现价 2.80，<strong>浮亏 0.70（-20%）</strong></td></tr>
+</tbody></table></div>
+<p>明明方向对（股票涨了），但因为盘后宽价差，瞬间亏 20%。</p>
+<p><strong>老李的复盘</strong>：「我在最差的流动性时段，用最差的下单方式（市价单），追最热的行情。三重错误叠加，活该被剪羊毛。从此我财报后盘后不操作——要么提前布局，要么等第二天。」</p>
+<p><strong>老李的铁律</strong>：</p>
+<ul>
+<li>财报盘后不交易期权</li>
+<li>必须反应用股票</li>
+<li>永远限价单</li>
+<li>流动性差的合约不做</li>
+</ul>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>盘后用市价单</strong>：被宽价差剪羊毛。正确做法：盘后不交易，或用限价单。</li>
+<li><strong>财报后恐慌平仓</strong>：被价差再剪一刀。正确做法：冷静，等开盘。</li>
+<li><strong>追涨杀跌</strong>：成交价离谱。正确做法：等波动平息。</li>
+<li><strong>做冷门票期权</strong>：平时价差就宽。正确做法：只做流动性好的票。</li>
+<li><strong>忽视 Open Interest</strong>：以为有报价就能成交。正确做法：看 OI 和 Volume。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ 为什么盘后期权流动性差？</li>
+<li>☐ 宽价差如何「剪羊毛」？</li>
+<li>☐ 财报盘后的三大禁忌是什么？</li>
+<li>☐ 正确的财报盘后应对策略？</li>
+<li>☐ 如何判断期权流动性好坏？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="earnings-time-windows.html" class="content-next-link" data-go="advanced:07-04">7.4 进场与离场时间窗</a></li>
+<li>下一篇：<a href="earnings-position-redlines.html" class="content-next-link" data-go="advanced:07-06">7.6 财报仓位红线</a></li>
+<li>相关：<a href="option-contract-five-elements.html" class="content-next-link" data-go="beginner:01-02">1.2 合约五要素</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="earnings-time-windows.html">← 7.4 财报前最佳进场与离场时间窗（含 T-1、T 日规则）</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="earnings-position-redlines.html">7.6 财报仓位红线：财报前降仓至多少，为什么 →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/advanced/07-05">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script>window.__CF$cv$params={r:'a646f30489a6f7dd',t:'MTc5NjM0NjgxNA==',u:'01a23e9d1f02762db432a94cc2e13729',ut:'lrKNQw3ZAz7lWL6uKpH48GODRO4wjH_WVQWitj8GUaI-1796346814-1.2.1.1-oSYEPf_1TcF8P8zqdL9S7IYO5EZPx8lA21w49B0Gd9L4MF0Xd_16qPfgqbv_SUwy9QBlxJydErn8wJP34tisK5wV..9dR41Vwv9PwrjngsI',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f30489a6f7dd',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

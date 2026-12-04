@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5.2 单笔风险模型：1–2% 法则的实战落地 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="5.2 单笔风险模型：1–2% 法则的实战落地。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/per-trade-risk-model.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="5.2 单笔风险模型：1–2% 法则的实战落地 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="5.2 单笔风险模型：1–2% 法则的实战落地。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/per-trade-risk-model.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="5.2 单笔风险模型：1–2% 法则的实战落地 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="5.2 单笔风险模型：1–2% 法则的实战落地。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"5.2 单笔风险模型：1–2% 法则的实战落地","description":"5.2 单笔风险模型：1–2% 法则的实战落地。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/per-trade-risk-model.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"5.2 单笔风险模型：1–2% 法则的实战落地","item":"https://lianyanshe.com/courses/us-options/per-trade-risk-model.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="5.2 单笔风险模型：1–2% 法则的实战落地" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 05-02 课</span>
+  </nav>
+  <h1>5.2 单笔风险模型：1–2% 法则的实战落地</h1>
+  <p class="lesson-lead">每笔交易的最大可承受亏损 ≤ 账户的 1–2%，这就是「1–2% 法则」。它不是保守，是数学——按这个比例，你要连亏 20 次才会亏掉一半账户，而连亏 20 次的概率极低。1–2% 法则让你「永远有下</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：仓位管理系统篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>每笔交易的最大可承受亏损 ≤ 账户的 1–2%，这就是「1–2% 法则」。它不是保守，是数学——按这个比例，你要连亏 20 次才会亏掉一半账户，而连亏 20 次的概率极低。1–2% 法则让你「永远有下一次」。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>单笔风险计算流程图</td><td>买方/卖方分别怎么算</td></tr>
+<tr><td>图 2</td><td>不同账户规模的仓位示例</td><td>1万/5万/10万账户的张数参考</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 220" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="220" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#b8763a"/></marker></defs>
+      <text x="360" y="32" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">单笔风险计算流程</text>
+        <rect x="40" y="80" width="120" height="60" rx="8" fill="#f5efe1" stroke="#d6c9aa"/>
+        <text x="100" y="105" fill="#2a2419" font-size="11" text-anchor="middle" font-family="system-ui,sans-serif">账户净值</text>
+        <path d="M164,110 L192,110" stroke="#b8763a" stroke-width="2" marker-end="url(#arr)"/>
+      
+        <rect x="200" y="80" width="120" height="60" rx="8" fill="#f5efe1" stroke="#d6c9aa"/>
+        <text x="260" y="105" fill="#2a2419" font-size="11" text-anchor="middle" font-family="system-ui,sans-serif">× 1–2% 风险</text>
+        <path d="M324,110 L352,110" stroke="#b8763a" stroke-width="2" marker-end="url(#arr)"/>
+      
+        <rect x="360" y="80" width="120" height="60" rx="8" fill="#f5efe1" stroke="#d6c9aa"/>
+        <text x="420" y="105" fill="#2a2419" font-size="11" text-anchor="middle" font-family="system-ui,sans-serif">÷ 单张最大亏损</text>
+        <path d="M484,110 L512,110" stroke="#b8763a" stroke-width="2" marker-end="url(#arr)"/>
+      
+        <rect x="520" y="80" width="120" height="60" rx="8" fill="#f5efe1" stroke="#d6c9aa"/>
+        <text x="580" y="105" fill="#2a2419" font-size="11" text-anchor="middle" font-family="system-ui,sans-serif">= 可开张数</text>
+        
+      
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">买方/卖方分别怎么算</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 234" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="234" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="32" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">不同账户规模仓位示例</text><rect x="24" y="58" width="168" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="108" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">账户</text><rect x="192" y="58" width="168" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="276" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">单笔风险 1%</text><rect x="360" y="58" width="168" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="444" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">买方约可开</text><rect x="528" y="58" width="168" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="612" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">卖方需保证金</text><rect x="24" y="94" width="168" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="108" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">$10k</text><rect x="192" y="94" width="168" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="276" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">$100</text><rect x="360" y="94" width="168" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="444" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">1–2 张</text><rect x="528" y="94" width="168" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="612" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">慎做</text><rect x="24" y="130" width="168" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="108" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">$50k</text><rect x="192" y="130" width="168" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="276" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">$500</text><rect x="360" y="130" width="168" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="444" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">3–5 张</text><rect x="528" y="130" width="168" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="612" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">有限价差</text><rect x="24" y="166" width="168" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="108" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">$200k</text><rect x="192" y="166" width="168" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="276" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">$2k</text><rect x="360" y="166" width="168" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="444" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">10+ 张</text><rect x="528" y="166" width="168" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="612" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">可系统化</text>
+    </svg></div>
+  <figcaption class="lesson-chart-cap">1万/5万/10万账户的张数参考</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、1–2% 法则是什么</h3>
+<p><strong>1–2% 法则</strong>：每笔交易的「最大可承受亏损」不超过账户总值的 1–2%。</p>
+<ul>
+<li>账户 10000 美元 → 单笔最大亏损 100–200 美元</li>
+<li>账户 50000 美元 → 单笔最大亏损 500–1000 美元</li>
+<li>账户 100000 美元 → 单笔最大亏损 1000–2000 美元</li>
+</ul>
+<p><strong>核心</strong>：不是限制你「投入多少」，而是限制你「最多亏多少」。这是关键区别。</p>
+<h3>二、为什么是 1–2%（不是 5% 或 10%）</h3>
+<h4>数学理由：破产风险</h4>
+<p>假设你每笔风险 2%，胜率 40%：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>连亏次数</th><th>剩余账户</th></tr></thead><tbody>
+<tr><td>5</td><td>90%（每次亏 2%，连亏 5 次）</td></tr>
+<tr><td>10</td><td>82%</td></tr>
+<tr><td>20</td><td>67%</td></tr>
+</tbody></table></div>
+<p>连亏 20 次（胜率 40% 时概率约 0.0004），账户还剩 67%。<strong>你还有充足的弹药翻盘。</strong></p>
+<p>对比：如果你每笔风险 10%：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>连亏次数</th><th>剩余账户</th></tr></thead><tbody>
+<tr><td>5</td><td>59%</td></tr>
+<tr><td>10</td><td>35%</td></tr>
+<tr><td>20</td><td>12%</td></tr>
+</tbody></table></div>
+<p>连亏 10 次（概率约 0.6%）账户就剩 35%，心态已经崩了。</p>
+<p><strong>1–2% 是经过数学验证的「安全区」</strong>——既保证单笔有意义，又确保连亏不会致命。</p>
+<h4>心理理由：可承受</h4>
+<p>亏 1–2% 你能冷静面对，不影响判断。亏 10% 你会焦虑、报复性交易。<strong>仓位大小直接影响心理状态，心理状态影响后续决策。</strong></p>
+<h3>三、买方仓位计算（简单）</h3>
+<p>买方（Long Call/Put/Straddle 等）的最大亏损 = 权利金。所以：</p>
+<p><strong>买方张数 = （账户 × 1–2%）/ 单张权利金</strong></p>
+<h4>例子 1：账户 50000，单张权利金 3 美元</h4>
+<ul>
+<li>单张成本 = 3 × 100 = 300 美元</li>
+<li>单笔风险上限（2%）= 1000 美元</li>
+<li><strong>可买张数 = 1000 / 300 ≈ 3 张</strong></li>
+</ul>
+<h4>例子 2：账户 10000，单张权利金 5 美元</h4>
+<ul>
+<li>单张成本 = 500 美元</li>
+<li>单笔风险上限（2%）= 200 美元</li>
+<li><strong>可买张数 = 200 / 500 = 0.4 张</strong></li>
+</ul>
+<p>问题来了：<strong>买不了 1 张！</strong> 这就是小账户做期权的困境——要么选更便宜的合约（更虚值），要么提高风险容忍度（不推荐），要么先攒大账户。</p>
+<p><strong>小账户建议</strong>：先做 CSP（卖方，权利金收入 + 接货逻辑），或攒到至少 5000 美元再开始买方。</p>
+<h3>四、卖方仓位计算（复杂，关键！）</h3>
+<p>卖方的仓位计算比买方复杂得多，因为<strong>卖方的最大亏损 ≠ 收到的权利金</strong>。</p>
+<h4>错误做法（常见陷阱）</h4>
+<p>很多新手按「收到的权利金」算卖方仓位，这是错的。</p>
+<p>例：你卖一张 Put 收 200 美元权利金，行权价 100。你以为「风险只有 200」——错！如果标的跌到 0，你亏 (100 − 0 − 2) × 100 = <strong>9800 美元</strong>。</p>
+<h4>正确做法：按「最坏情况亏损」算</h4>
+<p><strong>卖方张数 = （账户 × 1–2%）/ 单张最坏亏损</strong></p>
+<ul>
+<li>单张 Put 最坏亏损 = (行权价 − 权利金) × 100（标的归零）</li>
+<li>单张 Call 最坏亏损 = 无限（所以必须做保护，如价差）</li>
+</ul>
+<h4>例子：账户 50000，卖 Put 行权价 100，权利金 2</h4>
+<ul>
+<li>单张最坏亏损 = (100 − 2) × 100 = 9800 美元</li>
+<li>单笔风险上限（2%）= 1000 美元</li>
+<li><strong>可卖张数 = 1000 / 9800 ≈ 0.1 张</strong></li>
+</ul>
+<p><strong>结论：纯卖 Put 按 2% 法则，几乎卖不了！</strong> 这就是为什么：</p>
+<ol>
+<li>卖方通常做<strong>价差</strong>（封顶最坏亏损）</li>
+<li>或者用 <strong>CSP</strong>（接受接货，按「愿意接货的资金」算，而非 2%）</li>
+<li>或者提高风险容忍度（如 5%，但仍需封顶）</li>
+</ol>
+<h4>价差策略的仓位计算</h4>
+<p>价差策略的最坏亏损 = 行权价差 − 净收入（封顶），所以可以按 2% 算：</p>
+<p><strong>价差张数 = （账户 × 2%）/ 单张最坏亏损</strong></p>
+<p>例：账户 50000，Iron Condor 行权价差 5，净收入 1.5，单张最坏亏损 = (5 − 1.5) × 100 = 350</p>
+<ul>
+<li>单笔风险上限 = 1000</li>
+<li><strong>可做张数 = 1000 / 350 ≈ 2–3 张</strong></li>
+</ul>
+<p>价差策略让卖方仓位计算变得清晰可执行，这是它的一大优势。</p>
+<h3>五、不同账户规模的参考表</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>账户规模</th><th>单笔风险（2%）</th><th>买方（权利金 3）</th><th>价差（最坏亏 350）</th></tr></thead><tbody>
+<tr><td>5000</td><td>100</td><td>0 张（不够）</td><td>0 张（不够）</td></tr>
+<tr><td>10000</td><td>200</td><td>0 张</td><td>0 张</td></tr>
+<tr><td>25000</td><td>500</td><td>1 张</td><td>1 张</td></tr>
+<tr><td>50000</td><td>1000</td><td>3 张</td><td>2–3 张</td></tr>
+<tr><td>100000</td><td>2000</td><td>6 张</td><td>5–6 张</td></tr>
+</tbody></table></div>
+<p><strong>洞察</strong>：5000–10000 的小账户，做标准 2% 法则的期权很难。建议：</p>
+<ul>
+<li>攒到 25000+ 再认真做期权</li>
+<li>或用 CSP（接货逻辑，不严格按 2%）</li>
+<li>或做 1 张最小单位练习（接受较高风险比例）</li>
+</ul>
+<h3>六、1–2% 法则的灵活调整</h3>
+<p>1–2% 是默认值，可根据情况调整：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>情况</th><th>建议比例</th><th>理由</th></tr></thead><tbody>
+<tr><td>新手期</td><td>0.5–1%</td><td>学习成本，控制损失</td></tr>
+<tr><td>熟练期</td><td>1–2%</td><td>标准执行</td></tr>
+<tr><td>高把握交易</td><td>2%（上限）</td><td>不超过 2%</td></tr>
+<tr><td>亏损期（连亏 3 次）</td><td>降到 0.5%</td><td>保护心态，减小暴露</td></tr>
+<tr><td>盈利期（账户新高）</td><td>维持 1–2%</td><td>不要因为赚了就放大</td></tr>
+</tbody></table></div>
+<p><strong>铁律</strong>：<strong>任何情况下不超过 2%。</strong> 「高把握」不构成违反的理由，因为高把握也会错。</p>
+<h3>七、把 1–2% 法则变成肌肉记忆</h3>
+<p>实操建议：</p>
+<ol>
+<li><strong>下单前算一遍</strong>：单张成本/最坏亏损 → 可交易张数</li>
+<li><strong>写在交易日志里</strong>：每笔的「最大可承受亏损」</li>
+<li><strong>设止损单</strong>：到了 -2% 自动平仓（详见 6.2）</li>
+<li><strong>定期复核</strong>：账户变化后，重新计算单笔额度</li>
+</ol>
+<hr>
+<h3>老李案例</h3>
+<p>老李现在的「下单前检查清单」：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>步骤</th><th>内容</th></tr></thead><tbody>
+<tr><td>1</td><td>确认账户总值（如 50000）</td></tr>
+<tr><td>2</td><td>计算单笔风险上限（2% = 1000）</td></tr>
+<tr><td>3</td><td>看合约：单张权利金 / 最坏亏损</td></tr>
+<tr><td>4</td><td>算可交易张数</td></tr>
+<tr><td>5</td><td>下单（绝不超过计算张数）</td></tr>
+</tbody></table></div>
+<p>实例：老李想做 Bull Call Spread</p>
+<ul>
+<li>买 200C（花 5）+ 卖 210C（收 2），净支出 3，最坏亏 300/张</li>
+<li>单笔上限 1000</li>
+<li><strong>可做 3 张</strong>（900，不超 1000）</li>
+</ul>
+<p>老李严格按 3 张下单，即使「特别看好」也不加到 4 张。</p>
+<p><strong>老李的笔记</strong>：「以前我凭感觉下单，现在我先算数再下单。数字不会骗人，情绪会。1–2% 法则不是限制我赚钱，是保护我活下来赚钱。」</p>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>按权利金而非最坏亏损算卖方仓位</strong>：严重低估风险。正确做法：卖方按最坏亏损算。</li>
+<li><strong>小账户硬做 2% 法则</strong>：买不了 1 张，强行买 = 高风险。正确做法：小账户用 CSP 或攒钱。</li>
+<li><strong>「高把握」就超 2%</strong>：高把握也会错。正确做法：永远不超过 2%。</li>
+<li><strong>亏损期不降仓位</strong>：连亏后心态崩，仓位却没降。正确做法：连亏 3 次降到 0.5%。</li>
+<li><strong>不设止损单</strong>：靠手动止损容易被情绪干扰。正确做法：设自动止损单。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ 1–2% 法则是什么？为什么是 1–2% 而不是 5%？</li>
+<li>☐ 买方仓位怎么计算？</li>
+<li>☐ 卖方仓位为什么要按「最坏亏损」算？</li>
+<li>☐ 价差策略的仓位如何计算？</li>
+<li>☐ 小账户做期权有什么困境？怎么破？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="position-size-is-the-killer.html" class="content-next-link" data-go="advanced:05-01">5.1 仓位第一杀手</a></li>
+<li>下一篇：<a href="portfolio-risk-redlines.html" class="content-next-link" data-go="advanced:05-03">5.3 期权总仓位红线</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="position-size-is-the-killer.html">← 5.1 为什么 90% 的期权玩家亏钱：仓位失控是第一杀手</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="portfolio-risk-redlines.html">5.3 期权总仓位红线：建议不超过账户的 20–30%，为什么 →</a></div>
+  </nav>
+  
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/advanced/05-02">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script>window.__CF$cv$params={r:'a646f50a7d8e0f27',t:'MTc5NjM0Njg5Nw==',u:'01a23e9e62f2753b9c7eb1e5f308569b',ut:'1VfjlJEOL5mV3onVxg2DxMsfwlFnw6oINB.k5iOX1z0-1796346897-1.2.1.1-sRH_LE_VqhYVMW.5Wkk4eWiAYuuYwjxK.aM1RTmZ3_8yX3CFGVFZEDpBYs6OcZELkoObiL9i1.R82ta5fFNH8wbfwGQMjevEJS7xZCur3I0',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f50a7d8e0f27',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

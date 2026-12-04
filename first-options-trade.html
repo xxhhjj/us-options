@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1.8 第一笔交易：用最小仓位下单 Long Call，走完完整流程 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="1.8 第一笔交易：用最小仓位下单 Long Call，走完完整流程。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/first-options-trade.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="1.8 第一笔交易：用最小仓位下单 Long Call，走完完整流程 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="1.8 第一笔交易：用最小仓位下单 Long Call，走完完整流程。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/first-options-trade.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="1.8 第一笔交易：用最小仓位下单 Long Call，走完完整流程 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="1.8 第一笔交易：用最小仓位下单 Long Call，走完完整流程。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"1.8 第一笔交易：用最小仓位下单 Long Call，走完完整流程","description":"1.8 第一笔交易：用最小仓位下单 Long Call，走完完整流程。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/first-options-trade.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"1.8 第一笔交易：用最小仓位下单 Long Call，走完完整流程","item":"https://lianyanshe.com/courses/us-options/first-options-trade.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="1.8 第一笔交易：用最小仓位下单 Long Call，走完完整流程" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 01-08 课</span>
+  </nav>
+  <h1>1.8 第一笔交易：用最小仓位下单 Long Call，走完完整流程</h1>
+  <p class="lesson-lead">第一笔期权交易的目标不是赚钱，是「跑通流程」。用 1 张最小仓位、选流动性最好的票、做最简单的 Long Call，把开户→选合约→下单→跟踪→平仓的完整闭环走一遍。流程跑通了，后面所有策略都是套模板</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：入门筑基篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>第一笔期权交易的目标不是赚钱，是「跑通流程」。用 1 张最小仓位、选流动性最好的票、做最简单的 Long Call，把开户→选合约→下单→跟踪→平仓的完整闭环走一遍。流程跑通了，后面所有策略都是套模板。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>第一笔交易完整流程图</td><td>从决策到平仓的 7 个步骤</td></tr>
+<tr><td>图 2</td><td>持仓期间的盈亏跟踪表</td><td>教你每天该怎么盯盘</td></tr>
+<tr><td>图 3</td><td>平仓决策树</td><td>何时止盈、何时止损、何时持有</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 220" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="220" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#b8763a"/></marker></defs>
+      <text x="360" y="32" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">下单流程图</text>
+        <rect x="40" y="80" width="120" height="60" rx="8" fill="#f5efe1" stroke="#d6c9aa"/>
+        <text x="100" y="105" fill="#2a2419" font-size="11" text-anchor="middle" font-family="system-ui,sans-serif">识别问题</text>
+        <path d="M164,110 L192,110" stroke="#b8763a" stroke-width="2" marker-end="url(#arr)"/>
+      
+        <rect x="200" y="80" width="120" height="60" rx="8" fill="#f5efe1" stroke="#d6c9aa"/>
+        <text x="260" y="105" fill="#2a2419" font-size="11" text-anchor="middle" font-family="system-ui,sans-serif">评估选项</text>
+        <path d="M324,110 L352,110" stroke="#b8763a" stroke-width="2" marker-end="url(#arr)"/>
+      
+        <rect x="360" y="80" width="120" height="60" rx="8" fill="#f5efe1" stroke="#d6c9aa"/>
+        <text x="420" y="105" fill="#2a2419" font-size="11" text-anchor="middle" font-family="system-ui,sans-serif">执行规则</text>
+        <path d="M484,110 L512,110" stroke="#b8763a" stroke-width="2" marker-end="url(#arr)"/>
+      
+        <rect x="520" y="80" width="120" height="60" rx="8" fill="#f5efe1" stroke="#d6c9aa"/>
+        <text x="580" y="105" fill="#2a2419" font-size="11" text-anchor="middle" font-family="system-ui,sans-serif">复盘修正</text>
+        
+      
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">从决策到平仓的 7 个步骤</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 340" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="340" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">盈亏跟踪表</text>
+      
+      <line x1="56" y1="174" x2="696" y2="174" stroke="#8a7958" stroke-width="1.2"/>
+      <line x1="56" y1="48" x2="56" y2="300" stroke="#e8dcc4" stroke-width="1"/>
+      <text x="696" y="168" fill="#786747" font-size="10" text-anchor="end">标的价格 →</text>
+      <text x="60" y="60" fill="#786747" font-size="10">盈亏</text>
+    
+      <path d="M56.0,199.2 L64.0,199.2 L72.0,199.2 L80.0,199.2 L88.0,199.2 L96.0,199.2 L104.0,199.2 L112.0,199.2 L120.0,199.2 L128.0,199.2 L136.0,199.2 L144.0,199.2 L152.0,199.2 L160.0,199.2 L168.0,199.2 L176.0,199.2 L184.0,199.2 L192.0,199.2 L200.0,199.2 L208.0,199.2 L216.0,199.2 L224.0,199.2 L232.0,199.2 L240.0,199.2 L248.0,199.2 L256.0,199.2 L264.0,199.2 L272.0,199.2 L280.0,199.2 L288.0,199.2 L296.0,199.2 L304.0,199.2 L312.0,199.2 L320.0,199.2 L328.0,199.2 L336.0,199.2 L344.0,199.2 L352.0,199.2 L360.0,199.2 L368.0,199.2 L376.0,199.2 L384.0,195.4 L392.0,191.6 L400.0,187.9 L408.0,184.1 L416.0,180.3 L424.0,176.5 L432.0,172.7 L440.0,169.0 L448.0,165.2 L456.0,161.4 L464.0,157.6 L472.0,153.8 L480.0,150.1 L488.0,146.3 L496.0,142.5 L504.0,138.7 L512.0,134.9 L520.0,131.2 L528.0,127.4 L536.0,123.6 L544.0,119.8 L552.0,116.0 L560.0,112.3 L568.0,108.5 L576.0,104.7 L584.0,100.9 L592.0,97.1 L600.0,93.4 L608.0,89.6 L616.0,85.8 L624.0,82.0 L632.0,78.2 L640.0,74.5 L648.0,70.7 L656.0,66.9 L664.0,63.1 L672.0,59.3 L680.0,55.6 L688.0,51.8 L696.0,48.0" fill="none" stroke="#5a8c5a" stroke-width="2.8"/>
+      <line x1="376" y1="48" x2="376" y2="300" stroke="#b8763a" stroke-dasharray="4,3" stroke-width="1.2"/>
+      <text x="376" y="316" fill="#b8763a" font-size="11" text-anchor="middle">K=100</text>
+      <circle cx="429.33333333333337" cy="174" r="4" fill="#b8763a"/>
+      <text x="429.33333333333337" y="164" fill="#b8763a" font-size="11" text-anchor="middle">BE 105</text>
+      <text x="696" y="62" fill="#5a8c5a" font-size="12" text-anchor="end" font-weight="600">Long Call</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">教你每天该怎么盯盘</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、为什么第一笔要用最小仓位</h3>
+<p>新手最常犯的错，就是第一笔期权交易直接重仓，理由是「我看得很准」。结果方向错一点、时间不够、波动率变化，账户就大幅缩水，心态崩了，后面再也没勇气学下去。</p>
+<p><strong>第一笔交易的核心目标只有一个：跑通流程。</strong> 为此你要做到：</p>
+<ul>
+<li><strong>最小仓位</strong>：1 张合约（100 股），权利金控制在 100–500 美元</li>
+<li><strong>最简策略</strong>：Long Call（单一买方，风险有限、逻辑清晰）</li>
+<li><strong>最稳标的</strong>：流动性最好的大盘股（<a href="https://lianyanshe.com/stockanalysis/?ticker=AAPL">AAPL</a>/<a href="https://lianyanshe.com/stockanalysis/?ticker=MSFT">MSFT</a>/SPY 等），价差窄、好平仓</li>
+<li><strong>适当到期日</strong>：30–60 天，给自己反应时间，别做 1 周到期的</li>
+</ul>
+<p>把流程走顺了，肌肉记忆建立了，再逐步放大仓位和策略复杂度。这跟学开车一个道理——先在空地上练起步停车，再上高速。</p>
+<h3>二、第一笔交易的完整 7 步流程</h3>
+<h4>Step 1：确定交易逻辑（为什么做这笔）</h4>
+<p>下单前，用一句话写清楚：</p>
+<ul>
+<li>我看<strong>什么方向</strong>？（看涨/看跌）</li>
+<li>我预期<strong>多大空间</strong>？（涨到多少/跌到多少）</li>
+<li>我预期<strong>多长时间</strong>？（几天/几周）</li>
+<li>我的<strong>止损在哪</strong>？（亏多少认赔）</li>
+</ul>
+<p><strong>例子</strong>：「我看多 AAPL，预期 1 个月内从 200 涨到 215，止损设在权利金亏 50% 时。」</p>
+<p>这一步看似多余，但它能在你被行情带着走时，把你拉回理性。<strong>没有交易逻辑的订单，就是赌博。</strong></p>
+<h4>Step 2：选择合约（到期日 + 行权价）</h4>
+<p>根据你的逻辑选合约：</p>
+<ul>
+<li><strong>到期日</strong>：预期持有时间的 2–3 倍。比如预期 2 周内见分晓，就买 6 周到期的合约。这样即使判断慢了，也有缓冲。</li>
+<li><strong>行权价</strong>：新手建议选<strong>平值（ATM）或轻度虚值（OTM 1–2 档）</strong>。平值最稳，轻度虚值杠杆更大但需要更大行情。</li>
+</ul>
+<p>例（AAPL = 200，预期涨到 215）：</p>
+<ul>
+<li>选 30–45 天到期的 ATM Call（行权价 200）或轻度 OTM（行权价 205/210）</li>
+</ul>
+<blockquote class="lesson-pull-quote">💡 <strong>避免</strong>：深度虚值（归零概率高）、深度实值（杠杆低、流动性差）、1 周内到期（时间黑洞）。</blockquote>
+<h4>Step 3：检查流动性（非常重要）</h4>
+<p>在期权链里看这一行：</p>
+<ul>
+<li><strong>Volume</strong>：当天成交量 &gt; 100 张为佳</li>
+<li><strong>Open Interest</strong>：未平仓量 &gt; 500 为佳</li>
+<li><strong>Bid/Ask 价差</strong>：价差 / 中间价 &lt; 5% 为佳</li>
+</ul>
+<p><strong>流动性差的合约千万别碰</strong>——你买得进，可能卖不出，或者一进一出就被价差吃掉 5–10%。</p>
+<h4>Step 4：下限价单（Buy to Open）</h4>
+<p>操作：</p>
+<ul>
+<li>Action：<strong>Buy to Open</strong>（买入开仓）</li>
+<li>Quantity：<strong>1</strong>（最小单位）</li>
+<li>Expiration / Strike / Call：按 Step 2 选定</li>
+<li>Order Type：<strong>Limit</strong>（限价单，绝不用 Market）</li>
+<li>Limit Price：参考 <strong>Ask 价</strong>或中间价（Mid）</li>
+<li style="margin-left:1.1em">想确保成交：挂在 Ask 价</li>
+<li style="margin-left:1.1em">想省一点：挂在 Mid，等几秒到几分钟</li>
+<li>Time in Force：<strong>Day</strong></li>
+</ul>
+<p>下单前<strong>最后检查</strong>：看清楚「订单总金额」= 权利金 × 100 × 张数，确认是这个数字（比如 3.50 × 100 × 1 = 350 美元），再点确认。</p>
+<h4>Step 5：成交后的记录（养成习惯）</h4>
+<p>成交后立刻在交易日志里记下（模板详见 9.2）：</p>
+<ul>
+<li>合约代码、买入价、买入时间</li>
+<li>当时标的价、IV、Delta</li>
+<li>交易逻辑（Step 1 写的那句）</li>
+<li>止盈目标、止损位</li>
+</ul>
+<p><strong>为什么要记？</strong> 因为人的记忆会自我美化，事后你会觉得「我当时其实判断错了/对了」，只有白纸黑字的记录才能让你复盘真实。</p>
+<h4>Step 6：持仓期间的跟踪（怎么盯盘）</h4>
+<p>持仓期间，每天关注三件事：</p>
+<ol>
+<li><strong>标的股价</strong>：方向对不对？离目标价多远？</li>
+<li><strong>权利金市价</strong>：浮盈浮亏多少？</li>
+<li><strong>剩余时间和 IV</strong>：时间价值还剩多少？IV 有没有大幅变化？</li>
+</ol>
+<p><strong>盯盘纪律</strong>：</p>
+<ul>
+<li><strong>不要每分钟看一次</strong>：期权日内波动大，频繁看会做出冲动决策。每天看 2–3 次足够</li>
+<li><strong>关注盈亏平衡点</strong>：你的 Call 盈亏平衡 = 行权价 + 买入权利金。标的要涨过这里才算赚</li>
+<li><strong>提前设好止损单</strong>：很多券商支持期权止损单，到了价格自动平仓，避免情绪干扰</li>
+</ul>
+<h4>Step 7：平仓（Sell to Close）</h4>
+<p>平仓时机有三种：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>情况</th><th>操作</th></tr></thead><tbody>
+<tr><td><strong>达标止盈</strong></td><td>到了预期目标价，Sell to Close 落袋为安</td></tr>
+<tr><td><strong>触及止损</strong></td><td>亏到预设止损线（如 -50%），坚决 Sell to Close</td></tr>
+<tr><td><strong>时间将尽</strong></td><td>离到期还有 1–2 周，无论盈亏都先平仓/换月，避免最后的时间黑洞</td></tr>
+</tbody></table></div>
+<p>平仓操作：</p>
+<ul>
+<li>Action：<strong>Sell to Close</strong>（卖出平仓）</li>
+<li>Quantity：跟持仓数量一致</li>
+<li>Order Type：<strong>Limit</strong></li>
+<li>Limit Price：参考 <strong>Bid 价</strong>（平仓时你是卖给市场，要用 Bid）</li>
+</ul>
+<blockquote class="lesson-pull-quote">⚠️ <strong>千万别让 Long Call 自然到期 ITM</strong>：ITM 期权会被自动行权，你被迫以行权价买入 100 股，需要准备几万美元。新手一律主动平仓。</blockquote>
+<h3>三、一个完整的实战模拟</h3>
+<p>让我们把整套流程跑一遍（模拟，非真实推荐）：</p>
+<p><strong>Step 1 逻辑</strong>：老李看多 MSFT，现价 420，预期 6 周内涨到 440，止损亏 50%。</p>
+<p><strong>Step 2 选合约</strong>：</p>
+<ul>
+<li>到期日：选 45 天后到期的月度合约（给判断留缓冲）</li>
+<li>行权价：选 ATM 420C（最稳）</li>
+</ul>
+<p><strong>Step 3 查流动性</strong>：</p>
+<ul>
+<li>Volume 3000+，OI 15000+，Bid/Ask = 8.10/8.30，价差 0.20（&lt; 3%），流动性极佳 ✓</li>
+</ul>
+<p><strong>Step 4 下单</strong>：</p>
+<ul>
+<li>BTO 1 张 MSFT 420C，Limit @ 8.30（用 Ask 价确保成交）</li>
+<li>订单总金额 = 8.30 × 100 = <strong>830 美元</strong></li>
+<li>成交</li>
+</ul>
+<p><strong>Step 5 记录</strong>：</p>
+<pre class="lesson-code"><code>合约：MSFT 420C 45天
+买入价：8.30（花费 830）
+标的价：420，IV：22%，Delta：0.52
+逻辑：看多至 440
+止盈：标的 440 时平仓（预期权利金 ~25）
+止损：权利金跌至 4.15（-50%）</code></pre>
+<p><strong>Step 6 跟踪</strong>（假设持有 20 天）：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>天数</th><th>标的价</th><th>权利金</th><th>浮盈亏</th><th>备注</th></tr></thead><tbody>
+<tr><td>Day 1</td><td>420</td><td>8.30</td><td>0</td><td>建仓</td></tr>
+<tr><td>Day 7</td><td>425</td><td>11.00</td><td>+270</td><td>方向对，时间价值还有</td></tr>
+<tr><td>Day 14</td><td>418</td><td>6.00</td><td>-230</td><td>回调，但未触止损</td></tr>
+<tr><td>Day 20</td><td>432</td><td>16.50</td><td>+820</td><td>接近目标，考虑止盈</td></tr>
+</tbody></table></div>
+<p><strong>Step 7 平仓</strong>：</p>
+<ul>
+<li>标的到 432，权利金 16.50，浮盈 +820（+99%）</li>
+<li>老李决定部分止盈，Sell to Close 1 张 @ 16.40（用 Bid）</li>
+<li>实际到手：16.40 × 100 = 1640，减去成本 830，<strong>净赚 810 美元</strong></li>
+</ul>
+<h3>四、第一笔交易必须牢记的 5 条纪律</h3>
+<ol>
+<li><strong>最小仓位</strong>：1 张，权利金 &lt; 500 美元。跑流程，不博收益。</li>
+<li><strong>流动性优先</strong>：只做大盘股、ATM 附近、Volume/OI 充足的合约。</li>
+<li><strong>限价单</strong>：永远不用市价单，避免被价差剪羊毛。</li>
+<li><strong>预设止损</strong>：进场前就定好止损位（如 -50%），到了就执行，不犹豫。</li>
+<li><strong>主动平仓</strong>：别等自然到期，尤其别让 ITM 期权触发自动行权。</li>
+</ol>
+<h3>五、第一笔之后的进阶路线</h3>
+<p>跑通第一笔 Long Call 后，你的练习顺序建议：</p>
+<ol>
+<li><strong>再练习 3–5 笔 Long Call/Put</strong>（不同标的、不同到期日），巩固流程</li>
+<li><strong>尝试 CSP（卖 Put）</strong>：体会卖方视角，理解「时间是朋友」（详见 4.2）</li>
+<li><strong>尝试 Covered Call</strong>：在自己持股上卖 Call，体会增收（详见 4.3）</li>
+<li><strong>进入模块二、三</strong>：系统学习定价和 Greeks，理解权利金为什么变动</li>
+<li><strong>再进入模块四</strong>：学习价差策略，控制风险</li>
+</ol>
+<blockquote class="lesson-pull-quote">💡 <strong>不要跳级</strong>。模块一的 8 篇是地基，地基不牢，后面所有策略都会塌。</blockquote>
+<hr>
+<h3>老李案例</h3>
+<p>这就是老李的第一笔真实期权交易（前面几篇的案例是他后来的事，按时间线这是他的「处女单」）：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody>
+<tr><td>账户</td><td>10000 美元，Level 2</td></tr>
+<tr><td>标的</td><td>SPY（标普 500 ETF，流动性顶级）</td></tr>
+<tr><td>当时 SPY 价</td><td>500 美元</td></tr>
+<tr><td>选定合约</td><td>SPY 500C，30 天到期</td></tr>
+<tr><td>权利金</td><td>4.50（Bid 4.45 / Ask 4.55）</td></tr>
+<tr><td>操作</td><td>BTO 1 张，Limit @ 4.50</td></tr>
+<tr><td>花费</td><td>450 美元（占账户 4.5%）</td></tr>
+<tr><td>逻辑</td><td>看多大盘，预期 30 天内涨 2–3%</td></tr>
+<tr><td>止损</td><td>权利金跌至 2.25（-50%）</td></tr>
+</tbody></table></div>
+<p>持仓 18 天后，SPY 涨到 510，权利金涨到 11.00。老李止盈平仓：</p>
+<ul>
+<li>STC 1 张 @ 10.90（用 Bid）</li>
+<li>到手 1090，减成本 450，<strong>净赚 640 美元（+142%）</strong></li>
+</ul>
+<p>老李的复盘笔记里写了三件事：</p>
+<ol>
+<li><strong>「流程跑通了」</strong>：从开户、选合约、下单、盯盘到平仓，全部走通，不再害怕界面</li>
+<li><strong>「限价单救了我」</strong>：他一开始想挂市价单，幸好朋友提醒改限价单，省了 0.05 × 100 = 5 美元</li>
+<li><strong>「克制是美德」</strong>：他只用了账户 4.5%，没有因为「看得很准」就重仓。后来 SPY 在他平仓后又涨了点，他没后悔——因为他的目标是「学会」，不是「赚最多」</li>
+</ol>
+<blockquote class="lesson-pull-quote">这就是第一笔交易应有的样子：<strong>赚到经验 &gt; 赚到钱</strong>。</blockquote>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>第一笔就重仓</strong>：心态崩盘的起点。正确做法：1 张最小单位，权利金 &lt; 500 美元。</li>
+<li><strong>选 1 周到期的合约</strong>：时间黑洞，几乎必亏。正确做法：至少 30 天到期。</li>
+<li><strong>用市价单</strong>：被价差剪羊毛。正确做法：永远限价单。</li>
+<li><strong>没有止损</strong>：方向错了死扛，到期归零。正确做法：进场前定好 -50% 止损。</li>
+<li><strong>让 ITM 期权自然到期</strong>：触发自动行权，被迫接货。正确做法：主动平仓。</li>
+<li><strong>频繁交易</strong>：跑通流程后管不住手，每天开仓。正确做法：模块一期间，每周最多 1–2 笔，把精力放在学习和复盘上。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ 第一笔交易的核心目标是什么？（答案：跑通流程，不是赚钱）</li>
+<li>☐ 选择合约时，到期日和行权价应该怎么定？</li>
+<li>☐ 下单时 Action 应该选 BTO 还是 STC？为什么？</li>
+<li>☐ 为什么永远用限价单而不是市价单？</li>
+<li>☐ 持仓期间，每天应该关注哪三件事？</li>
+<li>☐ 平仓时应该用 Bid 价还是 Ask 价挂限价单？为什么？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="brokerage-options-permissions.html" class="content-next-link" data-go="beginner:01-07">1.7 美股期权实操：开户与权限</a></li>
+<li>下一篇模块：<a href="option-pricing-six-factors.html" class="content-next-link" data-go="beginner:02-01">2.1 期权价格的 6 大决定因素</a></li>
+<li>相关：<a href="trade-journal-template.html" class="content-next-link" data-go="advanced:09-02">9.2 期权交易日志模板</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的（SPY/MSFT/AAPL 等）仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="brokerage-options-permissions.html">← 1.7 美股期权实操：开户门槛、期权权限等级、报价界面逐项解读</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="option-pricing-six-factors.html">2.1 期权价格的 6 大决定因素（标的价格/行权价/到期/波动率/利率/分红） →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/beginner/01-08">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script>window.__CF$cv$params={r:'a646f41aeee1a7f5',t:'MTc5NjM0Njg1OA==',u:'01a23e9dccf57573af82d45fd7ecbea4',ut:'WvW1qNKD7COnQaZJ4g6O3jB4j6FpFwJx3DhQCSXh4ZM-1796346858-1.2.1.1-TGM4eWf6vErRX3fBIHziHohOS9XRSocPMYmAoRKzDeBM.WjbEiEWwuv94TPdlWoTDPe0Zis1nPDauDucT3Tdp4gytdRe_m0etdGLUXY5lC0',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f41aeee1a7f5',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

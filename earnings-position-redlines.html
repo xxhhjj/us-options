@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7.6 财报仓位红线：财报前降仓至多少，为什么 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="7.6 财报仓位红线：财报前降仓至多少，为什么。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/earnings-position-redlines.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="7.6 财报仓位红线：财报前降仓至多少，为什么 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="7.6 财报仓位红线：财报前降仓至多少，为什么。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/earnings-position-redlines.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="7.6 财报仓位红线：财报前降仓至多少，为什么 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="7.6 财报仓位红线：财报前降仓至多少，为什么。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"7.6 财报仓位红线：财报前降仓至多少，为什么","description":"7.6 财报仓位红线：财报前降仓至多少，为什么。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/earnings-position-redlines.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"7.6 财报仓位红线：财报前降仓至多少，为什么","item":"https://lianyanshe.com/courses/us-options/earnings-position-redlines.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="7.6 财报仓位红线：财报前降仓至多少，为什么" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 07-06 课</span>
+  </nav>
+  <h1>7.6 财报仓位红线：财报前降仓至多少，为什么</h1>
+  <p class="lesson-lead">财报是期权市场的「黑天鹅高发期」——跳空、IV Crush、流动性陷阱三重风险叠加。常规的 30% 仓位红线在财报季不够用，建议降到 10–15%。宁可笑嘻嘻地错过财报行情，也不要哭着数爆仓的窟窿。财</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：财报季交易生存指南篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>财报是期权市场的「黑天鹅高发期」——跳空、IV Crush、流动性陷阱三重风险叠加。常规的 30% 仓位红线在财报季不够用，建议降到 10–15%。宁可笑嘻嘻地错过财报行情，也不要哭着数爆仓的窟窿。财报季活下来，比赚一波重要。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>财报仓位递减时间表</td><td>T-14 到 T 的降仓节奏</td></tr>
+<tr><td>图 2</td><td>财报跳空风险示意</td><td>单日 ±20% 的可能</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 270" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="270" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="32" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">财报仓位递减表</text><rect x="24" y="58" width="224" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="136" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">时点</text><rect x="248" y="58" width="224" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="360" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">建议仓位</text><rect x="472" y="58" width="224" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="584" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">动作</text><rect x="24" y="94" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="136" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">T-10</text><rect x="248" y="94" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="360" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">正常 100%</text><rect x="472" y="94" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="584" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">正常交易</text><rect x="24" y="130" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="136" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">T-5</text><rect x="248" y="130" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="360" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">≤ 50%</text><rect x="472" y="130" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="584" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">减方向仓</text><rect x="24" y="166" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="136" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">T-1</text><rect x="248" y="166" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="360" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">≤ 20%</text><rect x="472" y="166" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="584" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">只留对冲</text><rect x="24" y="202" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="136" y="226" fill="#5e4f37" font-size="12" text-anchor="middle">T 日</text><rect x="248" y="202" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="360" y="226" fill="#5e4f37" font-size="12" text-anchor="middle">观望</text><rect x="472" y="202" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="584" y="226" fill="#5e4f37" font-size="12" text-anchor="middle">不开新仓</text>
+    </svg></div>
+  <figcaption class="lesson-chart-cap">T-14 到 T 的降仓节奏</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 300" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="300" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">财报跳空风险示意</text>
+      <path d="M48.0,228.2 L58.8,227.5 L69.6,226.8 L80.4,226.1 L91.2,225.4 L102.0,224.7 L112.8,224.0 L123.6,223.3 L134.4,222.5 L145.2,221.8 L156.0,221.1 L166.8,220.4 L177.6,219.7 L188.4,219.0 L199.2,218.3 L210.0,217.6 L220.8,216.9 L231.6,216.2 L242.4,215.5 L253.2,214.8 L264.0,214.1 L274.8,213.4 L285.6,212.7 L296.4,211.9 L307.2,211.2 L318.0,210.5 L328.8,209.8 L339.6,209.1 L350.4,208.4 L361.2,207.7 L372.0,207.0 L382.8,202.1 L393.6,197.1 L404.4,192.2 L415.2,187.2 L426.0,182.3 L436.8,177.3 L447.6,172.4 L458.4,167.4 L469.2,162.5 L480.0,157.5 L490.8,152.6 L501.6,147.6 L512.4,142.7 L523.2,137.7 L534.0,132.8 L544.8,127.9 L555.6,122.9 L566.4,118.0 L577.2,113.0 L588.0,108.1 L598.8,103.1 L609.6,98.2 L620.4,93.2 L631.2,88.3 L642.0,83.3 L652.8,78.4 L663.6,73.4 L674.4,68.5 L685.2,63.5 L696.0,58.6 " fill="none" stroke="#b85959" stroke-width="2.6"/>
+      <text x="360" y="288" fill="#786747" font-size="10" text-anchor="middle">风险随变量上升（示意）</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">单日 ±20% 的可能</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、为什么财报季需要更严的仓位红线</h3>
+<p>回顾 5.3：常规期权总仓位 ≤ 30%。但在财报季，这条红线不够，原因：</p>
+<h4>风险 ①：跳空（Gap）</h4>
+<p>财报后股价可能跳空 ±10–20%（甚至更多）。期权价格会暴涨或暴跌，<strong>止损单可能失效</strong>（开盘直接跳过止损价）。</p>
+<h4>风险 ②：IV Crush</h4>
+<p>财报后 IV 必然崩塌（详见 7.1），买方 Vega 损失巨大。</p>
+<h4>风险 ③：流动性陷阱</h4>
+<p>盘后期权流动性差，平仓困难（详见 7.5）。</p>
+<h4>风险 ④：方向不可预测</h4>
+<p>财报结果本质是「抛硬币」，即使研究充分，仍有意外。</p>
+<p><strong>结论</strong>：财报季是「已知的高风险期」，必须主动降仓，把暴露控制在可承受范围。</p>
+<h3>二、财报季仓位红线（比常规更严）</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>常规</th><th>财报季</th></tr></thead><tbody>
+<tr><td>期权总仓位</td><td>≤ 30%</td><td><strong>≤ 10–15%</strong></td></tr>
+<tr><td>单笔仓位</td><td>≤ 2%</td><td><strong>≤ 1%</strong></td></tr>
+<tr><td>单一标的（过财报）</td><td>≤ 15%</td><td><strong>≤ 5%</strong></td></tr>
+<tr><td>Buying Power 占用</td><td>≤ 50%</td><td><strong>≤ 30%</strong></td></tr>
+<tr><td>现金比例</td><td>≥ 50%</td><td><strong>≥ 70%</strong></td></tr>
+</tbody></table></div>
+<p><strong>核心</strong>：财报季仓位减半，现金增加。留足弹药应对意外。</p>
+<h3>三、降仓的时间表</h3>
+<p>不要等到 T-1 才降仓，那样来不及（流动性开始变差）。建议<strong>渐进式降仓</strong>：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>时点</th><th>仓位动作</th><th>理由</th></tr></thead><tbody>
+<tr><td>T-14</td><td>评估持仓，制定计划</td><td>提前规划</td></tr>
+<tr><td>T-10</td><td>开始减仓 20%</td><td>IV 开始升，部分获利了结</td></tr>
+<tr><td>T-7</td><td>减仓至常规的 60%</td><td>IV 明显升</td></tr>
+<tr><td>T-5</td><td>减仓至 40%</td><td>IV 加速升</td></tr>
+<tr><td>T-2</td><td>减仓至 20%（财报季红线）</td><td>最后调整</td></tr>
+<tr><td>T-1</td><td>最终仓位 ≤ 15%</td><td>最后机会</td></tr>
+<tr><td>T</td><td>财报公布</td><td>持有或观望</td></tr>
+</tbody></table></div>
+<p><strong>关键</strong>：越接近 T 日，仓位越低。T-1 是最后调整机会。</p>
+<h3>四、降仓的具体操作</h3>
+<h4>对买方头寸</h4>
+<ul>
+<li><strong>T-1 必须平仓</strong>（T-1 规则，详见 7.4）</li>
+<li>不要持有买方过财报（IV Crush + 跳空双杀）</li>
+</ul>
+<h4>对卖方头寸</h4>
+<ul>
+<li><strong>T-1 或 T+1 离场</strong>（详见 7.4）</li>
+<li>如果做的是 Iron Condor/Credit Spread（风险封顶），可考虑持有过财报博 IV Crush</li>
+<li>但仓位要小（≤ 5%）</li>
+</ul>
+<h4>对持股</h4>
+<ul>
+<li><strong>减仓 30–50%</strong>，降低暴露</li>
+<li>剩余用 Collar 保护</li>
+<li>或者全部清仓，财报后再决定</li>
+</ul>
+<h4>整体</h4>
+<ul>
+<li>现金比例提到 70%+</li>
+<li>Buying Power 留足缓冲</li>
+</ul>
+<h3>五、不同账户类型的财报季策略</h3>
+<h4>类型 ①：纯期权账户</h4>
+<ul>
+<li>财报季基本空仓</li>
+<li>只留少量卖方头寸（Iron Condor，≤ 5%）</li>
+<li>等财报季过去再恢复正常交易</li>
+</ul>
+<h4>类型 ②：持股 + 期权账户</h4>
+<ul>
+<li>持股减仓 30–50%</li>
+<li>剩余持股用 Collar 保护</li>
+<li>期权部分降至 10%</li>
+</ul>
+<h4>类型 ③：长线投资者</h4>
+<ul>
+<li>长线持股不动（接受财报波动）</li>
+<li>但可以用 Collar 临时保护</li>
+<li>不因财报改变长期计划</li>
+</ul>
+<h3>六、财报季的「三不原则」</h3>
+<h4>不赌财报方向</h4>
+<p>财报结果是「抛硬币」，研究再充分也有意外。<strong>不要重仓赌单一方向。</strong></p>
+<h4>不持有买方过财报</h4>
+<p>IV Crush + 跳光 = 必杀。<strong>T-1 平掉所有买方。</strong></p>
+<h4>不裸卖过财报</h4>
+<p>方向风险无限。<strong>做封顶价差，绝不裸卖。</strong></p>
+<h3>七、财报季的正期望玩法</h3>
+<p>如果你一定要参与财报季，正期望的玩法：</p>
+<h4>玩法 ①：卖方赚 IV Crush</h4>
+<ul>
+<li>T-5 到 T-2 卖 Iron Condor（≤ 5% 仓位）</li>
+<li>赌「实际波动 &lt; Implied Move」</li>
+<li>T+1 平仓锁利</li>
+</ul>
+<p>这是财报季少数正期望的策略。</p>
+<h4>玩法 ②：持股 Collar 保护</h4>
+<ul>
+<li>持股 + Collar</li>
+<li>零成本保护下行</li>
+<li>保留部分上行</li>
+</ul>
+<h4>玩法 ③：财报后顺势交易</h4>
+<ul>
+<li>等财报后 IV Crush 完成（T+2 到 T+5）</li>
+<li>IV 低了，做买方纯粹赌趋势延续</li>
+<li>但最佳波动可能已过</li>
+</ul>
+<h4>玩法 ④：空仓观望</h4>
+<ul>
+<li><strong>有时候最好的交易就是不交易</strong></li>
+<li>错过财报行情没关系</li>
+<li>活下来才有未来</li>
+</ul>
+<h3>八、财报季心态建设</h3>
+<ol>
+<li><strong>接受错过</strong>：财报季波动大，但你不一定要参与。错过 &gt; 亏钱。</li>
+<li><strong>不羡慕别人的暴利</strong>：朋友圈有人财报翻倍？那是幸存者偏差，没看到亏光的。</li>
+<li><strong>纪律优先</strong>：降仓计划定好就执行，不因「这次不一样」而破例。</li>
+<li><strong>长期视角</strong>：财报季一年 4 次，活过这次，还有下次。</li>
+</ol>
+<hr>
+<h3>老李案例</h3>
+<p>老李的财报季「降仓纪律」：</p>
+<p><strong>情境</strong>：账户 50000，重仓 <a href="https://lianyanshe.com/stockanalysis/?ticker=NVDA">NVDA</a>（持股 + Call），下周财报。</p>
+<p>老李的降仓计划：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>时点</th><th>操作</th><th>仓位变化</th></tr></thead><tbody>
+<tr><td>T-14</td><td>制定计划</td><td>期权 25%, 持股 30%</td></tr>
+<tr><td>T-10</td><td>卖出部分 Call</td><td>期权降至 18%</td></tr>
+<tr><td>T-7</td><td>继续减 Call</td><td>期权降至 12%</td></tr>
+<tr><td>T-5</td><td>卖出 30% 持股</td><td>持股降至 20%</td></tr>
+<tr><td>T-2</td><td>剩余 Call 全平</td><td>期权降至 5%（Iron Condor）</td></tr>
+<tr><td>T-1</td><td>持股加 Collar</td><td>持股 20% + 保护</td></tr>
+<tr><td>T</td><td>财报</td><td>安然度过</td></tr>
+</tbody></table></div>
+<p><strong>结果</strong>：NVDA 财报后波动 ±8%，老李的 Collar 保护了持股，Iron Condor 赚 IV Crush。<strong>总盈亏：+2%，远低于重仓的风险。</strong></p>
+<p>对比老李早期：重仓过财报，一次 NVDA 财报暴跌，<strong>单日亏 25%</strong>。</p>
+<p><strong>老李的复盘</strong>：「财报季我学会了一件事——降仓不是胆小，是聪明。重仓过财报，对了翻倍错了爆仓，是赌博。降仓过财报，小赚或小亏，是交易。我要的是长期活着，不是单次暴富。」</p>
+<p><strong>老李的财报季铁律</strong>：</p>
+<ul>
+<li>T-14 开始降仓</li>
+<li>T-1 买方全平</li>
+<li>总仓位 ≤ 15%</li>
+<li>持股 Collar 保护</li>
+<li>不赌方向，不羡慕暴利</li>
+</ul>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>重仓过财报</strong>：跳空 + IV Crush 爆仓。正确做法：仓位 ≤ 15%。</li>
+<li><strong>T-1 才降仓</strong>：来不及，流动性差。正确做法：T-14 开始渐进降仓。</li>
+<li><strong>持有买方过财报</strong>：必杀。正确做法：T-1 平仓。</li>
+<li><strong>裸卖过财报</strong>：方向风险无限。正确做法：封顶价差。</li>
+<li><strong>赌单一方向</strong>：抛硬币。正确做法：不赌或对冲。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ 财报季为什么需要更严的仓位红线？</li>
+<li>☐ 财报季的仓位红线是多少？（对比常规）</li>
+<li>☐ 降仓的时间表是怎样的？</li>
+<li>☐ 财报季的「三不原则」是什么？</li>
+<li>☐ 财报季有哪些正期望玩法？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="after-hours-liquidity-risk.html" class="content-next-link" data-go="advanced:07-05">7.5 盘后流动性陷阱</a></li>
+<li>下一篇：<a href="earnings-case-reviews.html" class="content-next-link" data-go="advanced:07-07">7.7 财报实战复盘</a></li>
+<li>相关：<a href="portfolio-risk-redlines.html" class="content-next-link" data-go="advanced:05-03">5.3 期权总仓位红线</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="after-hours-liquidity-risk.html">← 7.5 盘后交易的流动性陷阱与宽价差</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="earnings-case-reviews.html">7.7 财报实战复盘：3 个赚钱案例 + 3 个血亏案例 →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/advanced/07-06">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script>window.__CF$cv$params={r:'a646f3c2a90d6e22',t:'MTc5NjM0Njg0NA==',u:'01a23e9d95ce778485c8e89db0d8fa98',ut:'8B0Pr8.RROT4TRCwrxRQ2zAvN5XElgUk4pXAZ227.fs-1796346844-1.2.1.1-ZpGVJccG_qsW.IeYfmmo56ZqREYRhIQ1olPYek0lQohFouqY.ewIr2OlOc4u9Iz1woeIi46hsyD6CDZMqShx3sHR3OO6246aHTlHhy.lIVc',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f3c2a90d6e22',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

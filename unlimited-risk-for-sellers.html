@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6.3 卖方的「无限风险」与保护机制（止损单、对冲腿、远离财报） | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="6.3 卖方的「无限风险」与保护机制（止损单、对冲腿、远离财报）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/unlimited-risk-for-sellers.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="6.3 卖方的「无限风险」与保护机制（止损单、对冲腿、远离财报） | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="6.3 卖方的「无限风险」与保护机制（止损单、对冲腿、远离财报）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/unlimited-risk-for-sellers.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="6.3 卖方的「无限风险」与保护机制（止损单、对冲腿、远离财报） | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="6.3 卖方的「无限风险」与保护机制（止损单、对冲腿、远离财报）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"6.3 卖方的「无限风险」与保护机制（止损单、对冲腿、远离财报）","description":"6.3 卖方的「无限风险」与保护机制（止损单、对冲腿、远离财报）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/unlimited-risk-for-sellers.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"6.3 卖方的「无限风险」与保护机制（止损单、对冲腿、远离财报）","item":"https://lianyanshe.com/courses/us-options/unlimited-risk-for-sellers.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="6.3 卖方的「无限风险」与保护机制（止损单、对冲腿、远离财报）" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 06-03 课</span>
+  </nav>
+  <h1>6.3 卖方的「无限风险」与保护机制（止损单、对冲腿、远离财报）</h1>
+  <p class="lesson-lead">卖方的本质是「收小钱、担大险」——裸卖 Call 风险无限，裸卖 Put 风险巨大，一次黑天鹅就能亏光几个月积累。卖方要活下去，必须建立三道保护：① 做封顶价差（不用裸卖）；② 设止损单；③ 远离财报</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：止损与风控心法篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>卖方的本质是「收小钱、担大险」——裸卖 Call 风险无限，裸卖 Put 风险巨大，一次黑天鹅就能亏光几个月积累。卖方要活下去，必须建立三道保护：① 做封顶价差（不用裸卖）；② 设止损单；③ 远离财报等跳空事件。没有保护的卖方，不是交易，是赌博。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>卖方策略风险等级</td><td>从无限到封顶</td></tr>
+<tr><td>图 2</td><td>三道保护机制</td><td>价差/止损/避财报</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 320" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="320" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="32" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">卖方策略风险等级</text>
+        <rect x="260" y="55" width="200" height="44" rx="8" fill="#b85959" opacity="0.85"/>
+        <text x="360" y="83" fill="#fdfaf2" font-size="13" font-weight="700" text-anchor="middle">裸卖 Call · 最高</text>
+      
+        <rect x="215" y="110" width="290" height="44" rx="8" fill="#b8763a" opacity="0.85"/>
+        <text x="360" y="138" fill="#fdfaf2" font-size="13" font-weight="700" text-anchor="middle">裸卖 Put</text>
+      
+        <rect x="170" y="165" width="380" height="44" rx="8" fill="#b8763a" opacity="0.85"/>
+        <text x="360" y="193" fill="#fdfaf2" font-size="13" font-weight="700" text-anchor="middle">信用价差</text>
+      
+        <rect x="125" y="220" width="470" height="44" rx="8" fill="#5a8c5a" opacity="0.85"/>
+        <text x="360" y="248" fill="#fdfaf2" font-size="13" font-weight="700" text-anchor="middle">铁鹰 / 铁蝶 · 有限</text>
+      
+    </svg></div>
+  <figcaption class="lesson-chart-cap">从无限到封顶</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 260" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="260" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="32" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">三道保护机制</text>
+        <rect x="138" y="80" width="140" height="120" rx="10" fill="#f5efe1" stroke="#b8763a" stroke-width="1.4"/>
+        <text x="208" y="130" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          硬止损单
+        </text>
+        <text x="208" y="150" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          
+        </text>
+        <circle cx="208" cy="100" r="12" fill="#b8763a"/>
+        <text x="208" y="104" fill="#fdfaf2" font-size="12" font-weight="700" text-anchor="middle">1</text>
+      
+        <rect x="290" y="80" width="140" height="120" rx="10" fill="#f5efe1" stroke="#b8763a" stroke-width="1.4"/>
+        <text x="360" y="130" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          对冲腿封顶
+        </text>
+        <text x="360" y="150" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          
+        </text>
+        <circle cx="360" cy="100" r="12" fill="#b8763a"/>
+        <text x="360" y="104" fill="#fdfaf2" font-size="12" font-weight="700" text-anchor="middle">2</text>
+      
+        <rect x="442" y="80" width="140" height="120" rx="10" fill="#f5efe1" stroke="#b8763a" stroke-width="1.4"/>
+        <text x="512" y="130" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          远离财报日
+        </text>
+        <text x="512" y="150" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          
+        </text>
+        <circle cx="512" cy="100" r="12" fill="#b8763a"/>
+        <text x="512" y="104" fill="#fdfaf2" font-size="12" font-weight="700" text-anchor="middle">3</text>
+      
+    </svg></div>
+  <figcaption class="lesson-chart-cap">价差/止损/避财报</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、卖方风险的真相</h3>
+<p>很多人被「卖方收权利金」吸引，以为卖方是「躺赚」。真相是：</p>
+<h4>裸卖 Call：风险无限</h4>
+<ul>
+<li>标的可以无限上涨</li>
+<li>你的亏损 = (标的价格 − 行权价 − 权利金) × 100</li>
+<li>标的翻倍，你亏到怀疑人生</li>
+</ul>
+<h4>裸卖 Put：风险巨大</h4>
+<ul>
+<li>标的可以跌到 0</li>
+<li>你的亏损 = (行权价 − 标的价格 − 权利金) × 100</li>
+<li>标的腰斩，你亏一大笔</li>
+</ul>
+<h4>卖方的「胜率幻觉」</h4>
+<p>卖方胜率高（70–80%），因为大多数时候标的不突破。但：</p>
+<ul>
+<li>单次盈利小（权利金）</li>
+<li>单次亏损大（可能几倍权利金）</li>
+<li>一次黑天鹅亏掉几十次盈利</li>
+</ul>
+<p><strong>卖方的核心矛盾</strong>：高胜率 vs 大亏损。要赢，必须控制大亏损。</p>
+<h3>二、卖方风险等级表</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>策略</th><th>最大风险</th><th>风险等级</th></tr></thead><tbody>
+<tr><td>裸卖 Call</td><td>无限</td><td>⛔ 极危（禁止）</td></tr>
+<tr><td>裸卖 Put</td><td>行权价 − 权利金</td><td>🔴 高危</td></tr>
+<tr><td>CSP</td><td>接货亏损（但有接货逻辑）</td><td>🟡 中危</td></tr>
+<tr><td>Covered Call</td><td>持股下跌</td><td>🟡 中危</td></tr>
+<tr><td>价差（Credit/Debit）</td><td>行权价差 − 权利金</td><td>🟢 低危（封顶）</td></tr>
+<tr><td>Iron Condor</td><td>行权价差 − 权利金</td><td>🟢 低危（封顶）</td></tr>
+</tbody></table></div>
+<p><strong>结论</strong>：<strong>做封顶价差，不做裸卖。</strong> 这是卖方的第一条铁律。</p>
+<h3>三、保护机制 ①：做封顶价差（最重要）</h3>
+<h4>逻辑</h4>
+<p>裸卖 = 无限风险。但如果你在卖的同时，<strong>买入一张更虚值的同类型期权</strong>做保护，风险就封顶了。</p>
+<h4>例子：Bull Put Spread（封顶卖 Put）</h4>
+<ul>
+<li>卖 100P（收 3）</li>
+<li>买 95P（花 1，做保护）</li>
+<li>净收入 2</li>
+<li><strong>最大亏损</strong>：如果标的归零 = (100 − 95 − 2) × 100 = 300（封顶）</li>
+</ul>
+<p>对比裸卖 100P：最大亏损 = (100 − 0 − 3) × 100 = 9700。<strong>封顶后亏损从 9700 降到 300。</strong></p>
+<h4>Iron Condor（封顶两侧）</h4>
+<ul>
+<li>卖 Put 价差 + 卖 Call 价差</li>
+<li>两侧都封顶</li>
+<li>风险完全可控</li>
+</ul>
+<p><strong>核心</strong>：<strong>永远做封顶策略，永远不裸卖。</strong> 牺牲一点权利金收入，换取风险封顶。</p>
+<h3>四、保护机制 ②：设止损单</h3>
+<p>即使做封顶价差，也要设止损，防止亏损扩大。</p>
+<h4>卖方止损位</h4>
+<ul>
+<li>权利金上涨 2–3 倍时止损</li>
+<li>例：收权利金 2，涨到 6 止损</li>
+<li>或标的突破关键位止损</li>
+</ul>
+<h4>自动止损单</h4>
+<ul>
+<li>用券商功能设自动止损</li>
+<li>到了自动平仓</li>
+<li>避免情绪干扰</li>
+</ul>
+<h4>止损的纪律</h4>
+<p>卖方止损比买方更难执行（因为「收了权利金，不想退」），但必须做。</p>
+<h3>五、保护机制 ③：远离跳空事件</h3>
+<p>卖方最怕跳空——标的开盘直接跳过止损位，亏损瞬间扩大。</p>
+<h4>跳空的高发场景</h4>
+<ul>
+<li><strong>财报</strong>：财报后可能跳空 ±10–20%（详见模块七）</li>
+<li><strong>重大消息</strong>：FDA、政策、并购</li>
+<li><strong>宏观事件</strong>：加息、地缘政治</li>
+</ul>
+<h4>应对</h4>
+<ul>
+<li><strong>财报前减仓/平仓</strong>：不持有卖方过财报</li>
+<li><strong>关注日历</strong>：提前知道哪些事件可能跳空</li>
+<li><strong>做宽基 ETF</strong>：SPY 等跳空风险比个股小</li>
+</ul>
+<h3>六、保护机制 ④：仓位控制</h3>
+<p>回顾模块五：卖方保证金占用 ≤ 30%，单笔 ≤ 2%。这是卖方活下去的基础。</p>
+<p><strong>重仓卖方 = 把命交给市场。</strong> 一次黑天鹅就爆仓。</p>
+<h3>七、保护机制 ⑤：动态监控</h3>
+<p>卖方不能「设了就不管」，要动态监控：</p>
+<h4>监控 ①：Delta 漂移</h4>
+<p>卖方的 Delta 会随股价变化（Gamma）。定期看组合 Delta，知道自己的方向敞口。</p>
+<h4>监控 ②：Gamma 风险</h4>
+<p>临近到期的卖方头寸，Gamma 风险大（详见 3.2）。到期前 1–2 周减仓。</p>
+<h4>监控 ③：保证金使用率</h4>
+<p>保证金接近上限时，减仓或平仓。</p>
+<h4>监控 ④：标的突破</h4>
+<p>标的接近卖腿行权价时，警惕。突破后准备止损或调整。</p>
+<h3>八、卖方的「三条命」</h3>
+<p>卖方要活下去，必须守住三条命：</p>
+<h4>命 ①：不做裸卖</h4>
+<p>裸卖 = 把命交给市场。<strong>永远做封顶价差。</strong></p>
+<h4>命 ②：不重仓</h4>
+<p>重仓卖方 = 一次黑天鹅爆仓。<strong>单笔 ≤ 2%，总仓位 ≤ 30%。</strong></p>
+<h4>命 ③：不持有过跳空事件</h4>
+<p>财报等跳空事件前减仓。<strong>不持有卖方过财报。</strong></p>
+<p>守住这三条，卖方就能长期活着，靠高胜率 + 封顶风险赚钱。</p>
+<h3>九、卖方 vs 买方：谁更危险</h3>
+<p>很多人以为买方危险（归零），其实卖方更危险：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th></th><th>买方</th><th>卖方</th></tr></thead><tbody>
+<tr><td>单次最大亏损</td><td>权利金（封顶）</td><td>可能巨大（裸卖无限）</td></tr>
+<tr><td>爆仓方式</td><td>归零（缓慢）</td><td>强平（瞬间）</td></tr>
+<tr><td>心理压力</td><td>「反正最多亏这么多」</td><td>「不知道会亏多少」</td></tr>
+<tr><td>适合人群</td><td>新手</td><td>有经验 + 风控严</td></tr>
+</tbody></table></div>
+<p><strong>结论</strong>：买方风险透明（封顶），卖方风险隐蔽（可能巨大）。新手应从买方/CSP 起步，卖方要等风控成熟后再做。</p>
+<hr>
+<h3>老李案例</h3>
+<p>老李差点被裸卖毁掉：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody>
+<tr><td>操作</td><td>裸卖 5 张某股 Call，收权利金 1500</td></tr>
+<tr><td>事件</td><td>该股因利好单日暴涨 30%</td></tr>
+<tr><td>结果</td><td>Call 变深度实值，老李浮亏 8000</td></tr>
+<tr><td>保证金</td><td>占用 90%，差点被强平</td></tr>
+<tr><td>止损</td><td>连夜平仓，实际亏 7000</td></tr>
+</tbody></table></div>
+<p>老李收了 1500，亏了 7000，是权利金的 4.7 倍。</p>
+<p><strong>老李的复盘</strong>：「我以为卖 Call 收租很稳，结果一次暴涨差点爆仓。裸卖的『稳赚』是假象——平时慢慢收钱，一次黑天鹅全部吐回。从此我只做封顶价差，永不裸卖。」</p>
+<p><strong>老李的卖方铁律</strong>：</p>
+<ol>
+<li>永不裸卖（做 Iron Condor/Credit Spread）</li>
+<li>单笔 ≤ 2%</li>
+<li>财报前减仓</li>
+<li>设止损单</li>
+<li>动态监控 Delta 和保证金</li>
+</ol>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>裸卖 Call</strong>：无限风险。正确做法：永远做封顶价差。</li>
+<li><strong>重仓卖方</strong>：一次黑天鹅爆仓。正确做法：单笔 ≤ 2%。</li>
+<li><strong>持有卖方过财报</strong>：跳亏爆仓。正确做法：财报前减仓。</li>
+<li><strong>不设止损</strong>：亏损扩大。正确做法：设自动止损单。</li>
+<li><strong>不监控</strong>：Delta 漂移失控。正确做法：动态监控。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ 卖方的核心风险是什么？</li>
+<li>☐ 卖方策略的风险等级如何？哪些禁止做？</li>
+<li>☐ 五种保护机制分别是什么？</li>
+<li>☐ 卖方的「三条命」是什么？</li>
+<li>☐ 为什么卖方比买方更危险？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="four-stop-loss-methods.html" class="content-next-link" data-go="advanced:06-02">6.2 四种止损法</a></li>
+<li>下一篇：<a href="cost-of-no-stop-loss.html" class="content-next-link" data-go="advanced:06-04">6.4 不止损的代价</a></li>
+<li>相关：<a href="gamma-greek.html" class="content-next-link" data-go="beginner:03-02">3.2 Gamma</a></li>
+<li>相关：<a href="earnings-position-redlines.html" class="content-next-link" data-go="advanced:07-06">7.6 财报仓位红线</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="four-stop-loss-methods.html">← 6.2 四种止损法：价格止损 / Delta 止损 / 时间止损 / 技术位止损</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="cost-of-no-stop-loss.html">6.4 不止损的代价：虚值归零的数学必然 →</a></div>
+  </nav>
+  
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/advanced/06-03">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script>window.__CF$cv$params={r:'a646f649db1b710a',t:'MTc5NjM0Njk0OA==',u:'01a23e9f2a7f762db9f9c1386741fd26',ut:'HJKRVt_BLQPyVIJzNf0KhpzORhwrodtNoF8UBzRGBQc-1796346948-1.2.1.1-rvhe1Ukb0_enqFN7.1hy0m9.IGtQNnnPaKO_zTZ9KdNfVkgcBJRl2xv4HawF2MDvAB6wI9nr87C1xr0RcykVe9V1cwlDPckk.J6ei7TJ4Vk',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f649db1b710a',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

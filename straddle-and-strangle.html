@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4.7 跨式 Straddle / 宽跨式 Strangle：赌大波动（也是财报季最大陷阱） | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="4.7 跨式 Straddle / 宽跨式 Strangle：赌大波动（也是财报季最大陷阱）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/straddle-and-strangle.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="4.7 跨式 Straddle / 宽跨式 Strangle：赌大波动（也是财报季最大陷阱） | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="4.7 跨式 Straddle / 宽跨式 Strangle：赌大波动（也是财报季最大陷阱）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/straddle-and-strangle.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="4.7 跨式 Straddle / 宽跨式 Strangle：赌大波动（也是财报季最大陷阱） | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="4.7 跨式 Straddle / 宽跨式 Strangle：赌大波动（也是财报季最大陷阱）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"4.7 跨式 Straddle / 宽跨式 Strangle：赌大波动（也是财报季最大陷阱）","description":"4.7 跨式 Straddle / 宽跨式 Strangle：赌大波动（也是财报季最大陷阱）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/straddle-and-strangle.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"4.7 跨式 Straddle / 宽跨式 Strangle：赌大波动（也是财报季最大陷阱）","item":"https://lianyanshe.com/courses/us-options/straddle-and-strangle.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="4.7 跨式 Straddle / 宽跨式 Strangle：赌大波动（也是财报季最大陷阱）" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 04-07 课</span>
+  </nav>
+  <h1>4.7 跨式 Straddle / 宽跨式 Strangle：赌大波动（也是财报季最大陷阱）</h1>
+  <p class="lesson-lead">Long Straddle = 同时买同行权价的 Call + Put，赌「大波动但不知道方向」。听起来很美好——涨跌都赚，但它的隐形敌人是 IV 和 Theta。财报前买 Straddle 是新手最</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：交易策略大全篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>Long Straddle = 同时买同行权价的 Call + Put，赌「大波动但不知道方向」。听起来很美好——涨跌都赚，但它的隐形敌人是 IV 和 Theta。财报前买 Straddle 是新手最大的坟墓：你赌对了波动，却输给了 IV Crush。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>Long Straddle 收益图（V 形）</td><td>涨跌都赚，横盘亏</td></tr>
+<tr><td>图 2</td><td>Long Strangle 收益图（更宽 V 形）</td><td>需要更大波动</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 340" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="340" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Long Straddle 收益图</text>
+      
+      <line x1="56" y1="174" x2="696" y2="174" stroke="#8a7958" stroke-width="1.2"/>
+      <line x1="56" y1="48" x2="56" y2="300" stroke="#e8dcc4" stroke-width="1"/>
+      <text x="696" y="168" fill="#786747" font-size="10" text-anchor="end">标的价格 →</text>
+      <text x="60" y="60" fill="#786747" font-size="10">盈亏</text>
+    
+      <path d="M56.0,64.4 L62.4,67.4 L68.8,70.4 L75.2,73.4 L81.6,76.4 L88.0,79.4 L94.4,82.4 L100.8,85.4 L107.2,88.3 L113.6,91.3 L120.0,94.3 L126.4,97.3 L132.8,100.3 L139.2,103.3 L145.6,106.3 L152.0,109.3 L158.4,112.2 L164.8,115.2 L171.2,118.2 L177.6,121.2 L184.0,124.2 L190.4,127.2 L196.8,130.2 L203.2,133.2 L209.6,136.2 L216.0,139.1 L222.4,142.1 L228.8,145.1 L235.2,148.1 L241.6,151.1 L248.0,154.1 L254.4,157.1 L260.8,160.1 L267.2,163.0 L273.6,166.0 L280.0,169.0 L286.4,172.0 L292.8,175.0 L299.2,178.0 L305.6,181.0 L312.0,184.0 L318.4,186.9 L324.8,189.9 L331.2,192.9 L337.6,195.9 L344.0,198.9 L350.4,201.9 L356.8,204.9 L363.2,207.9 L369.6,210.9 L376.0,213.8 L382.4,210.9 L388.8,207.9 L395.2,204.9 L401.6,201.9 L408.0,198.9 L414.4,195.9 L420.8,192.9 L427.2,189.9 L433.6,186.9 L440.0,184.0 L446.4,181.0 L452.8,178.0 L459.2,175.0 L465.6,172.0 L472.0,169.0 L478.4,166.0 L484.8,163.0 L491.2,160.1 L497.6,157.1 L504.0,154.1 L510.4,151.1 L516.8,148.1 L523.2,145.1 L529.6,142.1 L536.0,139.1 L542.4,136.2 L548.8,133.2 L555.2,130.2 L561.6,127.2 L568.0,124.2 L574.4,121.2 L580.8,118.2 L587.2,115.2 L593.6,112.2 L600.0,109.3 L606.4,106.3 L612.8,103.3 L619.2,100.3 L625.6,97.3 L632.0,94.3 L638.4,91.3 L644.8,88.3 L651.2,85.4 L657.6,82.4 L664.0,79.4 L670.4,76.4 L676.8,73.4 L683.2,70.4 L689.6,67.4 L696.0,64.4" fill="none" stroke="#b8763a" stroke-width="2.8"/>
+      <line x1="376" y1="48" x2="376" y2="300" stroke="#4a7c8c" stroke-dasharray="3,3"/>
+      <text x="376" y="316" fill="#4a7c8c" font-size="11" text-anchor="middle">现价 100</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">涨跌都赚，横盘亏</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 340" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="340" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Long Strangle 收益图</text>
+      
+      <line x1="56" y1="174" x2="696" y2="174" stroke="#8a7958" stroke-width="1.2"/>
+      <line x1="56" y1="48" x2="56" y2="300" stroke="#e8dcc4" stroke-width="1"/>
+      <text x="696" y="168" fill="#786747" font-size="10" text-anchor="end">标的价格 →</text>
+      <text x="60" y="60" fill="#786747" font-size="10">盈亏</text>
+    
+      <path d="M56.0,64.4 L62.4,68.5 L68.8,72.7 L75.2,76.8 L81.6,80.9 L88.0,85.0 L94.4,89.1 L100.8,93.2 L107.2,97.3 L113.6,101.4 L120.0,105.5 L126.4,109.6 L132.8,113.7 L139.2,117.8 L145.6,122.0 L152.0,126.1 L158.4,130.2 L164.8,134.3 L171.2,138.4 L177.6,142.5 L184.0,146.6 L190.4,150.7 L196.8,154.8 L203.2,158.9 L209.6,163.0 L216.0,167.2 L222.4,171.3 L228.8,175.4 L235.2,179.5 L241.6,183.6 L248.0,187.7 L254.4,191.8 L260.8,195.9 L267.2,200.0 L273.6,201.4 L280.0,201.4 L286.4,201.4 L292.8,201.4 L299.2,201.4 L305.6,201.4 L312.0,201.4 L318.4,201.4 L324.8,201.4 L331.2,201.4 L337.6,201.4 L344.0,201.4 L350.4,201.4 L356.8,201.4 L363.2,201.4 L369.6,201.4 L376.0,201.4 L382.4,201.4 L388.8,201.4 L395.2,201.4 L401.6,201.4 L408.0,201.4 L414.4,201.4 L420.8,201.4 L427.2,201.4 L433.6,201.4 L440.0,201.4 L446.4,201.4 L452.8,201.4 L459.2,201.4 L465.6,201.4 L472.0,201.4 L478.4,201.4 L484.8,200.0 L491.2,195.9 L497.6,191.8 L504.0,187.7 L510.4,183.6 L516.8,179.5 L523.2,175.4 L529.6,171.3 L536.0,167.2 L542.4,163.0 L548.8,158.9 L555.2,154.8 L561.6,150.7 L568.0,146.6 L574.4,142.5 L580.8,138.4 L587.2,134.3 L593.6,130.2 L600.0,126.1 L606.4,122.0 L612.8,117.8 L619.2,113.7 L625.6,109.6 L632.0,105.5 L638.4,101.4 L644.8,97.3 L651.2,93.2 L657.6,89.1 L664.0,85.0 L670.4,80.9 L676.8,76.8 L683.2,72.7 L689.6,68.5 L696.0,64.4" fill="none" stroke="#b8763a" stroke-width="2.8"/>
+      <line x1="376" y1="48" x2="376" y2="300" stroke="#4a7c8c" stroke-dasharray="3,3"/>
+      <text x="376" y="316" fill="#4a7c8c" font-size="11" text-anchor="middle">现价 100</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">需要更大波动</figcaption>
+</figure>
+<hr>
+<h2>一、Long Straddle（多头跨式）</h2>
+<h3>结构</h3>
+<ul>
+<li><strong>买入</strong>同行权价的 Call + Put（通常平值）</li>
+<li>净支出 = Call 权利金 + Put 权利金</li>
+</ul>
+<h3>适用场景</h3>
+<ul>
+<li>预期<strong>大波动</strong>，但<strong>不确定方向</strong></li>
+<li>典型：重大事件前（财报、FDA、政策）</li>
+</ul>
+<h3>盈亏结构（行权价 100，Call 花 5，Put 花 5，净支出 10）</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>到期标的价</th><th>盈亏</th></tr></thead><tbody>
+<tr><td>90 或 110</td><td>盈亏平衡</td></tr>
+<tr><td>&lt; 90</td><td>越跌越赚（Put 赚）</td></tr>
+<tr><td>&gt; 110</td><td>越涨越赚（Call 赚）</td></tr>
+<tr><td>100（横盘）</td><td><strong>−1000（全亏）</strong></td></tr>
+</tbody></table></div>
+<pre class="lesson-code"><code>盈亏
+ │╲                              ╱
+ │  ╲                          ╱
+ │    ╲                      ╱
+ │      ╲                  ╱
+─┼────────╲            ╱──────→ 标的价格
+  90      100      110
+  ←亏→    -1000    ←亏→</code></pre>
+<p><strong>V 形收益</strong>：涨跌都赚，唯独横盘亏。</p>
+<h3>净 Greeks</h3>
+<ul>
+<li>Delta ≈ 0（方向中性）</li>
+<li>Gamma 正（大波动有利）</li>
+<li>Theta 负（时间损耗大——两腿都在掉时间价值）</li>
+<li>Vega 正（IV 升有利，IV 降致命）</li>
+</ul>
+<hr>
+<h2>二、Long Strangle（多头宽跨式）</h2>
+<p>Straddle 的「拉宽版」：</p>
+<h3>结构</h3>
+<ul>
+<li>买入<strong>不同行权价</strong>的虚值 Call + 虚值 Put（如 110C + 90P）</li>
+<li>净支出比 Straddle 低（都是虚值）</li>
+</ul>
+<h3>区别</h3>
+<ul>
+<li><strong>成本更低</strong>（虚值便宜）</li>
+<li><strong>但需要更大波动才赚钱</strong>（盈亏平衡点更远）</li>
+<li>Strangle 是「更便宜的 Straddle，但要求更夸张的行情」</li>
+</ul>
+<hr>
+<h2>三、为什么 Straddle 听起来美好实则凶险</h2>
+<p>新手第一次听说 Straddle，往往觉得「这是无敌策略啊，涨跌都赚！」。但实战中亏得最惨的往往是它。原因：</p>
+<h3>陷阱 ①：IV Crush（最大杀手）</h3>
+<p>重大事件前，IV 被推到极高。你买 Straddle 时，付了「高 IV 溢价」。事件结果出来后，不确定性消除，<strong>IV 必然崩塌</strong>。</p>
+<ul>
+<li>哪怕标的真的波动了（方向对），IV 下降的 Vega 损失可能盖过 Gamma 收益</li>
+<li><strong>典型惨剧</strong>：财报后股票涨了 8%，但你的 Straddle 还亏钱——因为 IV 从 80% 砸到 30%</li>
+</ul>
+<p>详见 7.1 IV Crush。</p>
+<h3>陷阱 ②：双倍 Theta</h3>
+<p>Straddle 有两腿买方，<strong>Theta 损耗是单腿的两倍</strong>。每天时间价值掉得飞快。</p>
+<h3>陷阱 ③：需要足够大的波动</h3>
+<p>盈亏平衡点是「行权价 ± 总权利金」。标的必须波动超过这个范围才赚。很多事件后的波动其实没想象中大。</p>
+<hr>
+<h2>四、Straddle 的正确使用姿势</h2>
+<h3>场景 ①：低 IV 时买 Straddle</h3>
+<ul>
+<li>IV 低 → 权利金便宜 → 盈亏平衡点近 → 容易赚钱</li>
+<li>同时 IV 有上升空间（Vega 正，IV 升利好）</li>
+<li><strong>这才是 Straddle 的正确打开方式</strong></li>
+</ul>
+<h3>场景 ②：避开事件前的「IV 高位接盘」</h3>
+<ul>
+<li>财报前 IV 极高，别买 Straddle</li>
+<li>如果一定要做事件驱动，考虑卖方（Short Straddle）或对冲型</li>
+</ul>
+<h3>场景 ③：Short Straddle（卖跨式）</h3>
+<ul>
+<li>卖 Call + 卖 Put（同行权价）</li>
+<li>赌「横盘 + IV 降」</li>
+<li>风险无限（裸卖两腿），新手禁区</li>
+<li>通常配合保护腿变成 Iron Butterfly（4.9）</li>
+</ul>
+<hr>
+<h2>五、Straddle 在财报季的特殊地位</h2>
+<p>Straddle 是财报季最「经典」也最「危险」的策略：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>做法</th><th>思路</th><th>风险</th></tr></thead><tbody>
+<tr><td>财报前买 Straddle</td><td>赌财报大波动</td><td>IV Crush（最大陷阱）</td></tr>
+<tr><td>财报前卖 Straddle</td><td>赌波动不及预期 + IV 降</td><td>方向风险（裸卖无限）</td></tr>
+<tr><td>财报前做 Iron Butterfly</td><td>卖 Straddle + 买保护</td><td>风险封顶，但收益有限</td></tr>
+</tbody></table></div>
+<p><strong>新手忠告</strong>：详见模块七，财报季不要轻易买 Straddle。</p>
+<hr>
+<h3>老李案例</h3>
+<p>老李在财报前买过一次 Straddle，惨痛教训：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody>
+<tr><td>标的</td><td>某股 100，财报前 1 周</td></tr>
+<tr><td>当时 IV</td><td>75%（极高）</td></tr>
+<tr><td>操作</td><td>买 100C（8）+ 100P（7），净支出 15，花 1500</td></tr>
+<tr><td>财报后</td><td>股价 108（涨 8%）</td></tr>
+<tr><td>老李预期</td><td>Call 应该大赚</td></tr>
+<tr><td>实际</td><td>Call 值 9（IV 砸了），Put 归零，组合值 9，<strong>亏 600</strong></td></tr>
+</tbody></table></div>
+<p>老李懵了：涨了 8%，Straddle 还亏 40%？因为 IV 从 75% 砸到 35%，Vega 损失巨大。</p>
+<p><strong>老李的复盘</strong>：「我赌对了波动（确实涨了 8%），但输给了 IV Crush。财报前买 Straddle 是用天价买希望，IV 一回归就被收割。从此我财报前绝不买 Straddle——要么不做，要么用对冲型（Iron Butterfly）。」</p>
+<p><strong>老李后来在低 IV 时买过一次 Straddle</strong>（某股 IV Rank 15%），随后市场恐慌 IV 飙升，标的大跌，他的 Put 暴赚，<strong>翻倍离场</strong>。这才是 Straddle 的正确姿势：<strong>低 IV 买，等 IV 升 + 波动放大</strong>。</p>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>财报前买 Straddle</strong>：IV Crush 必杀。正确做法：低 IV 时买。</li>
+<li><strong>忽视双倍 Theta</strong>：时间损耗是单腿两倍。正确做法：别持有太久。</li>
+<li><strong>以为「涨跌都赚 = 无敌」</strong>：横盘双亏 + IV 降双杀。正确做法：理解 Vega 和 Theta 风险。</li>
+<li><strong>波动不够大</strong>：盈亏平衡点太远。正确做法：评估事件能否产生足够波动。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ Long Straddle 的结构和收益形态是什么？</li>
+<li>☐ Straddle 和 Strangle 有什么区别？</li>
+<li>☐ 为什么财报前买 Straddle 是陷阱？</li>
+<li>☐ Straddle 的正确使用时机是什么？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="diagonal-spread-strategy.html" class="content-next-link" data-go="advanced:04-06">4.6 对角价差</a></li>
+<li>下一篇：<a href="iron-condor-strategy.html" class="content-next-link" data-go="advanced:04-08">4.8 铁鹰 Iron Condor</a></li>
+<li>相关：<a href="iv-crush-explained.html" class="content-next-link" data-go="advanced:07-01">7.1 IV Crush</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="diagonal-spread-strategy.html">← 4.6 对角价差 Diagonal：方向 + 时间的组合拳</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="iron-condor-strategy.html">铁鹰式组合（Iron Condor）：交易场景与盈亏图解 →</a></div>
+  </nav>
+  
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/advanced/04-07">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script>window.__CF$cv$params={r:'a646f5f75a67cb46',t:'MTc5NjM0NjkzNA==',u:'01a23e9ef72d724398ce039fa6400f24',ut:'pRazksqrlz5.rvVboPPa2aBMJG70vR79efV_XlRXyqk-1796346935-1.2.1.1-VbSn_NpAyBDH_JYpE_NM2cvC0sxFvcmmMgXSs.b9rCfZPlBy8jU4_6lD0RAvhjpnoSMBwSOrrLAJjgfpgWC8ZN_RVKmVY4fMX_OwMXOsUjk',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f5f75a67cb46',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.3 隐含波动率 IV：判断期权「贵不贵」的温度计 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="2.3 隐含波动率 IV：判断期权「贵不贵」的温度计。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/implied-volatility-iv.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2.3 隐含波动率 IV：判断期权「贵不贵」的温度计 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="2.3 隐含波动率 IV：判断期权「贵不贵」的温度计。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/implied-volatility-iv.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2.3 隐含波动率 IV：判断期权「贵不贵」的温度计 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="2.3 隐含波动率 IV：判断期权「贵不贵」的温度计。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"2.3 隐含波动率 IV：判断期权「贵不贵」的温度计","description":"2.3 隐含波动率 IV：判断期权「贵不贵」的温度计。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/implied-volatility-iv.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"2.3 隐含波动率 IV：判断期权「贵不贵」的温度计","item":"https://lianyanshe.com/courses/us-options/implied-volatility-iv.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="2.3 隐含波动率 IV：判断期权「贵不贵」的温度计" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 02-03 课</span>
+  </nav>
+  <h1>2.3 隐含波动率 IV：判断期权「贵不贵」的温度计</h1>
+  <p class="lesson-lead">IV（隐含波动率）是市场对未来波动程度的预期，也是期权「贵不贵」的温度计。看权利金的绝对数字判断贵贱是错的——IV 高 = 期权贵，IV 低 = 期权便宜。买卖期权前必看 IV，高 IV 偏卖方，低</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：定价原理篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>IV（隐含波动率）是市场对未来波动程度的预期，也是期权「贵不贵」的温度计。看权利金的绝对数字判断贵贱是错的——IV 高 = 期权贵，IV 低 = 期权便宜。买卖期权前必看 IV，高 IV 偏卖方，低 IV 偏买方。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>IV 温度计示意</td><td>用温度计类比直观理解</td></tr>
+<tr><td>图 2</td><td>IV Rank / IV Percentile 计算示意</td><td>判断 IV 相对高低的核心工具</td></tr>
+<tr><td>图 3</td><td>同一股票不同时期 IV 对比</td><td>财报前后的 IV 巨变</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 280" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="280" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="32" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">IV 温度计</text>
+      <defs>
+        <linearGradient id="ivGrad" x1="0" x2="1">
+          <stop offset="0%" stop-color="#5a8c5a"/>
+          <stop offset="50%" stop-color="#b8763a"/>
+          <stop offset="100%" stop-color="#b85959"/>
+        </linearGradient>
+      </defs>
+      <rect x="120" y="100" width="480" height="36" rx="18" fill="url(#ivGrad)" opacity="0.9"/>
+      <polygon points="465.59999999999997,96 457.59999999999997,82 473.59999999999997,82" fill="#2a2419"/>
+      <text x="120" y="160" fill="#5a8c5a" font-size="12">IV 便宜 · 宜买</text>
+      <text x="360" y="160" fill="#b8763a" font-size="12" text-anchor="middle">中性</text>
+      <text x="600" y="160" fill="#b85959" font-size="12" text-anchor="end">IV 贵 · 宜卖</text>
+      <text x="360" y="210" fill="#5e4f37" font-size="13" text-anchor="middle">IV Rank 高 → 权利金贵，偏向卖方策略</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">用温度计类比直观理解</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 280" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="280" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="32" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">IV Rank / IV Percentile 示意</text>
+      <rect x="80" y="80" width="560" height="18" rx="9" fill="#f5efe1" stroke="#d6c9aa"/>
+      <rect x="80" y="80" width="360" height="18" rx="9" fill="#b8763a" opacity="0.85"/>
+      <circle cx="440" cy="89" r="8" fill="#2a2419"/>
+      <text x="80" y="130" fill="#786747" font-size="12">52 周最低 IV</text>
+      <text x="640" y="130" fill="#786747" font-size="12" text-anchor="end">52 周最高 IV</text>
+      <text x="360" y="170" fill="#2a2419" font-size="14" text-anchor="middle">IV Rank ≈ 当前位置 / 区间宽度</text>
+      <text x="360" y="200" fill="#5e4f37" font-size="12" text-anchor="middle">IV Percentile = 历史上有多少比例的时间 IV 更低</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">判断 IV 相对高低的核心工具</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、为什么不能只看权利金判断「贵不贵」</h3>
+<p>新手常犯一个错：看到某只期权的权利金是 0.5，觉得「好便宜」；看到另一只是 5，觉得「好贵」。这个判断是错的。</p>
+<p><strong>权利金的绝对数字不能反映贵贱，因为它没考虑标的波动性。</strong></p>
+<p>举例：</p>
+<ul>
+<li>标的 A（高波动股），现价 100，30 天 Call 权利金 8。看起来贵，但 A 每天可能涨跌 5%，这点权利金合理。</li>
+<li>标的 B（低波动股），现价 100，30 天 Call 权利金 2。看起来便宜，但 B 每天可能涨跌 0.5%，这 2 块钱其实「贵」了。</li>
+</ul>
+<p>所以我们需要一个<strong>跨标的、跨时间可比</strong>的指标，来统一衡量「期权到底贵不贵」。这个指标就是 <strong>IV（Implied Volatility，隐含波动率）</strong>。</p>
+<h3>二、IV 是什么：市场对未来波动的「定价」</h3>
+<p><strong>IV = 把当前期权市场价格倒推回去，算出市场「隐含假设」的标的未来波动程度。</strong></p>
+<p>通俗理解：</p>
+<ul>
+<li>权利金贵 → 市场认为未来会大波动 → IV 高</li>
+<li>权利金便宜 → 市场认为未来会很平静 → IV 低</li>
+</ul>
+<p><strong>IV 是用期权价格反推出来的「预期波动率」</strong>。它不代表过去波动有多大，而代表市场<strong>现在预期</strong>未来波动有多大。</p>
+<p>单位通常是百分比（年化）。比如 IV = 30%，意思是市场预期标的未来一年的年化波动幅度约 30%。</p>
+<h3>三、IV 的三大核心用途</h3>
+<h4>用途 ①：跨标的比较贵贱</h4>
+<p>权利金不能跨股票比，IV 可以：</p>
+<ul>
+<li><a href="https://lianyanshe.com/stockanalysis/?ticker=AAPL">AAPL</a> IV 20%：处于较低水平，期权偏便宜</li>
+<li><a href="https://lianyanshe.com/stockanalysis/?ticker=TSLA">TSLA</a> IV 60%：处于较高水平，期权偏贵</li>
+<li>SPY IV 12%：很低，期权便宜（大盘股波动小）</li>
+</ul>
+<p><strong>结论</strong>：不能说 TSLA 期权比 SPY 贵就「不划算」——TSLA 本身波动大，IV 高是正常的。要看 IV 在<strong>该标的自己的历史区间</strong>里处于什么位置。</p>
+<h4>用途 ②：判断同一标的不同时期的贵贱</h4>
+<p>这是 IV 最实用的功能。同一只股票，不同时期 IV 差异巨大：</p>
+<ul>
+<li>平静期：<a href="https://lianyanshe.com/stockanalysis/?ticker=NVDA">NVDA</a> IV 35%</li>
+<li>财报前一周：NVDA IV 60%（期权突然变贵）</li>
+<li>市场恐慌期：NVDA IV 90%（黑天鹅，所有期权暴贵）</li>
+</ul>
+<p><strong>判断标准用 IV Rank / IV Percentile（下一节讲）</strong>，它们告诉你当前 IV 在该股票过去一年里处于什么分位。</p>
+<h4>用途 ③：预判 IV 变化带来的盈亏</h4>
+<p>IV 变化直接影响权利金（详见 Vega，3.4）。所以 IV 的高低和变化方向，本身就是交易机会：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>IV 状态</th><th>含义</th><th>倾向策略</th></tr></thead><tbody>
+<tr><td>IV 极低</td><td>期权便宜，预期 IV 会升</td><td><strong>买方</strong>（买 Call/Put，博 IV 回升）</td></tr>
+<tr><td>IV 极高</td><td>期权贵，预期 IV 会降</td><td><strong>卖方</strong>（卖期权，博 IV 回落）</td></tr>
+<tr><td>IV 中性</td><td>没有明显的 IV 优势</td><td>看方向 + 时间</td></tr>
+</tbody></table></div>
+<p><strong>这就是期权交易的核心心法之一：买低 IV，卖高 IV。</strong></p>
+<h3>四、IV Rank 和 IV Percentile：判断高低的标准</h3>
+<p>光看 IV 的绝对值没用，要看它的<strong>相对位置</strong>。两个常用指标：</p>
+<h4>IV Rank（IV 排名）</h4>
+<p>公式：</p>
+<pre class="lesson-code"><code>IV Rank = (当前IV - 过去一年最低IV) / (过去一年最高IV - 过去一年最低IV) × 100%</code></pre>
+<p>含义：当前 IV 处于过去一年区间的什么位置。</p>
+<ul>
+<li>IV Rank = 0%：当前是过去一年最低</li>
+<li>IV Rank = 100%：当前是过去一年最高</li>
+<li>IV Rank = 50%：当前处于中位</li>
+</ul>
+<h4>IV Percentile（IV 分位数）</h4>
+<p>公式：</p>
+<pre class="lesson-code"><code>IV Percentile = 过去一年中 IV 低于当前值的天数 / 总天数 × 100%</code></pre>
+<p>含义：过去一年里，有多少天的 IV 比现在低。</p>
+<ul>
+<li>IV Percentile = 90%：过去一年 90% 的天数 IV 都比现在低 → 现在 IV 偏高</li>
+<li>IV Percentile = 10%：过去一年只有 10% 的天数 IV 比现在低 → 现在 IV 偏低</li>
+</ul>
+<p><strong>两者都很常用，结论基本一致</strong>。实战中很多人用 IV Rank，因为它计算简单。</p>
+<h4>实战决策表</h4>
+<div class="lesson-table-wrap"><table><thead><tr><th>IV Rank</th><th>含义</th><th>操作倾向</th></tr></thead><tbody>
+<tr><td>0–25%</td><td>低</td><td>偏买方（期权便宜）</td></tr>
+<tr><td>25–50%</td><td>偏低</td><td>中性偏买</td></tr>
+<tr><td>50–75%</td><td>偏高</td><td>中性偏卖</td></tr>
+<tr><td>75–100%</td><td>高</td><td>偏卖方（期权贵）</td></tr>
+</tbody></table></div>
+<blockquote class="lesson-pull-quote">💡 <strong>黄金法则</strong>：<strong>IV Rank &gt; 50 谨慎做买方，IV Rank &gt; 75 优先考虑卖方。</strong> 因为高 IV 往往伴随 IV 回落（如财报后 IV Crush），买方会被反向收割（详见 7.1）。</blockquote>
+<h3>五、IV 的「自我实现」与「均值回归」</h3>
+<p>IV 有两个重要特性，决定了它的运行规律：</p>
+<h4>特性 ①：均值回归</h4>
+<p>IV 不会无限上涨或下跌，总会向历史均值回归。</p>
+<ul>
+<li>IV 暴涨后（恐慌事件），通常会回落</li>
+<li>IV 长期低位后，一旦有催化剂就会反弹</li>
+</ul>
+<p><strong>这就是「卖高 IV、买低 IV」的理论基础</strong>——IV 极端时，反向操作胜率高。</p>
+<h4>特性 ②：IV 是「预期的预期」</h4>
+<p>IV 反映的是<strong>市场对未来波动的预期</strong>，不是实际波动。所以：</p>
+<ul>
+<li>实际波动可能小于预期 → IV 高估 → 买方亏（即使方向对）</li>
+<li>实际波动可能大于预期 → IV 低估 → 买方赚（即使方向错一点）</li>
+</ul>
+<p><strong>最经典的例子就是财报</strong>：财报前 IV 被推到极高（因为市场预期大波动），但财报后无论股价怎么走，<strong>不确定性消除，IV 必然崩塌</strong>（IV Crush，详见 7.1）。这就是为什么买方在财报前最容易亏钱——你买的 IV 太高了。</p>
+<h3>六、VIX：整个市场的 IV 温度计</h3>
+<p>对于大盘整体，有一个专门的 IV 指标叫 <strong>VIX（波动率指数，CBOE）</strong>。</p>
+<ul>
+<li>VIX 衡量的是 S&amp;P 500 指数期权的隐含波动率</li>
+<li>被称为「恐慌指数」</li>
+<li>VIX &lt; 15：市场平静，期权便宜</li>
+<li>VIX 15–25：正常水平</li>
+<li>VIX &gt; 30：市场恐慌，期权昂贵</li>
+<li>VIX &gt; 50：极端恐慌（如 2008、2020 疫情）</li>
+</ul>
+<p><strong>VIX 是判断「整个市场期权贵不贵」的宏观温度计</strong>。VIX 高时，全市场期权都贵，倾向卖方策略；VIX 低时，倾向买方。</p>
+<hr>
+<h3>老李案例</h3>
+<p>老李有一笔「IV 教学交易」，让他彻底理解了 IV 的威力：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody>
+<tr><td>标的</td><td>某医药股，现价 50</td></tr>
+<tr><td>时机</td><td>FDA 审批前 2 周</td></tr>
+<tr><td>当时 IV</td><td>120%（极高，因审批结果不确定）</td></tr>
+<tr><td>操作</td><td>买 50C，权利金 4.50，花 450 美元</td></tr>
+<tr><td>结果 1</td><td>FDA 通过，股价暴涨到 65</td></tr>
+<tr><td>老李预期</td><td>Call 应该暴赚（内在价值变 15）</td></tr>
+<tr><td>实际权利金</td><td>只有 13.50（而非预期的 15+）</td></tr>
+</tbody></table></div>
+<p>为什么？<strong>IV Crush</strong>。审批结果出来后，不确定性消除，IV 从 120% 暴跌到 40%，权利金被严重压缩。虽然内在价值涨了，但时间价值（=高 IV 赋予的泡沫）几乎归零。</p>
+<p><strong>老李的复盘</strong>：「我在 IV 120% 的时候买期权，等于在通胀最高点买房。方向对了（FDA 通过），但 IV 回归把我的利润吃掉一大半。从此我学会：<strong>高 IV 时千万别做买方，那是用高价买希望。</strong>」</p>
+<p>后来老李养成了铁律：<strong>下单前先看 IV Rank</strong>。</p>
+<ul>
+<li>IV Rank &gt; 50：不买，或者改做卖方</li>
+<li>IV Rank &lt; 30：才是买方的好时机</li>
+</ul>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>只看权利金不看 IV</strong>：用绝对数字判断贵贱，永远买在高位。正确做法：必看 IV Rank。</li>
+<li><strong>财报前买期权</strong>：IV 被推到极高，财报后必然 IV Crush，方向对了也亏。正确做法：财报前要么不做，要么做卖方/对冲型（详见模块七）。</li>
+<li><strong>高 IV 时裸买</strong>：IV 回落 = 隐形亏损。正确做法：高 IV 倾向卖方策略（Iron Condor、Credit Spread）。</li>
+<li><strong>低 IV 时卖方</strong>：期权太便宜，权利金收益小，一旦 IV 反弹亏损大。正确做法：低 IV 倾向买方。</li>
+<li><strong>忽视 VIX 大环境</strong>：VIX 高时全市场期权贵，要做买方需更谨慎。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ 为什么不能用权利金的绝对数字判断期权贵贱？</li>
+<li>☐ IV 反映的是过去波动还是未来预期？</li>
+<li>☐ IV Rank = 80% 意味着什么？应该偏买方还是卖方？</li>
+<li>☐ 为什么说 IV 有「均值回归」特性？</li>
+<li>☐ VIX 是什么？它反映什么？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="time-decay-theta.html" class="content-next-link" data-go="beginner:02-02">2.2 时间价值衰减</a></li>
+<li>下一篇：<a href="hv-vs-iv.html" class="content-next-link" data-go="beginner:02-04">2.4 历史波动率 vs 隐含波动率</a></li>
+<li>相关：<a href="vega-greek.html" class="content-next-link" data-go="beginner:03-04">3.4 Vega：波动率一跳账户变多少</a></li>
+<li>进阶：<a href="iv-crush-explained.html" class="content-next-link" data-go="advanced:07-01">7.1 IV Crush</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="time-decay-theta.html">← 2.2 时间价值衰减图：为什么 Theta 是买方的「慢性毒药」</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="hv-vs-iv.html">2.4 历史波动率 vs 隐含波动率：IV Premium 的实战含义 →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/implied-volatility.html">隐含波动率 IV 是什么？为什么会影响期权价格？</a></li>
+<li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/beginner/02-03">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script>window.__CF$cv$params={r:'a646f469ecd01bcd',t:'MTc5NjM0Njg3MQ==',u:'01a23e9dfe6174918a15c48a9aa2c59d',ut:'IebfYhIslCRXGbDW5YTamUQk1Gxlce0y89.HDyrceds-1796346871-1.2.1.1-3bZs.d4HkKS.C0wEZI8UUeXJhU8P3_9h0s2SaRHqlgq8upNlFcSA1iSWDB9E4iEBiEBtjR_d6iAdC6H6RfjyAO43oagXz29QUrvJmpOLKzU',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f469ecd01bcd',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

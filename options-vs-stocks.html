@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1.6 期权和股票到底差在哪：杠杆、损耗、到期、行权 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="1.6 期权和股票到底差在哪：杠杆、损耗、到期、行权。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/options-vs-stocks.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="1.6 期权和股票到底差在哪：杠杆、损耗、到期、行权 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="1.6 期权和股票到底差在哪：杠杆、损耗、到期、行权。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/options-vs-stocks.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="1.6 期权和股票到底差在哪：杠杆、损耗、到期、行权 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="1.6 期权和股票到底差在哪：杠杆、损耗、到期、行权。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"1.6 期权和股票到底差在哪：杠杆、损耗、到期、行权","description":"1.6 期权和股票到底差在哪：杠杆、损耗、到期、行权。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成…","url":"https://lianyanshe.com/courses/us-options/options-vs-stocks.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"1.6 期权和股票到底差在哪：杠杆、损耗、到期、行权","item":"https://lianyanshe.com/courses/us-options/options-vs-stocks.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="1.6 期权和股票到底差在哪：杠杆、损耗、到期、行权" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 01-06 课</span>
+  </nav>
+  <h1>1.6 期权和股票到底差在哪：杠杆、损耗、到期、行权</h1>
+  <p class="lesson-lead">股票是「拥有公司的一部分」，期权是「拥有一段时间内的选择权」。股票没有保质期，期权有；股票盈亏线性，期权非线性；股票能长持死扛，期权不能。搞懂这四条差异，你才知道什么时候该用期权、什么时候该老老实实买</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：入门筑基篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>股票是「拥有公司的一部分」，期权是「拥有一段时间内的选择权」。股票没有保质期，期权有；股票盈亏线性，期权非线性；股票能长持死扛，期权不能。搞懂这四条差异，你才知道什么时候该用期权、什么时候该老老实实买股票。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>期权 vs 股票 四维对比表</td><td>杠杆 / 损耗 / 到期 / 行权 一图看清</td></tr>
+<tr><td>图 2</td><td>同样看涨：买股票 vs 买 Call 的盈亏曲线</td><td>线性 vs 非线性</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 280" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="280" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">期权 vs 股票</text>
+      <rect x="40" y="52" width="300" height="200" rx="10" fill="#f5efe1" stroke="#5a8c5a" stroke-width="1.5"/>
+      <rect x="380" y="52" width="300" height="200" rx="10" fill="#f5efe1" stroke="#b85959" stroke-width="1.5"/>
+      <text x="190" y="82" fill="#5a8c5a" font-size="14" font-weight="700" text-anchor="middle">股票</text>
+      <text x="530" y="82" fill="#b85959" font-size="14" font-weight="700" text-anchor="middle">期权</text>
+      <text x="60" y="120" fill="#5e4f37" font-size="13">• 无到期日</text><text x="60" y="148" fill="#5e4f37" font-size="13">• 无时间损耗</text><text x="60" y="176" fill="#5e4f37" font-size="13">• 资金占用大</text><text x="60" y="204" fill="#5e4f37" font-size="13">• 亏损可达本金</text><text x="390" y="120" fill="#5e4f37" font-size="13">• 有到期日</text><text x="390" y="148" fill="#5e4f37" font-size="13">• Theta 损耗</text><text x="390" y="176" fill="#5e4f37" font-size="13">• 杠杆高</text><text x="390" y="204" fill="#5e4f37" font-size="13">• 买方亏损有限</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">杠杆 / 损耗 / 到期 / 行权 一图看清</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、为什么要专门做一次对比</h3>
+<p>很多新手把期权当成「带杠杆的股票」来玩，结果一上来就吃大亏。期权确实能放大收益，但它的游戏规则跟股票<strong>完全不同</strong>。把股票思维直接套到期权上，是新手亏损的第一大根源。</p>
+<p>这一节，我们从四个维度做一次彻底对比：<strong>杠杆、损耗、到期、行权</strong>。</p>
+<h3>二、维度 ①：杠杆 —— 期权的双刃剑</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th></th><th>股票</th><th>期权</th></tr></thead><tbody>
+<tr><td>资金占用</td><td>全额（100 股 × 股价）</td><td>仅权利金（通常远小于股票市值）</td></tr>
+<tr><td>杠杆</td><td>无（除非融资）</td><td>天然自带（几倍到几十倍）</td></tr>
+<tr><td>收益曲线</td><td>线性（涨 1% 赚 1%）</td><td>非线性（可能涨 1% 赚 50%）</td></tr>
+</tbody></table></div>
+<p><strong>例子</strong>（<a href="https://lianyanshe.com/stockanalysis/?ticker=AAPL">AAPL</a> = 200）：</p>
+<ul>
+<li>买 100 股股票：花 <strong>20000 美元</strong>，涨到 220 赚 2000，收益率 <strong>+10%</strong></li>
+<li>买 1 张 200C（权利金 3）：花 <strong>300 美元</strong>，涨到 220 时 Call 内在价值变 20，权利金约 21，赚 (21-3)×100 = <strong>1800 美元</strong>，收益率 <strong>+600%</strong></li>
+</ul>
+<p>同样的行情，期权用 1/66 的资金，赚到接近股票的绝对收益。这就是杠杆。</p>
+<p><strong>但杠杆是双向的</strong>：</p>
+<ul>
+<li>AAPL 涨到 220：股票 +10%，期权 +600%</li>
+<li>AAPL 跌到 195：股票 −2.5%，期权 −100%（深度虚值 + 时间衰减，可能归零）</li>
+</ul>
+<p><strong>核心洞察</strong>：期权让你用小钱博大行情，但「小钱」是可能全部亏光的。杠杆放大收益的同时，也放大了「归零」的概率。</p>
+<h3>三、维度 ②：损耗 —— 时间是期权的敌人</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th></th><th>股票</th><th>期权</th></tr></thead><tbody>
+<tr><td>持有成本</td><td>无（除了机会成本）</td><td>有（时间价值每天蒸发，Theta）</td></tr>
+<tr><td>「不动」的后果</td><td>价值不变</td><td>价值持续下降</td></tr>
+<tr><td>长期持有</td><td>越久越接近公司内在价值</td><td>越久越接近归零（买方）</td></tr>
+</tbody></table></div>
+<p><strong>这是期权和股票最本质的区别之一</strong>。</p>
+<ul>
+<li>你买股票，公司业绩不变，股价横盘，你不亏不赚（甚至有分红）</li>
+<li>你买期权，标的横盘，你的权利金每天缩水，到期可能归零</li>
+</ul>
+<p><strong>「权利金时间价值衰减」这条曲线</strong>（详见 2.2）是期权买方的「慢性失血」。哪怕你方向判断对了，如果行情来得太慢，时间价值的损失也可能吃掉你的账面盈利。</p>
+<p><strong>反之，对卖方而言，时间是朋友</strong>——卖方收了权利金，每天时间价值蒸发，他就在赚钱。这就是为什么期权圈流传一句话：<strong>「卖方赚时间价值的钱，买方赚方向的钱。」</strong></p>
+<h3>四、维度 ③：到期 —— 期权有保质期</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th></th><th>股票</th><th>期权</th></tr></thead><tbody>
+<tr><td>有效期</td><td>永久（只要公司不退市）</td><td>固定到期日</td></tr>
+<tr><td>被套怎么办</td><td>可以死扛等回本</td><td>到期就结算，不能无限等</td></tr>
+<tr><td>价值底线</td><td>公司净资产</td><td>归零</td></tr>
+</tbody></table></div>
+<p><strong>这是新手最容易栽跟头的地方</strong>。</p>
+<p>股票被套了，你可以「装死」三年等回本（很多老股民都这么干过）。但期权被套了，到期日一到，要么行权要么作废，没有「等回本」的选项。</p>
+<p><strong>实战含义</strong>：</p>
+<ul>
+<li>做期权必须<strong>预设持有周期</strong>，到期前主动了结或调整</li>
+<li>不要用「股票死扛思维」做期权——期权不能死扛</li>
+<li>接近到期时，时间价值加速归零，必须更果断地处理</li>
+</ul>
+<blockquote class="lesson-pull-quote">这也是为什么模块八（展期与自救）要专门讲「Roll」——期权的「死扛」方式不是等，而是「换一张更远到期的合约」，但 Roll 有成本、有边界（详见 8.5、8.6）。</blockquote>
+<h3>五、维度 ④：行权 —— 期权的「兑现」机制</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th></th><th>股票</th><th>期权</th></tr></thead><tbody>
+<tr><td>兑现方式</td><td>直接卖出</td><td>平仓 / 行权 / 放弃</td></tr>
+<tr><td>行权是什么</td><td>无此概念</td><td>按行权价真正买入/卖出标的</td></tr>
+<tr><td>大部分人怎么处理</td><td>—</td><td>99% 选择平仓（赚差价），而非行权</td></tr>
+</tbody></table></div>
+<p><strong>行权（Exercise）</strong> 是期权特有的概念：买方按合约约定，真正以行权价买入（Call）或卖出（Put）100 股标的。</p>
+<p>但实务中，<strong>绝大多数期权交易者从不行权</strong>，而是直接「平仓」——把合约卖给下一个人，赚取权利金差价。</p>
+<p>为什么不行权？</p>
+<ol>
+<li><strong>行权会损失剩余时间价值</strong>：一张还有 1 美元时间价值的 ITM Call，你行权 = 白白丢掉这 1 美元</li>
+<li><strong>行权后要承担股票仓位</strong>：行权买入 100 股，要准备几万美元资金，还要承担股票风险</li>
+<li><strong>行权麻烦</strong>：T+2 交割，还有手续费</li>
+</ol>
+<p><strong>例外</strong>：少数情况会行权——</p>
+<ul>
+<li>到期日 ITM 的期权，会被<strong>自动行权</strong>（券商默认执行，除非你主动放弃）</li>
+<li>派息前后的实值 Call，可能被提前行权（为了拿分红）</li>
+<li>想长期持有股票，借行权完成建仓</li>
+</ul>
+<blockquote class="lesson-pull-quote">💡 <strong>新手记住</strong>：你买期权是为了赚权利金价差，不是为了行权拿股票。99% 的情况，到期前平仓了结就行。</blockquote>
+<h3>六、其他重要差异（速览）</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>维度</th><th>股票</th><th>期权</th></tr></thead><tbody>
+<tr><td>做空难度</td><td>需融券，门槛高、有利息</td><td>买 Put 即可，简单</td></tr>
+<tr><td>交易时间</td><td>盘中</td><td>盘中（部分有盘前盘后）</td></tr>
+<tr><td>流动性</td><td>通常很好</td><td>冷门票很差，价差宽</td></tr>
+<tr><td>分红</td><td>持有享分红</td><td>不享分红（但派息会影响期权定价）</td></tr>
+<tr><td>拆股</td><td>自动调整股数</td><td>自动调整行权价和乘数</td></tr>
+<tr><td>税务</td><td>普通资本利得</td><td>部分适用 1256 优惠（详见 10.3）</td></tr>
+<tr><td>心理压力</td><td>中（可死扛）</td><td>高（有保质期、有杠杆）</td></tr>
+</tbody></table></div>
+<h3>七、什么时候用期权，什么时候用股票</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>场景</th><th>推荐</th></tr></thead><tbody>
+<tr><td>长期看好某公司，想持有几年</td><td><strong>股票</strong>（期权会到期，不适合长持）</td></tr>
+<tr><td>短中期看涨，想放大收益</td><td><strong>期权（买 Call）</strong></td></tr>
+<tr><td>想做空但不想融券</td><td><strong>期权（买 Put）</strong></td></tr>
+<tr><td>想给持股买保险</td><td><strong>期权（买 Put）</strong></td></tr>
+<tr><td>想在持股上增收</td><td><strong>期权（卖 Covered Call）</strong></td></tr>
+<tr><td>想在低位挂单接货</td><td><strong>期权（卖 Put）</strong></td></tr>
+<tr><td>财报前博波动</td><td><strong>期权（跨式等）</strong>，但极度危险（详见模块七）</td></tr>
+<tr><td>资金不足但想参与大票</td><td><strong>期权（用小资金买 Call/Put）</strong></td></tr>
+</tbody></table></div>
+<p><strong>一句话总结</strong>：期权是<strong>工具</strong>，不是替代品。它适合做「精准打击」（特定时间窗、特定方向、特定风险敞口），不适合做「长期陪伴」。把它和股票组合使用，才是成熟玩家的做法。</p>
+<hr>
+<h3>老李案例</h3>
+<p>老李以前是纯股票玩家，做期权后吃了两次亏，才真正理解两者的差异：</p>
+<p><strong>第一次亏：用股票死扛思维做期权。</strong></p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody>
+<tr><td>操作</td><td>买 <a href="https://lianyanshe.com/stockanalysis/?ticker=NVDA">NVDA</a> 130C（30 天到期），花 400 美元</td></tr>
+<tr><td>行情</td><td>NVDA 跌到 115，老李想「等回本」</td></tr>
+<tr><td>结果</td><td>30 天后 NVDA 回到 128，但期权已到期作废，<strong>亏光 400</strong></td></tr>
+</tbody></table></div>
+<p>如果当初买的是 100 股股票，跌到 115 再回 128 还能赚。但期权到期就结算了，没有「等回本」的机会。<strong>老李学到：期权不能死扛，到期是硬约束。</strong></p>
+<p><strong>第二次亏：忽视时间损耗。</strong></p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody>
+<tr><td>操作</td><td>买 AAPL 210C（60 天到期），花 300 美元</td></tr>
+<tr><td>行情</td><td>AAPL 在 60 天内从 200 慢慢涨到 209</td></tr>
+<tr><td>结果</td><td>方向对了，但只涨到 209（没到盈亏平衡 213），加上时间价值归零，<strong>亏约 250</strong></td></tr>
+</tbody></table></div>
+<p>如果当初买股票，涨 4.5% 还能小赚。但期权的时间损耗把「小涨」变成了「亏损」。<strong>老李学到：买期权要么行情够大、来得够快，否则不如买股票。</strong></p>
+<p>老李的总结笔记：<strong>「期权不是更好的股票，是另一种工具。它适合短期、定向、带杠杆的博弈；不适合长期持有、慢牛慢熊、被套死扛。」</strong></p>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>用股票死扛思维做期权</strong>：被套不止损等回本，结果到期归零。正确做法：期权必须预设止损和持有周期。</li>
+<li><strong>以为期权是「便宜的股票」</strong>：便宜是因为有时间价值和概率折扣。深度虚值期权便宜 ≠ 划算，大概率归零。</li>
+<li><strong>该行权时不行权，不该行权时行权</strong>：到期 ITM 期权会被自动行权，如果你账户没钱接货，会被强平。正确做法：到期前主动平仓或确保有足够资金/持仓。</li>
+<li><strong>拿长线思维买短期期权</strong>：想长持却买 30 天到期的期权，时间价值快速归零。正确做法：长线判断买远期（LEAPS）或直接买股票。</li>
+<li><strong>重仓单一期权 = 重仓股票</strong>：错。期权归零概率远高于股票，重仓单一期权 ≈ 赌博。正确做法：单笔权利金严控仓位（详见 5.2）。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ 期权相比股票，有哪四大本质区别？</li>
+<li>☐ 为什么股票被套可以死扛，期权不能？</li>
+<li>☐ 大多数期权交易者为什么选择平仓而非行权？</li>
+<li>☐ 同样看涨，什么情况下买股票比买 Call 更合适？</li>
+<li>☐ 「时间是买方的敌人、卖方的朋友」——请解释这句话。</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="itm-atm-otm.html" class="content-next-link" data-go="beginner:01-05">1.5 实值 / 平值 / 虚值</a></li>
+<li>下一篇：<a href="brokerage-options-permissions.html" class="content-next-link" data-go="beginner:01-07">1.7 美股期权实操：开户与权限</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="itm-atm-otm.html">← 1.5 实值 / 平值 / 虚值（ITM/ATM/OTM）到底在说什么</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="brokerage-options-permissions.html">1.7 美股期权实操：开户门槛、期权权限等级、报价界面逐项解读 →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/beginner/01-06">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script>window.__CF$cv$params={r:'a646f4fe2a740b9b',t:'MTc5NjM0Njg5NQ==',u:'01a23e9e5c007552aa4f1adb6d9f5e43',ut:'5MYN1xvqRDv_DQ6dTWQX9y0nx4B336TNpPakK86iyyU-1796346895-1.2.1.1-1oN_XK4kZ5._o35sPIMyewCDNoUzYJWEmiZPJFp08cig24V7D8nEH.axRL3a7BrQjbi4zVt7k.aMGpDYiwa5HZBGCNby4raT0q5Ayw0cMSk',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f4fe2a740b9b',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

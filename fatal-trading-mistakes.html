@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6.5 致命错误盘点：重仓 / 摊平 / 抗单 / 裸卖 / 不看 IV | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="6.5 致命错误盘点：重仓 / 摊平 / 抗单 / 裸卖 / 不看 IV。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/fatal-trading-mistakes.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="6.5 致命错误盘点：重仓 / 摊平 / 抗单 / 裸卖 / 不看 IV | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="6.5 致命错误盘点：重仓 / 摊平 / 抗单 / 裸卖 / 不看 IV。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/fatal-trading-mistakes.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="6.5 致命错误盘点：重仓 / 摊平 / 抗单 / 裸卖 / 不看 IV | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="6.5 致命错误盘点：重仓 / 摊平 / 抗单 / 裸卖 / 不看 IV。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"6.5 致命错误盘点：重仓 / 摊平 / 抗单 / 裸卖 / 不看 IV","description":"6.5 致命错误盘点：重仓 / 摊平 / 抗单 / 裸卖 / 不看 IV。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/fatal-trading-mistakes.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"6.5 致命错误盘点：重仓 / 摊平 / 抗单 / 裸卖 / 不看 IV","item":"https://lianyanshe.com/courses/us-options/fatal-trading-mistakes.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="6.5 致命错误盘点：重仓 / 摊平 / 抗单 / 裸卖 / 不看 IV" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 06-05 课</span>
+  </nav>
+  <h1>6.5 致命错误盘点：重仓 / 摊平 / 抗单 / 裸卖 / 不看 IV</h1>
+  <p class="lesson-lead">期权亏钱的原因千万，但「致命」的就五个：重仓、摊平、抗单、裸卖、不看 IV。每一个都曾在模块一到六反复警告过。本篇做总盘点——把这五个致命错误、它们的成因、和对策，做成一张「避坑地图」。新手把这张图贴</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：止损与风控心法篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>期权亏钱的原因千万，但「致命」的就五个：重仓、摊平、抗单、裸卖、不看 IV。每一个都曾在模块一到六反复警告过。本篇做总盘点——把这五个致命错误、它们的成因、和对策，做成一张「避坑地图」。新手把这张图贴在显示器旁，老手定期自检。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>五大致命错误 Top 5</td><td>按致命程度排序</td></tr>
+<tr><td>图 2</td><td>错误与对策对照表</td><td>每个错误的解药</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 300" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="300" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">五大致命错误</text>
+      <circle cx="70" cy="70" r="14" fill="#b8763a"/>
+      <text x="70" y="75" fill="#fdfaf2" font-size="13" font-weight="700" text-anchor="middle">1</text>
+      <text x="100" y="75" fill="#2a2419" font-size="14">重仓梭哈</text>
+    
+      <circle cx="70" cy="110" r="14" fill="#b8763a"/>
+      <text x="70" y="115" fill="#fdfaf2" font-size="13" font-weight="700" text-anchor="middle">2</text>
+      <text x="100" y="115" fill="#2a2419" font-size="14">亏损摊平</text>
+    
+      <circle cx="70" cy="150" r="14" fill="#b8763a"/>
+      <text x="70" y="155" fill="#fdfaf2" font-size="13" font-weight="700" text-anchor="middle">3</text>
+      <text x="100" y="155" fill="#2a2419" font-size="14">死扛不止损</text>
+    
+      <circle cx="70" cy="190" r="14" fill="#b8763a"/>
+      <text x="70" y="195" fill="#fdfaf2" font-size="13" font-weight="700" text-anchor="middle">4</text>
+      <text x="100" y="195" fill="#2a2419" font-size="14">裸卖无限风险</text>
+    
+      <circle cx="70" cy="230" r="14" fill="#b8763a"/>
+      <text x="70" y="235" fill="#fdfaf2" font-size="13" font-weight="700" text-anchor="middle">5</text>
+      <text x="100" y="235" fill="#2a2419" font-size="14">无视 IV / 财报</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">按致命程度排序</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 300" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="300" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">五大致命错误</text>
+      <circle cx="70" cy="70" r="14" fill="#b8763a"/>
+      <text x="70" y="75" fill="#fdfaf2" font-size="13" font-weight="700" text-anchor="middle">1</text>
+      <text x="100" y="75" fill="#2a2419" font-size="14">重仓梭哈</text>
+    
+      <circle cx="70" cy="110" r="14" fill="#b8763a"/>
+      <text x="70" y="115" fill="#fdfaf2" font-size="13" font-weight="700" text-anchor="middle">2</text>
+      <text x="100" y="115" fill="#2a2419" font-size="14">亏损摊平</text>
+    
+      <circle cx="70" cy="150" r="14" fill="#b8763a"/>
+      <text x="70" y="155" fill="#fdfaf2" font-size="13" font-weight="700" text-anchor="middle">3</text>
+      <text x="100" y="155" fill="#2a2419" font-size="14">死扛不止损</text>
+    
+      <circle cx="70" cy="190" r="14" fill="#b8763a"/>
+      <text x="70" y="195" fill="#fdfaf2" font-size="13" font-weight="700" text-anchor="middle">4</text>
+      <text x="100" y="195" fill="#2a2419" font-size="14">裸卖无限风险</text>
+    
+      <circle cx="70" cy="230" r="14" fill="#b8763a"/>
+      <text x="70" y="235" fill="#fdfaf2" font-size="13" font-weight="700" text-anchor="middle">5</text>
+      <text x="100" y="235" fill="#2a2419" font-size="14">无视 IV / 财报</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">每个错误的解药</figcaption>
+</figure>
+<hr>
+<h2>正文：五大致命错误</h2>
+<h3>致命错误 ①：重仓（最致命）</h3>
+<h4>表现</h4>
+<ul>
+<li>单笔仓位 &gt; 账户 5%</li>
+<li>总仓位 &gt; 50%</li>
+<li>「这次不一样，重仓一把」</li>
+</ul>
+<h4>为什么致命</h4>
+<ul>
+<li>一次错误就重伤</li>
+<li>连亏几次爆仓（数学必然，详见 5.1）</li>
+<li>心态崩溃，决策失控</li>
+</ul>
+<h4>成因</h4>
+<ul>
+<li>贪婪（想赚快钱）</li>
+<li>侥幸（「我看得很准」）</li>
+<li>不懂仓位管理</li>
+</ul>
+<h4>对策</h4>
+<ul>
+<li>严格执行 1–2% 法则（详见 5.2）</li>
+<li>总仓位 ≤ 30%（详见 5.3）</li>
+<li>用仓位管理表（详见 5.7）</li>
+<li>「永远不例外」</li>
+</ul>
+<hr>
+<h3>致命错误 ②：摊平（期权特有灾难）</h3>
+<h4>表现</h4>
+<ul>
+<li>亏损后加仓「拉低成本」</li>
+<li>「越跌越买」</li>
+</ul>
+<h4>为什么致命</h4>
+<ul>
+<li>期权有时间价值，越摊时间损耗越大</li>
+<li>方向可能本来就错，摊平 = 错上加错</li>
+<li>风险翻倍，加速亏损</li>
+</ul>
+<h4>成因</h4>
+<ul>
+<li>股票思维套用到期权</li>
+<li>不甘心认亏</li>
+<li>沉没成本谬误</li>
+</ul>
+<h4>对策</h4>
+<ul>
+<li><strong>铁律：亏损头寸绝不加仓</strong>（详见 5.6）</li>
+<li>亏损时止损或持有，不加码</li>
+<li>只有盈利才顺势加仓（金字塔）</li>
+<li>接受「期权不能摊平」</li>
+</ul>
+<hr>
+<h3>致命错误 ③：抗单（不止损）</h3>
+<h4>表现</h4>
+<ul>
+<li>到了止损位不止损</li>
+<li>「再等等会回来」</li>
+<li>持有到期归零</li>
+</ul>
+<h4>为什么致命</h4>
+<ul>
+<li>时间价值必然归零（数学必然，详见 6.4）</li>
+<li>越等归零概率越高</li>
+<li>小亏拖成大亏</li>
+</ul>
+<h4>成因</h4>
+<ul>
+<li>损失厌恶</li>
+<li>侥幸心理</li>
+<li>股票硬扛思维</li>
+</ul>
+<h4>对策</h4>
+<ul>
+<li>进场前设止损位（详见 6.2）</li>
+<li>用自动止损单</li>
+<li>到了就执行，不犹豫</li>
+<li>接受「止损是成本」</li>
+</ul>
+<hr>
+<h3>致命错误 ④：裸卖（无限风险）</h3>
+<h4>表现</h4>
+<ul>
+<li>裸卖 Call（无限风险）</li>
+<li>裸卖 Put（巨大风险）</li>
+<li>不做保护腿</li>
+</ul>
+<h4>为什么致命</h4>
+<ul>
+<li>一次黑天鹅亏光几个月积累</li>
+<li>Gamma 让亏损加速（详见 3.2）</li>
+<li>可能被强平</li>
+</ul>
+<h4>成因</h4>
+<ul>
+<li>贪图权利金</li>
+<li>「卖方躺赚」的错觉</li>
+<li>不懂风险封顶</li>
+</ul>
+<h4>对策</h4>
+<ul>
+<li><strong>铁律：永远不裸卖</strong>（详见 6.3）</li>
+<li>做封顶价差（Credit Spread/Iron Condor）</li>
+<li>CSP 要有接货逻辑 + 充足现金</li>
+<li>卖方必设止损</li>
+</ul>
+<hr>
+<h3>致命错误 ⑤：不看 IV</h3>
+<h4>表现</h4>
+<ul>
+<li>不看 IV Rank 就买期权</li>
+<li>高 IV 时做买方</li>
+<li>财报前买期权</li>
+</ul>
+<h4>为什么致命</h4>
+<ul>
+<li>高 IV = 期权贵 = IV 回落必亏（Vega 损失）</li>
+<li>财报前 IV 极高，IV Crush 必杀（详见 7.1）</li>
+<li>方向对了还亏钱</li>
+</ul>
+<h4>成因</h4>
+<ul>
+<li>不知道 IV 的重要性</li>
+<li>只看权利金绝对值</li>
+<li>忽视波动率维度</li>
+</ul>
+<h4>对策</h4>
+<ul>
+<li><strong>下单前必看 IV Rank</strong>（详见 2.3）</li>
+<li>IV Rank &gt; 50 偏卖方，&lt; 30 偏买方</li>
+<li>财报前不买（详见模块七）</li>
+<li>理解 Vega 风险（详见 3.4）</li>
+</ul>
+<hr>
+<h2>五大错误对照表</h2>
+<div class="lesson-table-wrap"><table><thead><tr><th>错误</th><th>致命程度</th><th>核心对策</th><th>详见</th></tr></thead><tbody>
+<tr><td>重仓</td><td>⛔⭐⭐⭐⭐⭐</td><td>1–2% 法则</td><td>模块五</td></tr>
+<tr><td>摊平</td><td>⛔⭐⭐⭐⭐</td><td>亏损不加仓</td><td>5.6</td></tr>
+<tr><td>抗单</td><td>⛔⭐⭐⭐⭐</td><td>自动止损</td><td>6.2</td></tr>
+<tr><td>裸卖</td><td>⛔⭐⭐⭐⭐</td><td>做封顶价差</td><td>6.3</td></tr>
+<tr><td>不看 IV</td><td>⛔⭐⭐⭐</td><td>看 IV Rank</td><td>2.3, 模块七</td></tr>
+</tbody></table></div>
+<hr>
+<h2>其他常见错误（次要但要注意）</h2>
+<p>除了五大致命错误，还有一些常见错误：</p>
+<h4>错误 ⑥：流动性差还做</h4>
+<ul>
+<li>冷门票价差宽，进出成本高</li>
+<li>对策：只做流动性好的票（详见 1.2、7.5）</li>
+</ul>
+<h4>错误 ⑦：用市价单</h4>
+<ul>
+<li>被价差剪羊毛</li>
+<li>对策：永远用限价单</li>
+</ul>
+<h4>错误 ⑧：持有买方过财报</h4>
+<ul>
+<li>IV Crush + 跳空双杀</li>
+<li>对策：T-1 平仓（详见 7.4）</li>
+</ul>
+<h4>错误 ⑨：报复性交易</h4>
+<ul>
+<li>亏了想一把回本</li>
+<li>对策：亏损后冷静 24 小时</li>
+</ul>
+<h4>错误 ⑩：不记录不复盘</h4>
+<ul>
+<li>重复犯错</li>
+<li>对策：写交易日志（详见 9.2）</li>
+</ul>
+<hr>
+<h2>错误的心理根源</h2>
+<p>所有致命错误，根源都是几个心理偏差：</p>
+<h4>偏差 ①：贪婪</h4>
+<p>想赚快钱 → 重仓、裸卖</p>
+<h4>偏差 ②：恐惧</h4>
+<p>怕亏 → 不止损、摊平</p>
+<h4>偏差 ③：侥幸</h4>
+<p>「万一呢」→ 抗单、重仓</p>
+<h4>偏差 ④：自我欺骗</h4>
+<p>「这次不一样」→ 破规则</p>
+<h4>偏差 ⑤：懒惰</h4>
+<p>不学习、不复盘 → 不看 IV、不设止损</p>
+<p><strong>克服心理偏差的方法</strong>：建立交易系统（详见模块九），用规则代替情绪。</p>
+<hr>
+<h2>自检清单：你犯过几个？</h2>
+<p>诚实回答（匿名，只有你自己知道）：</p>
+<ul>
+<li>☐ 我曾经单笔仓位超过 5%？</li>
+<li>☐ 我曾经在亏损时加仓摊平？</li>
+<li>☐ 我曾经到了止损位没执行？</li>
+<li>☐ 我曾经裸卖 Call/Put？</li>
+<li>☐ 我曾经不看 IV 就买期权？</li>
+<li>☐ 我曾经持有买方过财报？</li>
+<li>☐ 我曾经用市价单下期权？</li>
+<li>☐ 我曾经报复性交易？</li>
+<li>☐ 我曾经不写交易日志？</li>
+</ul>
+<p><strong>勾选越多，越需要回到模块五、六补课。</strong></p>
+<hr>
+<h2>从错误中学习的正确姿势</h2>
+<p>犯错不可怕，可怕的是重复犯错。正确的学习姿势：</p>
+<h4>步骤 ①：承认错误</h4>
+<p>不找借口（「市场不公平」「运气差」），承认是自己决策错了。</p>
+<h4>步骤 ②：分析原因</h4>
+<p>是哪个致命错误？心理偏差是什么？</p>
+<h4>步骤 ③：制定对策</h4>
+<p>下次怎么避免？写进交易规则。</p>
+<h4>步骤 ④：执行对策</h4>
+<p>用规则约束自己，防止重复犯错。</p>
+<h4>步骤 ⑤：定期复盘</h4>
+<p>每周/每月复盘，检查是否改进。</p>
+<p><strong>成熟的交易者不是不犯错，而是不重复犯错。</strong></p>
+<hr>
+<h2>模块六总结：风控的核心</h2>
+<p>模块六（止损与风控）的核心：</p>
+<blockquote class="lesson-pull-quote"><strong>期权交易，先学会不亏钱，再学赚钱。</strong></blockquote>
+<p>具体三条：</p>
+<ol>
+<li><strong>理解期权的特殊性</strong>（不能硬扛，6.1）</li>
+<li><strong>建立止损系统</strong>（四种方法，6.2）</li>
+<li><strong>远离致命错误</strong>（五大错误，6.5）</li>
+</ol>
+<p><strong>风控不是限制你赚钱，是确保你活着赚钱。</strong></p>
+<hr>
+<h3>老李案例</h3>
+<p>老李犯过所有五大错误，每个都付出代价：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>错误</th><th>老李的代价</th><th>学到的</th></tr></thead><tbody>
+<tr><td>重仓</td><td>一次亏 30%</td><td>1–2% 法则</td></tr>
+<tr><td>摊平</td><td>多亏 1000</td><td>亏损不加仓</td></tr>
+<tr><td>抗单</td><td>扛到归零亏 500</td><td>自动止损</td></tr>
+<tr><td>裸卖</td><td>一次暴涨亏 7000</td><td>永不裸卖</td></tr>
+<tr><td>不看 IV</td><td>财报前买被 Crush</td><td>看 IV Rank</td></tr>
+</tbody></table></div>
+<p><strong>老李的总结</strong>：「这五个错误我全犯过，每个都交了学费。学费加起来够买一辆车。但现在我把它们写进规则，贴在显示器旁，每次下单前看一遍。犯错不可怕，重复犯错才可怕。」</p>
+<p><strong>老李的显示器便签</strong>：</p>
+<blockquote class="lesson-pull-quote">1. 仓位 ≤ 2% 2. 亏损不加仓 3. 到止损位必执行 4. 永不裸卖 5. 下单前看 IV Rank</blockquote>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ 五大致命错误分别是什么？</li>
+<li>☐ 每个错误的对策是什么？</li>
+<li>☐ 错误的心理根源有哪些？</li>
+<li>☐ 从错误中学习的正确姿势？</li>
+<li>☐ 你自己犯过哪几个？（诚实自检）</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>模块六首页：<a href="options-stop-loss-quirks.html" class="content-next-link" data-go="advanced:06-01">6.1 期权止损的特殊性</a></li>
+<li>下一篇模块：<a href="personal-trading-system.html" class="content-next-link" data-go="advanced:09-01">9.1 建立个人交易系统</a></li>
+<li>全系列风控相关：<a href="position-size-is-the-killer.html" class="content-next-link" data-go="advanced:05-01">模块五 仓位管理</a>、<a href="iv-crush-explained.html" class="content-next-link" data-go="advanced:07-01">模块七 财报季</a>、<a href="what-is-rolling.html" class="content-next-link" data-go="advanced:08-01">模块八 展期自救</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="cost-of-no-stop-loss.html">← 6.4 不止损的代价：虚值归零的数学必然</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="iv-crush-explained.html">7.1 IV Crush：财报后波动率崩塌，为什么方向对了还亏钱 →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/implied-volatility.html">隐含波动率 IV 是什么？为什么会影响期权价格？</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/advanced/06-05">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script>window.__CF$cv$params={r:'a646f409bf6ba0bf',t:'MTc5NjM0Njg1NQ==',u:'01a23e9dc24977b6964d5987ed605991',ut:'WTrqmJPmCRFF4hGFnPVP4VmTehu7WjiZzzBJR96SnF0-1796346856-1.2.1.1-5zAPYfAclqF2rY_ecSvLR1cg6Ztc6vd4sKnmyKU708X6EZo8WuzrHc0R2i_jsVHO_tYogwkLv2dKsvl8Ry7jvVQu1rk4hX68m60kTrp.hpY',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f409bf6ba0bf',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

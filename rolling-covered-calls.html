@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8.4 卖方展期 ②：Covered Call Roll 与价差展期 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="8.4 卖方展期 ②：Covered Call Roll 与价差展期。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/rolling-covered-calls.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="8.4 卖方展期 ②：Covered Call Roll 与价差展期 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="8.4 卖方展期 ②：Covered Call Roll 与价差展期。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/rolling-covered-calls.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="8.4 卖方展期 ②：Covered Call Roll 与价差展期 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="8.4 卖方展期 ②：Covered Call Roll 与价差展期。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"8.4 卖方展期 ②：Covered Call Roll 与价差展期","description":"8.4 卖方展期 ②：Covered Call Roll 与价差展期。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/rolling-covered-calls.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"8.4 卖方展期 ②：Covered Call Roll 与价差展期","item":"https://lianyanshe.com/courses/us-options/rolling-covered-calls.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="8.4 卖方展期 ②：Covered Call Roll 与价差展期" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 08-04 课</span>
+  </nav>
+  <h1>8.4 卖方展期 ②：Covered Call Roll 与价差展期</h1>
+  <p class="lesson-lead">Covered Call Roll 是「持续增收」的工具——股价没到行权价就 Roll 到下个月继续收租；快到行权价就 Roll up 抬高卖出价。价差展期则是「延长管理」的工具。这两类 Roll 不</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：展期与自救技巧篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>Covered Call Roll 是「持续增收」的工具——股价没到行权价就 Roll 到下个月继续收租；快到行权价就 Roll up 抬高卖出价。价差展期则是「延长管理」的工具。这两类 Roll 不是自救，是正常策略管理的一部分，用好能显著提升卖方的年化收益。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>Covered Call Roll 示意</td><td>持续收租的循环</td></tr>
+<tr><td>图 2</td><td>价差展期示意</td><td>延长管理</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 260" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="260" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Roll 操作示意</text>
+      <rect x="60" y="90" width="200" height="80" rx="10" fill="#f5efe1" stroke="#b85959"/>
+      <text x="160" y="125" fill="#2a2419" font-size="13" font-weight="700" text-anchor="middle">平仓当前合约</text>
+      <text x="160" y="148" fill="#786747" font-size="11" text-anchor="middle">Close</text>
+      <path d="M270,130 L340,130" stroke="#b8763a" stroke-width="2.5"/>
+      <polygon points="340,130 328,124 328,136" fill="#b8763a"/>
+      <rect x="350" y="90" width="200" height="80" rx="10" fill="#f5efe1" stroke="#5a8c5a"/>
+      <text x="450" y="125" fill="#2a2419" font-size="13" font-weight="700" text-anchor="middle">开更远/更优合约</text>
+      <text x="450" y="148" fill="#786747" font-size="11" text-anchor="middle">Open (Roll)</text>
+      <text x="600" y="135" fill="#5e4f37" font-size="12">换月管理</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">持续收租的循环</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 260" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="260" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Covered Call / 价差展期</text>
+      <rect x="60" y="90" width="200" height="80" rx="10" fill="#f5efe1" stroke="#b85959"/>
+      <text x="160" y="125" fill="#2a2419" font-size="13" font-weight="700" text-anchor="middle">平仓当前合约</text>
+      <text x="160" y="148" fill="#786747" font-size="11" text-anchor="middle">Close</text>
+      <path d="M270,130 L340,130" stroke="#b8763a" stroke-width="2.5"/>
+      <polygon points="340,130 328,124 328,136" fill="#b8763a"/>
+      <rect x="350" y="90" width="200" height="80" rx="10" fill="#f5efe1" stroke="#5a8c5a"/>
+      <text x="450" y="125" fill="#2a2419" font-size="13" font-weight="700" text-anchor="middle">开更远/更优合约</text>
+      <text x="450" y="148" fill="#786747" font-size="11" text-anchor="middle">Open (Roll)</text>
+      <text x="600" y="135" fill="#5e4f37" font-size="12">换月管理</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">延长管理</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、Covered Call Roll 的两种情境</h3>
+<h4>情境 ①：股价没到行权价（Roll 持续收租）</h4>
+<p>你卖了 Covered Call，到期前股价没涨到行权价，Call 即将作废。你想继续收租。</p>
+<p><strong>操作</strong>：</p>
+<ul>
+<li>平掉即将作废的 Call（Buy to Close，成本很低）</li>
+<li>卖一张下个月到期的新 Call（Sell to Open，收新权利金）</li>
+<li>通常<strong>净收入</strong>（新 Call 权利金 &gt; 平旧 Call 成本）</li>
+</ul>
+<p><strong>效果</strong>：持续每月收租，年化收益提升。</p>
+<h4>情境 ②：股价接近/超过行权价（Roll up 避免卖飞）</h4>
+<p>股价涨到接近行权价，你不想被卖飞，想抬高卖出价。</p>
+<p><strong>操作</strong>：</p>
+<ul>
+<li>平掉当前 Call（Buy to Close，成本较高因为变实值）</li>
+<li>卖一张更高行权价 + 更远到期的 Call（Sell to Open）</li>
+<li>可能<strong>净支出</strong>（更高行权价权利金少，但要补平旧 Call 的钱）</li>
+</ul>
+<p><strong>效果</strong>：抬高卖出价 + 延长时间，避免立即卖飞。</p>
+<h3>二、Covered Call Roll 的详细操作（情境①）</h3>
+<p>这是最常见的 Roll，详细讲：</p>
+<h4>时机</h4>
+<ul>
+<li>到期前 1–2 周</li>
+<li>Call 权利金跌到原来的 80% 已实现（如原收 1.0，现在 0.2）</li>
+</ul>
+<h4>操作</h4>
+<ul>
+<li>Buy to Close 旧 Call（花 0.2 买回）</li>
+<li>Sell to Open 新 Call（同行权价或略高，下月到期，收 1.0）</li>
+<li><strong>净收入 0.8</strong></li>
+</ul>
+<h4>重复</h4>
+<p>每月重复，持续收租。这就是 Covered Call 的「现金流机器」模式。</p>
+<h4>注意事项</h4>
+<ul>
+<li>新 Call 行权价仍要在「愿意卖出」的位置</li>
+<li>如果股价涨了很多，新 Call 行权价要调高（避免被卖飞）</li>
+<li>累计收租要记账，评估年化收益</li>
+</ul>
+<h3>三、Covered Call Roll Up（情境②）</h3>
+<h4>时机</h4>
+<ul>
+<li>股价涨到接近行权价</li>
+<li>你认为还会涨，不想在当前行权价卖出</li>
+</ul>
+<h4>操作</h4>
+<ul>
+<li>Buy to Close 当前 Call（如行权价 100，花 3 买回）</li>
+<li>Sell to Open 更高行权价 Call（如行权价 110，下月，收 1）</li>
+<li><strong>净支出 2</strong>（补钱抬高卖出价）</li>
+</ul>
+<h4>效果</h4>
+<ul>
+<li>卖出价从 100 抬到 110</li>
+<li>多花了 2，但保留了上涨空间</li>
+</ul>
+<h4>风险</h4>
+<ul>
+<li>如果股价回调，Roll up 的成本（2）可能浪费</li>
+<li>而且新 Call 可能再次面临 Roll 决策</li>
+</ul>
+<p><strong>判断</strong>：只有强烈看好继续涨，才 Roll up。否则接受被卖飞。</p>
+<h3>四、Covered Call Roll 的决策</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>情境</th><th>操作</th><th>理由</th></tr></thead><tbody>
+<tr><td>股价远低于行权价，Call 快作废</td><td>Roll 同行权价下月</td><td>持续收租</td></tr>
+<tr><td>股价接近行权价，不想卖飞</td><td>Roll up + out</td><td>抬高卖出价</td></tr>
+<tr><td>股价接近行权价，愿意卖</td><td>不 Roll，接受被行权</td><td>按计划卖出</td></tr>
+<tr><td>股价超过行权价很多</td><td>接受被行权或 Roll up</td><td>评估继续看好程度</td></tr>
+</tbody></table></div>
+<p><strong>核心</strong>：Roll 与否，取决于你「是否愿意在当前行权价卖出」。</p>
+<h3>五、价差展期（Spread Roll）</h3>
+<p>价差策略（Bull Call Spread、Iron Condor 等）也可以 Roll，主要用于延长管理。</p>
+<h4>时机</h4>
+<ul>
+<li>价差接近到期</li>
+<li>还没达到最大盈利/亏损</li>
+<li>想继续持有或调整</li>
+</ul>
+<h4>操作</h4>
+<p>价差 Roll 比单腿复杂，涉及同时调整两腿（或多腿）：</p>
+<p><strong>Iron Condor Roll</strong>：</p>
+<ul>
+<li>平掉当前四腿</li>
+<li>开新的四腿（可能调整区间）</li>
+</ul>
+<p><strong>Bull Call Spread Roll out</strong>：</p>
+<ul>
+<li>平掉当前两腿</li>
+<li>开新的两腿（更远到期）</li>
+</ul>
+<h4>注意事项</h4>
+<ul>
+<li>价差 Roll 涉及多腿，腿风险更高</li>
+<li>流动性要求高</li>
+<li>通常用券商的价差订单功能</li>
+</ul>
+<h3>六、贷方价差的 Roll（常见）</h3>
+<p>贷方价差（如 Bull Put Spread）Roll 的目的：</p>
+<h4>目的 ①：延长收租</h4>
+<p>权利金还没完全贬值，Roll 到下月继续赚 Theta。</p>
+<h4>目的 ②：被套调整</h4>
+<p>标的跌破卖腿，Roll down and out 降低行权价 + 延长到期。</p>
+<p>逻辑跟卖 Put 被套类似（详见 8.3），但因为有买腿保护，风险封顶。</p>
+<h3>七、Roll 的「再投资」思维</h3>
+<p>成熟的卖方把 Roll 当成「再投资」：</p>
+<ul>
+<li>平掉快到期的头寸 = 收回本金 + 利润</li>
+<li>开新头寸 = 再投资到新的机会</li>
+<li>持续循环 = 复利增长</li>
+</ul>
+<p><strong>年化收益估算</strong>：</p>
+<ul>
+<li>每月收 1% 权利金 → 年化 12%（不考虑复利）</li>
+<li>加复利 → 12–15%</li>
+<li>这是卖方策略的「基础收益率」</li>
+</ul>
+<h3>八、Covered Call Roll 的陷阱</h3>
+<h4>陷阱 ①：Roll up 成本累积</h4>
+<p>每次 Roll up 都补钱，累积成本可能侵蚀所有权利金收入。</p>
+<h4>陷阱 ②：被卖飞后追涨</h4>
+<p>被行权卖出股票后，股价继续涨，你 Roll 也没用（股票已经没了）。</p>
+<h4>陷阱 ③：忽视下行风险</h4>
+<p>只顾着 Roll Call 收租，忘了持股本身在跌。Covered Call 不消除下行风险。</p>
+<h4>陷阱 ④：过度 Roll</h4>
+<p>每月 Roll 太频繁，手续费和精力成本高。</p>
+<hr>
+<h3>老李案例</h3>
+<p>老李的 Covered Call Roll 循环：</p>
+<p><strong>持股</strong>：100 股 KO（可口可乐，成本 60）</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>月份</th><th>操作</th><th>权利金</th></tr></thead><tbody>
+<tr><td>1</td><td>卖 65C（30 天）</td><td>+0.80</td></tr>
+<tr><td>1 月底</td><td>KO 62，Call 快作废，Roll</td><td></td></tr>
+<tr><td>2</td><td>平旧 Call（-0.10）+ 卖新 65C（+0.80）</td><td>净 +0.70</td></tr>
+<tr><td>2 月底</td><td>KO 63，Roll</td><td></td></tr>
+<tr><td>3</td><td>平旧（-0.10）+ 卖新 65C（+0.80）</td><td>净 +0.70</td></tr>
+<tr><td>...</td><td>持续循环</td><td></td></tr>
+</tbody></table></div>
+<p><strong>年度累计</strong>：每月约 0.70，12 个月约 8.40/股 = 840 美元</p>
+<ul>
+<li>持股成本 6000，年化收租 <strong>14%</strong></li>
+</ul>
+<p><strong>老李的复盘</strong>：「Covered Call Roll 让我的持股从『死资产』变成『现金流机器』。关键是股价稳定（KO 是低波动蓝筹），每月稳定收租。如果是高波动股，Roll 会更复杂。」</p>
+<p><strong>老李也踩过坑</strong>：某次 <a href="https://lianyanshe.com/stockanalysis/?ticker=TSLA">TSLA</a> 暴涨，他的 Call 接近行权价，Roll up 补了很多钱，最终股票还是被卖飞，错过了后续大涨。<strong>「Roll up 不是万能的，如果真的看好，不如不卖 Covered Call。」</strong></p>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>Roll up 成本累积</strong>：补钱侵蚀收益。正确做法：评估 Roll up 是否值得。</li>
+<li><strong>被卖飞后追涨</strong>：股票没了 Roll 也没用。正确做法：看好就别卖 Covered Call。</li>
+<li><strong>忽视持股下行</strong>：只顾收租忘了股票在跌。正确做法：关注总收益（持股 + 权利金）。</li>
+<li><strong>过度 Roll</strong>：手续费和精力高。正确做法：合理频率（每月一次）。</li>
+<li><strong>价差 Roll 腿风险</strong>：多腿不同步。正确做法：用价差订单功能。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ Covered Call Roll 的两种情境分别是什么？</li>
+<li>☐ 怎么用 Covered Call Roll 持续收租？</li>
+<li>☐ Roll up 什么时候用？有什么风险？</li>
+<li>☐ 价差展期的目的是什么？</li>
+<li>☐ Covered Call Roll 的陷阱有哪些？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="rolling-short-puts.html" class="content-next-link" data-go="advanced:08-03">8.3 卖方展期①：被套的 Put</a></li>
+<li>下一篇：<a href="roll-cost-traps.html" class="content-next-link" data-go="advanced:08-05">8.5 展期成本递增陷阱</a></li>
+<li>相关：<a href="covered-call-strategy.html" class="content-next-link" data-go="advanced:04-03">4.3 Covered Call</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="rolling-short-puts.html">← 8.3 卖方展期 ①：被套的 Put，Roll down &amp; out 还是接盘</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="roll-cost-traps.html">8.5 展期的成本递增陷阱：越 Roll 越深，何时该停 →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/covered-call.html">备兑开仓 Covered Call 是什么？</a></li>
+<li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/advanced/08-04">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script>window.__CF$cv$params={r:'a646f5a46f1acba3',t:'MTc5NjM0NjkyMQ==',u:'01a23e9ec300742a95dcce6987900079',ut:'8OQ08fGa7OgvMB.NmXxPI5drKH3spbG3fmkRfuWki84-1796346921-1.2.1.1-MX1gPWW5pU0BNDaADCrf6k4PvyxUdORBSpzRmIHCrlEf.C.UQReuw7f_.JvzBD2le7HO7LZ9YisT_drieGR9K1AxcmDgLx6pQ77AcVOCau8',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f5a46f1acba3',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7.1 IV Crush：财报后波动率崩塌，为什么方向对了还亏钱 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="7.1 IV Crush：财报后波动率崩塌，为什么方向对了还亏钱。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/iv-crush-explained.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="7.1 IV Crush：财报后波动率崩塌，为什么方向对了还亏钱 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="7.1 IV Crush：财报后波动率崩塌，为什么方向对了还亏钱。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/iv-crush-explained.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="7.1 IV Crush：财报后波动率崩塌，为什么方向对了还亏钱 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="7.1 IV Crush：财报后波动率崩塌，为什么方向对了还亏钱。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"7.1 IV Crush：财报后波动率崩塌，为什么方向对了还亏钱","description":"7.1 IV Crush：财报后波动率崩塌，为什么方向对了还亏钱。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/iv-crush-explained.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"7.1 IV Crush：财报后波动率崩塌，为什么方向对了还亏钱","item":"https://lianyanshe.com/courses/us-options/iv-crush-explained.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="7.1 IV Crush：财报后波动率崩塌，为什么方向对了还亏钱" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 07-01 课</span>
+  </nav>
+  <h1>7.1 IV Crush：财报后波动率崩塌，为什么方向对了还亏钱</h1>
+  <p class="lesson-lead">IV Crush = 财报后不确定性消除，隐含波动率必然崩塌，期权被瞬间「抽走空气」跌价。它是财报季买方最大的坟墓——你赌对了方向和波动，却输给了 IV 的回归。理解 IV Crush，是财报季生存的</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：财报季交易生存指南篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>IV Crush = 财报后不确定性消除，隐含波动率必然崩塌，期权被瞬间「抽走空气」跌价。它是财报季买方最大的坟墓——你赌对了方向和波动，却输给了 IV 的回归。理解 IV Crush，是财报季生存的第一课，也是最重要的一课。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>财报前后 IV 走势</td><td>财报前 IV 攀升，财报后断崖</td></tr>
+<tr><td>图 2</td><td>IV Crush 盈亏拆解</td><td>方向赚 vs Vega 亏</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 300" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="300" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">财报前后 IV 走势</text>
+      <path d="M48.0,207.0 L56.1,205.1 L64.2,203.2 L72.3,201.3 L80.4,199.4 L88.5,197.5 L96.6,195.6 L104.7,193.8 L112.8,191.9 L120.9,190.0 L129.0,188.1 L137.1,186.2 L145.2,184.3 L153.3,182.4 L161.4,180.5 L169.5,178.6 L177.6,176.7 L185.7,174.8 L193.8,172.9 L201.9,171.0 L210.0,169.1 L218.1,167.3 L226.2,165.4 L234.3,163.5 L242.4,161.6 L250.5,159.7 L258.6,157.8 L266.7,155.9 L274.8,154.0 L282.9,152.1 L291.0,150.2 L299.1,148.3 L307.2,146.4 L315.3,144.5 L323.4,142.6 L331.5,140.8 L339.6,138.9 L347.7,137.0 L355.8,135.1 L363.9,133.2 L372.0,131.3 L380.1,129.4 L388.2,127.5 L396.3,125.6 L404.4,123.7 L412.5,121.8 L420.6,119.9 L428.7,118.0 L436.8,116.1 L444.9,114.3 L453.0,112.4 L461.1,110.5 L469.2,108.6 L477.3,106.7 L485.4,104.8 L493.5,102.9 L501.6,101.0 L509.7,101.0 L517.8,104.2 L525.9,112.1 L534.0,120.1 L542.1,128.0 L550.2,136.0 L558.3,143.9 L566.4,151.9 L574.5,159.8 L582.6,167.8 L590.7,175.7 L598.8,183.7 L606.9,224.1 L615.0,214.7 L623.1,212.8 L631.2,220.2 L639.3,230.1 L647.4,233.3 L655.5,227.0 L663.6,216.9 L671.7,212.3 L679.8,217.5 L687.9,227.6 L696.0,233.4 " fill="none" stroke="#b8763a" stroke-width="2.6"/>
+      <line x1="514.56" y1="48" x2="514.56" y2="260" stroke="#b85959" stroke-dasharray="4,3"/>
+      <text x="514.56" y="62" fill="#b85959" font-size="11" text-anchor="middle">财报</text>
+      <text x="360" y="288" fill="#786747" font-size="10" text-anchor="middle">IV 爬升 → 财报后 Crush</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">财报前 IV 攀升，财报后断崖</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 280" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="280" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">IV Crush 盈亏拆解</text>
+      <rect x="40" y="52" width="300" height="200" rx="10" fill="#f5efe1" stroke="#5a8c5a" stroke-width="1.5"/>
+      <rect x="380" y="52" width="300" height="200" rx="10" fill="#f5efe1" stroke="#b85959" stroke-width="1.5"/>
+      <text x="190" y="82" fill="#5a8c5a" font-size="14" font-weight="700" text-anchor="middle">方向对了</text>
+      <text x="530" y="82" fill="#b85959" font-size="14" font-weight="700" text-anchor="middle">仍可能亏</text>
+      <text x="60" y="120" fill="#5e4f37" font-size="13">• 标的涨/跌如预期</text><text x="60" y="148" fill="#5e4f37" font-size="13">• 内在价值增加</text><text x="390" y="120" fill="#5e4f37" font-size="13">• IV 崩塌抹掉权利金</text><text x="390" y="148" fill="#5e4f37" font-size="13">• Theta 加速</text><text x="390" y="176" fill="#5e4f37" font-size="13">• 净结果仍可能为负</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">方向赚 vs Vega 亏</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、财报季最经典的悲剧</h3>
+<p>「我看好 <a href="https://lianyanshe.com/stockanalysis/?ticker=NVDA">NVDA</a> 财报，买了 Call，结果财报大超预期，股票涨了 8%，但我的 Call 居然亏了 30%。」——这是财报季散户最常发的哀嚎。</p>
+<p>方向对了，涨幅也有了，为什么还亏？答案就是 <strong>IV Crush（隐含波动率挤压）</strong>。</p>
+<p>这是财报季期权交易的「头号杀手」，理解它是模块七所有内容的基石。</p>
+<h3>二、什么是 IV Crush</h3>
+<p><strong>IV Crush = 重大事件（如财报）公布后，不确定性消除，隐含波动率（IV）迅速崩塌的现象。</strong></p>
+<h4>机制</h4>
+<p>财报前：</p>
+<ul>
+<li>市场不知道财报好坏，预期波动大</li>
+<li>期权买方（投机 + 对冲）涌入，推高需求</li>
+<li><strong>IV 被推到极高</strong>（如从平时的 30% 飙到 80%）</li>
+<li>期权被「溢价」定价</li>
+</ul>
+<p>财报后：</p>
+<ul>
+<li>结果出来了，不确定性消除</li>
+<li>市场不再需要「赌波动」</li>
+<li><strong>IV 迅速崩塌</strong>（如从 80% 砸回 35%）</li>
+<li>期权被「抽走空气」，价格暴跌</li>
+</ul>
+<p><strong>这就是 IV Crush</strong>：IV 的崩塌导致期权价格暴跌，哪怕标的股价朝你方向走。</p>
+<h3>三、IV Crush 的数学：为什么方向对了还亏</h3>
+<p>回顾 Vega（3.4）：<strong>IV 每变动 1%，期权价格变动 Vega 美元。</strong></p>
+<p>财报前，一张 NVDA Call：</p>
+<ul>
+<li>权利金 8 美元（含大量「高 IV 溢价」）</li>
+<li>Vega = 0.15</li>
+<li>IV = 80%</li>
+</ul>
+<p>财报后，假设：</p>
+<ul>
+<li>股价涨 8%（方向对）→ Call 内在价值增加（Delta 收益）</li>
+<li>但 IV 从 80% 砸到 35%（降 45%）→ Vega 损失 = 0.15 × 45 = <strong>6.75 美元</strong></li>
+</ul>
+<p><strong>结果</strong>：方向赚了 3 美元（Delta + Gamma），但 Vega 亏了 6.75 美元，净亏 3.75 美元（权利金从 8 跌到 4.25）。</p>
+<p><strong>这就是「方向对了还亏钱」的数学本质。</strong> 你买的不是方向，是高 IV 的泡沫，泡沫破了你就亏。</p>
+<h3>四、IV Crush 的残酷特征</h3>
+<h4>特征 ①：必然发生</h4>
+<p>只要财报结果出来，不确定性消除，IV 必然崩塌。<strong>这不是概率事件，是确定事件。</strong> 问题只是崩多少（通常 30–50%）。</p>
+<h4>特征 ②：幅度巨大</h4>
+<p>财报后 IV 单日可能跌 30–50%，对应 Vega 损失可能吃掉权利金的 50%+。</p>
+<h4>特征 ③：对买方极不友好</h4>
+<p>买方是正 Vega（IV 升赚），IV Crush 是 IV 暴跌，所以<strong>买方在财报后必然吃 Vega 损失</strong>。</p>
+<h4>特征 ④：对卖方有利</h4>
+<p>卖方是负 Vega（IV 降赚），IV Crush 让卖方赚 Vega。<strong>但卖方承担方向风险</strong>——如果标的大幅突破，方向亏损可能盖过 Vega 收益。</p>
+<h3>五、IV Crush 的盈亏拆解图</h3>
+<p>以「财报前买 Call」为例：</p>
+<pre class="lesson-code"><code>权利金变化
+财报前 │●●●●  IV 80%，权利金 8（含泡沫）
+       │
+财报后 │  ●    IV 35%，权利金 4.25
+       │   ↓
+       │   方向赚 +3，Vega 亏 -6.75，净 -3.75
+       └──────────→</code></pre>
+<p><strong>核心洞察</strong>：财报前买方付的「高权利金」里，大部分是 IV 溢价（泡沫）。财报后泡沫破裂，即使方向对，也难逃亏损。</p>
+<h3>六、哪些情况 IV Crush 最严重</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>情况</th><th>IV Crush 程度</th></tr></thead><tbody>
+<tr><td>平时波动小的股票财报</td><td>严重（IV 平时低，财报前被推更高）</td></tr>
+<tr><td>备受关注的财报（如 FAANG）</td><td>严重</td></tr>
+<tr><td>财报前 IV 攀升幅度大</td><td>严重</td></tr>
+<tr><td>财报结果符合预期（没大波动）</td><td>严重（不确定性彻底消除）</td></tr>
+<tr><td>财报结果大幅超预期/不及预期</td><td>较轻（实际波动大，部分抵消 IV Crush）</td></tr>
+</tbody></table></div>
+<p><strong>反直觉</strong>：<strong>财报结果「平淡」时 IV Crush 最狠</strong>——因为没有大波动来弥补 Vega 损失。</p>
+<h3>七、如何在 IV Crush 中生存</h3>
+<h4>策略 ①：财报前不买（最安全）</h4>
+<p>最简单的生存方式：<strong>财报前 1 周不买期权</strong>。错过就错过，活命要紧。</p>
+<h4>策略 ②：财报前做卖方（利用 IV Crush）</h4>
+<p>IV 高时卖方占优。财报前卖期权（如 Iron Condor、Credit Spread），财报后 IV 崩塌赚 Vega。</p>
+<p><strong>风险</strong>：如果标的大幅突破，方向亏损可能盖过 Vega 收益。所以必须做封顶风险的价差，而非裸卖。</p>
+<h4>策略 ③：财报后买（IV 已 Crush）</h4>
+<p>等财报后 IV 崩塌再买期权。此时 IV 已低，Vega 风险小，纯粹赌方向。</p>
+<p><strong>风险</strong>：最佳波动可能已经发生（财报当天的大涨/大跌）。</p>
+<h4>策略 ④：用对冲型策略</h4>
+<p>如 Collar、Iron Butterfly 等，部分对冲 IV Crush 风险。</p>
+<p>详见后续 7.2–7.7。</p>
+<h3>八、IV Crush 的反面：IV Drift（IV 漂升）</h3>
+<p>财报后如果市场对后续走势高度不确定（如财报指引模糊、行业动荡），IV 可能不降反升，叫 <strong>IV Drift</strong>。这种情况对买方有利，但较少见。</p>
+<p><strong>默认假设</strong>：财报后 IV 必然 Crush，除非有特殊原因。</p>
+<hr>
+<h3>老李案例</h3>
+<p>老李的「IV Crush 启蒙课」：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody>
+<tr><td>标的</td><td>NVDA，财报前 3 天</td></tr>
+<tr><td>当时 IV</td><td>75%（平时约 40%）</td></tr>
+<tr><td>老李操作</td><td>买 1 张 ATM Call，权利金 8，花 800</td></tr>
+<tr><td>财报结果</td><td>大超预期，股价涨 10%</td></tr>
+<tr><td>老李预期</td><td>Call 应该暴赚</td></tr>
+<tr><td>财报后开盘</td><td>IV 砸到 35%，权利金只剩 5.5</td></tr>
+<tr><td>实际盈亏</td><td>5.5 × 100 − 800 = <strong>亏 250</strong></td></tr>
+</tbody></table></div>
+<p>老李崩溃：涨 10% 还亏？后来学了 IV Crush 才明白：</p>
+<ul>
+<li>方向赚（Delta + Gamma）：约 +5 美元</li>
+<li>Vega 损失（IV 降 40% × Vega 0.15）：约 -7.5 美元</li>
+<li>净：权利金从 8 → 5.5</li>
+</ul>
+<p><strong>老李的复盘</strong>：「我用 8 美元买了一张含 4 美元泡沫的期权。财报后泡沫破了，就算方向对，也填不平泡沫的窟窿。从此我财报前绝不买期权——那是用天价买希望。」</p>
+<p><strong>老李后来在财报季的策略</strong>：</p>
+<ul>
+<li>财报前 1 周降仓 / 平仓</li>
+<li>如果要做，用卖方（Iron Condor）赚 IV Crush</li>
+<li>财报后 IV 低了再考虑买方</li>
+<li>持股用 Collar 保护</li>
+</ul>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>财报前买 Call/Put</strong>：IV Crush 必杀。正确做法：财报前不买，或做卖方。</li>
+<li><strong>买 Straddle 赌波动</strong>：看似涨跌都赚，实则双倍 IV Crush。正确做法：低 IV 时才买 Straddle。</li>
+<li><strong>忽视 IV 数值</strong>：不知道 IV 多高就买。正确做法：看 IV Rank，&gt; 50 绝不买。</li>
+<li><strong>以为「方向对就赚」</strong>：忽略 Vega。正确做法：算 Vega 损失。</li>
+<li><strong>裸卖赌 IV Crush</strong>：方向风险无限。正确做法：做封顶价差。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ 什么是 IV Crush？为什么会发生？</li>
+<li>☐ 为什么财报后方向对了还亏钱？（用 Vega 解释）</li>
+<li>☐ IV Crush 对买方和卖方分别有什么影响？</li>
+<li>☐ 哪种情况 IV Crush 最严重？</li>
+<li>☐ 财报季的四种生存策略是什么？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇模块：<a href="position-management-sheet.html" class="content-next-link" data-go="advanced:05-07">5.7 仓位管理表</a></li>
+<li>下一篇：<a href="earnings-gambling-trap.html" class="content-next-link" data-go="advanced:07-02">7.2 财报前的赌博陷阱</a></li>
+<li>相关：<a href="implied-volatility-iv.html" class="content-next-link" data-go="beginner:02-03">2.3 隐含波动率 IV</a></li>
+<li>相关：<a href="vega-greek.html" class="content-next-link" data-go="beginner:03-04">3.4 Vega</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="fatal-trading-mistakes.html">← 6.5 致命错误盘点：重仓 / 摊平 / 抗单 / 裸卖 / 不看 IV</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="earnings-gambling-trap.html">7.2 财报前的「赌博陷阱」：买跨式为什么常被双向收割 →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/implied-volatility.html">隐含波动率 IV 是什么？为什么会影响期权价格？</a></li>
+<li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/advanced/07-01">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>window.__CF$cv$params={r:'a646f4b399aecb9e',t:'MTc5NjM0Njg4Mw==',u:'01a23e9e2c657127b26eccc074687943',ut:'dqgXEtpkFsv1BJRaOgB0_lzvv491xUGw8v77I1.fWfg-1796346883-1.2.1.1-JrRNraXjDjnm_Yds8Nyy15_9tA4Gk64h3wjPWeEshMaqbvffncm7cDSxtmqv9gYYFmKj65NFHX5W29UGWf7Ru4CzIXK5XroqPd_nPx9vfAk',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f4b399aecb9e',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>

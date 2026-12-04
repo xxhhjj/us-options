@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.1 期权价格的 6 大决定因素（标的价格/行权价/到期/波动率/利率/分红） | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="2.1 期权价格的 6 大决定因素（标的价格/行权价/到期/波动率/利率/分红）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/option-pricing-six-factors.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2.1 期权价格的 6 大决定因素（标的价格/行权价/到期/波动率/利率/分红） | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="2.1 期权价格的 6 大决定因素（标的价格/行权价/到期/波动率/利率/分红）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/option-pricing-six-factors.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2.1 期权价格的 6 大决定因素（标的价格/行权价/到期/波动率/利率/分红） | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="2.1 期权价格的 6 大决定因素（标的价格/行权价/到期/波动率/利率/分红）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"2.1 期权价格的 6 大决定因素（标的价格/行权价/到期/波动率/利率/分红）","description":"2.1 期权价格的 6 大决定因素（标的价格/行权价/到期/波动率/利率/分红）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/option-pricing-six-factors.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"2.1 期权价格的 6 大决定因素（标的价格/行权价/到期/波动率/利率/分红）","item":"https://lianyanshe.com/courses/us-options/option-pricing-six-factors.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="2.1 期权价格的 6 大决定因素（标的价格/行权价/到期/波动率/利率/分红）" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 02-01 课</span>
+  </nav>
+  <h1>2.1 期权价格的 6 大决定因素（标的价格/行权价/到期/波动率/利率/分红）</h1>
+  <p class="lesson-lead">期权价格由 6 个变量决定：标的价格、行权价、到期时间、波动率、无风险利率、股息。其中前 3 个是「看得到」的硬约束，波动率是「看不见」的灵魂——它一变，期权价格就可能剧烈跳动，哪怕股价没动。</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：定价原理篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>期权价格由 6 个变量决定：标的价格、行权价、到期时间、波动率、无风险利率、股息。其中前 3 个是「看得到」的硬约束，波动率是「看不见」的灵魂——它一变，期权价格就可能剧烈跳动，哪怕股价没动。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>6 大因素对 Call/Put 价格的影响方向</td><td>一张表查清正负关系</td></tr>
+<tr><td>图 2</td><td>各因素变化时权利金如何反应</td><td>直观感受敏感性</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 342" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="342" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="32" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">价格六大因素影响方向</text><rect x="24" y="58" width="224" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="136" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">因素</text><rect x="248" y="58" width="224" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="360" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">Call</text><rect x="472" y="58" width="224" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="584" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">Put</text><rect x="24" y="94" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="136" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">标的 ↑</text><rect x="248" y="94" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="360" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">价格 ↑</text><rect x="472" y="94" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="584" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">价格 ↓</text><rect x="24" y="130" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="136" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">行权价 ↑</text><rect x="248" y="130" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="360" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">更便宜</text><rect x="472" y="130" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="584" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">更贵</text><rect x="24" y="166" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="136" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">到期时间 ↑</text><rect x="248" y="166" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="360" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">更贵</text><rect x="472" y="166" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="584" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">更贵</text><rect x="24" y="202" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="136" y="226" fill="#5e4f37" font-size="12" text-anchor="middle">IV ↑</text><rect x="248" y="202" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="360" y="226" fill="#5e4f37" font-size="12" text-anchor="middle">更贵</text><rect x="472" y="202" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="584" y="226" fill="#5e4f37" font-size="12" text-anchor="middle">更贵</text><rect x="24" y="238" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="136" y="262" fill="#5e4f37" font-size="12" text-anchor="middle">利率 ↑</text><rect x="248" y="238" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="360" y="262" fill="#5e4f37" font-size="12" text-anchor="middle">略贵</text><rect x="472" y="238" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="584" y="262" fill="#5e4f37" font-size="12" text-anchor="middle">略便宜</text><rect x="24" y="274" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="136" y="298" fill="#5e4f37" font-size="12" text-anchor="middle">股息 ↑</text><rect x="248" y="274" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="360" y="298" fill="#5e4f37" font-size="12" text-anchor="middle">略便宜</text><rect x="472" y="274" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="584" y="298" fill="#5e4f37" font-size="12" text-anchor="middle">略贵</text>
+    </svg></div>
+  <figcaption class="lesson-chart-cap">一张表查清正负关系</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 220" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="220" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="50" fill="#2a2419" font-size="18" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">各因素敏感性</text>
+      <text x="360" y="100" fill="#5e4f37" font-size="13" text-anchor="middle">直观感受敏感性</text>
+      <rect x="200" y="130" width="320" height="8" rx="4" fill="#b8763a" opacity="0.5"/>
+      <text x="360" y="175" fill="#786747" font-size="12" text-anchor="middle">配合正文案例理解 · 链研社美股期权教程</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">直观感受敏感性</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、为什么必须搞懂「价格由什么决定」</h3>
+<p>买股票，你只要看一个变量：股价。涨了赚、跌了亏。</p>
+<p>但期权不一样——你会发现一个诡异现象：<strong>有时候股价没动，你的期权权利金却跌了 20%；有时候股价涨了，权利金反而跌了。</strong> 这是因为期权价格不只由股价决定，它受 6 个变量同时影响。</p>
+<p>搞懂这 6 个变量，你才能解释「为什么我的期权这样走」，才能预判「接下来它会怎么走」。这是从「凭感觉做期权」进化到「理性做期权」的分水岭。</p>
+<h3>二、6 大因素全景表</h3>
+<p>先上一张总表，看清每个因素对 Call 和 Put 的影响方向：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>因素</th><th>该因素上升时</th><th>Call 价格</th><th>Put 价格</th><th>实战重要度</th></tr></thead><tbody>
+<tr><td>① 标的价格</td><td>↑</td><td>↑</td><td>↓</td><td>★★★★★ 最直接</td></tr>
+<tr><td>② 行权价</td><td>↑</td><td>↓</td><td>↑</td><td>★★★★ 选合约时定</td></tr>
+<tr><td>③ 到期时间</td><td>↑（更远）</td><td>↑</td><td>↑</td><td>★★★★★ 买方的命</td></tr>
+<tr><td>④ 波动率（IV）</td><td>↑</td><td>↑</td><td>↑</td><td>★★★★★ 灵魂变量</td></tr>
+<tr><td>⑤ 无风险利率</td><td>↑</td><td>↑（微）</td><td>↓（微）</td><td>★ 实战可忽略</td></tr>
+<tr><td>⑥ 股息</td><td>↑</td><td>↓</td><td>↑</td><td>★★ 派息季要注意</td></tr>
+</tbody></table></div>
+<p><strong>关键洞察</strong>：前 4 个是「实战核心」，利率几乎可忽略，股息只在派息前后才重要。所以你真正要盯死的是 <strong>股价 + 时间 + 波动率</strong> 这三件套——它们恰好对应模块三的 Greeks（Delta/Gamma、Theta、Vega）。</p>
+<h3>三、逐个拆解 6 大因素</h3>
+<h4>因素 ①：标的资产价格（最直接）</h4>
+<p>这是最直观的：</p>
+<ul>
+<li><strong>Call</strong>：标的涨 → Call 内在价值涨 → Call 价格涨。正相关。</li>
+<li><strong>Put</strong>：标的涨 → Put 内在价值跌 → Put 价格跌。负相关。</li>
+</ul>
+<p>但注意：<strong>不是线性关系</strong>。标的价格变动对权利金的影响是非线性的（这就是 Gamma 效应，详见 3.2）。深度实值的 Call 几乎和股票同涨同跌（Delta ≈ 1），而平值 Call 的变动会更剧烈（Gamma 大）。</p>
+<h4>因素 ②：行权价（选合约时锁定）</h4>
+<p>行权价是合约的固定属性，选定后不变。但比较不同行权价时：</p>
+<ul>
+<li><strong>Call</strong>：行权价越高 → 越虚值 → 价格越低</li>
+<li><strong>Put</strong>：行权价越高 → 越实值 → 价格越高</li>
+</ul>
+<p>这一条主要在你「选合约」时起作用——选哪个行权价，决定了你的成本、杠杆和盈亏平衡点。</p>
+<h4>因素 ③：到期时间（买方的命根子）</h4>
+<p><strong>到期时间越长，期权越贵</strong>（无论 Call 还是 Put）。因为：</p>
+<ul>
+<li>时间越长 = 未来不确定性越大 = 可能性越多 = 时间价值越高</li>
+</ul>
+<p>但这里有个残酷的非对称性（详见 2.2）：</p>
+<ul>
+<li>时间价值<strong>不是匀速衰减</strong>，而是加速衰减</li>
+<li>离到期越近，每天掉的时间价值越多</li>
+</ul>
+<p><strong>实战含义</strong>：</p>
+<ul>
+<li>买方要选足够长的到期日，给自己留反应时间</li>
+<li>卖方要选合适的到期日，赚时间价值衰减的钱</li>
+<li><strong>最后 30 天是时间价值衰减最快的阶段</strong>，买方尽量避开，卖方则偏爱</li>
+</ul>
+<h4>因素 ④：波动率（期权的灵魂）</h4>
+<p>这是 6 大因素里<strong>最重要也最容易被新手忽视</strong>的一个。</p>
+<p><strong>波动率越高，期权越贵</strong>（无论 Call 还是 Put）。为什么？因为波动率代表「未来价格变动的不确定性」——波动越大，标的越可能大涨大跌，期权（无论是看涨还是看跌）就越可能变实值，所以越值钱。</p>
+<p><strong>这就是为什么</strong>：</p>
+<ul>
+<li>财报前期权会突然变贵（市场预期大波动 → IV 上升）</li>
+<li>市场恐慌时期权变贵（VIX 飙升 → 所有期权 IV 上升）</li>
+<li>横盘阴跌的股票期权便宜（没什么波动预期 → IV 低）</li>
+</ul>
+<p>波动率的影响极其剧烈，<strong>有时候甚至盖过股价的影响</strong>。我们会在 2.3、2.4、2.5 用三篇的篇幅专门讲它，在模块七（财报季）它会成为主角。这里你只要建立直觉：<strong>IV 是期权价格的「隐形翅膀」，它一扇，权利金就跳。</strong></p>
+<h4>因素 ⑤：无风险利率（实战可忽略）</h4>
+<p>利率上升 → Call 价格微涨，Put 价格微跌。</p>
+<p>逻辑：买 Call 等于「延迟付款买股票」，利率高了，延迟付款更划算，所以 Call 略贵；买 Put 则相反。</p>
+<p><strong>实战中可以忽略</strong>，因为：</p>
+<ul>
+<li>利率变动很慢，短期对期权影响极小</li>
+<li>相比股价和波动率，利率的影响小一个数量级</li>
+<li>对应的 Greek 是 Rho，通常 &lt; 0.01（详见 3.5）</li>
+</ul>
+<p>例外：超长期期权（LEAPS，1–2 年到期）对利率稍微敏感一点，但也有限。</p>
+<h4>因素 ⑥：股息（派息季要注意）</h4>
+<p><strong>股息上升 → Call 价格跌，Put 价格涨。</strong></p>
+<p>逻辑：股票派息后，股价会除权下跌（理论上跌去股息金额）。Call 买方期待股价上涨，除权下跌对 Call 不利；Put 则相反。</p>
+<p><strong>实战提醒</strong>：</p>
+<ul>
+<li><strong>派息前后的实值 Call 可能被提前行权</strong>：持股人为了拿股息，会行权买入股票。所以深度实值 Call 在派息前一天可能被「抽走」</li>
+<li><strong>分红高的股票（如部分蓝筹），期权定价已反映股息</strong>，不用你额外计算</li>
+<li>这一因素只在派息季附近重要，平时可忽略</li>
+</ul>
+<h3>四、把 6 个因素串起来：一张「权利金天气预报」</h3>
+<p>权利金的日内波动，通常是几个因素同时作用的结果。你看到权利金跳了，要会拆解：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>现象</th><th>可能的原因</th></tr></thead><tbody>
+<tr><td>股价涨，Call 涨</td><td>因素①（正常）</td></tr>
+<tr><td>股价涨，Call 跌</td><td>时间衰减 / IV 下降盖过了股价上涨（最坑买方）</td></tr>
+<tr><td>股价没动，Call 大涨</td><td>IV 上升（如财报临近）</td></tr>
+<tr><td>股价没动，Call 大跌</td><td>IV 大跌（如财报刚出，IV Crush，详见 7.1）</td></tr>
+<tr><td>股价跌，Put 涨</td><td>因素①（正常）</td></tr>
+<tr><td>股价跌，Put 也跌</td><td>时间衰减 + IV 下降盖过了内在价值增加</td></tr>
+</tbody></table></div>
+<p><strong>最让新手崩溃的就是第二、四、六种</strong>：方向对了却亏钱。90% 的情况是「IV 下降 + 时间衰减」联手吃掉了方向盈利。这就是为什么我们必须专门学波动率（模块二的剩余篇幅）和 Greeks（模块三）。</p>
+<h3>五、一个简化版的心智模型</h3>
+<p>如果觉得 6 个太多记不住，先记这个「三件套」简化版：</p>
+<pre class="lesson-code"><code>权利金 ≈ f(股价方向, 剩余时间, 波动率)
+         ↑          ↑          ↑
+       Delta      Theta       Vega
+      （赌对没） （剩多久）  （闹不闹腾）</code></pre>
+<ul>
+<li><strong>方向对了 + 时间够 + 波动率别跌</strong> = 买方赚钱</li>
+<li><strong>方向错了 / 时间不够 / 波动率崩塌</strong> = 买方亏钱</li>
+<li>卖方则反过来：<strong>方向别错太多 + 时间流逝 + 波动率下降</strong> = 赚钱</li>
+</ul>
+<p>这「三件套」就是期权交易的核心战场，模块三的 Greeks 会把它们量化。</p>
+<hr>
+<h3>老李案例</h3>
+<p>老李曾经有一笔「股价涨了 Call 却亏」的迷惑交易：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody>
+<tr><td>操作</td><td>买 <a href="https://lianyanshe.com/stockanalysis/?ticker=TSLA">TSLA</a> 250C（30 天到期），花 600 美元</td></tr>
+<tr><td>当时 TSLA</td><td>245，IV 65%（偏高）</td></tr>
+<tr><td>持有 10 天后</td><td>TSLA 248（涨了 3 美元），权利金却只剩 380 美元</td></tr>
+</tbody></table></div>
+<p>老李懵了：股价明明涨了，为什么 Call 跌了 37%？</p>
+<p>学了这一篇他才明白，是两个因素联手「谋杀」了他的 Call：</p>
+<ol>
+<li><strong>时间衰减</strong>：10 天过去，时间价值蒸发了一部分</li>
+<li><strong>IV 下降</strong>：TSLA 的 IV 从 65% 降到 55%（市场情绪降温），权利金被压缩</li>
+</ol>
+<p><strong>老李的复盘</strong>：「我以前只盯着股价做期权，现在才知道这是只看三分之一。股价方向、时间、波动率三件套，缺一不可。买方最惨的不是方向错，是方向对但被时间和 IV 联手坑死。」</p>
+<p>他后来养成了一个习惯：下单前不仅看股价，还看 IV Rank（详见 2.3）——如果 IV 已经很高，宁可不做买方，因为 IV 一旦回落，方向对了也亏。</p>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>只盯股价</strong>：方向对了却亏，百思不得其解。正确做法：同时看时间衰减和 IV 变化。</li>
+<li><strong>高 IV 时买期权</strong>：IV 高 = 期权贵 = 一旦 IV 回落就亏。正确做法：高 IV 时倾向卖方，低 IV 时倾向买方（详见 2.3、9.5）。</li>
+<li><strong>买短期期权</strong>：时间衰减太快。正确做法：买方至少 30 天到期，给判断留缓冲。</li>
+<li><strong>忽视派息</strong>：深度实值 Call 在派息前可能被提前行权，你被「抽走」头寸。正确做法：派息季避开深度实值 Call，或主动平仓。</li>
+<li><strong>以为利率/股息没用</strong>：平时确实影响小，但在长期期权（LEAPS）和高分红股上会显现，不能完全无视。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ 期权价格由哪 6 个因素决定？哪几个最重要？</li>
+<li>☐ 波动率上升，Call 和 Put 的价格怎么变？</li>
+<li>☐ 到期时间越长，期权越贵还是越便宜？为什么？</li>
+<li>☐ 为什么会出现「股价涨了，Call 却跌」的现象？</li>
+<li>☐ 简化版的「三件套」是什么？分别对应哪三个 Greek？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇模块：<a href="first-options-trade.html" class="content-next-link" data-go="beginner:01-08">1.8 第一笔交易</a></li>
+<li>下一篇：<a href="time-decay-theta.html" class="content-next-link" data-go="beginner:02-02">2.2 时间价值衰减：Theta 是慢性毒药</a></li>
+<li>相关：<a href="implied-volatility-iv.html" class="content-next-link" data-go="beginner:02-03">2.3 隐含波动率 IV</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="first-options-trade.html">← 1.8 第一笔交易：用最小仓位下单 Long Call，走完完整流程</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="time-decay-theta.html">2.2 时间价值衰减图：为什么 Theta 是买方的「慢性毒药」 →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/beginner/02-01">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script>window.__CF$cv$params={r:'a646f4dfcf0f6e62',t:'MTc5NjM0Njg5MA==',u:'01a23e9e4826720585321f008571ee1c',ut:'Ca3LmcW4nRT65pOhaurNUbEhiNX1nQC9TDnLB2wo1Sg-1796346890-1.2.1.1-UOEhBvXmMMsXf6nCPmoxSq6G1Q_oPzjJlY75ib4F5GqKAlyMBgDOW6h7LG6A_59dWMHHVzNE2jKDHWrA6Oze6svO89Ldh5TV9.bzRJ0V2OU',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f4dfcf0f6e62',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

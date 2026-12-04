@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3.1 Delta：方向 + 到期实值概率 + 对冲比率（一身三职） | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="3.1 Delta：方向 + 到期实值概率 + 对冲比率（一身三职）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/delta-greek.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="3.1 Delta：方向 + 到期实值概率 + 对冲比率（一身三职） | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="3.1 Delta：方向 + 到期实值概率 + 对冲比率（一身三职）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/delta-greek.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="3.1 Delta：方向 + 到期实值概率 + 对冲比率（一身三职） | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="3.1 Delta：方向 + 到期实值概率 + 对冲比率（一身三职）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"3.1 Delta：方向 + 到期实值概率 + 对冲比率（一身三职）","description":"3.1 Delta：方向 + 到期实值概率 + 对冲比率（一身三职）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/delta-greek.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"3.1 Delta：方向 + 到期实值概率 + 对冲比率（一身三职）","item":"https://lianyanshe.com/courses/us-options/delta-greek.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="3.1 Delta：方向 + 到期实值概率 + 对冲比率（一身三职）" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 03-01 课</span>
+  </nav>
+  <h1>3.1 Delta：方向 + 到期实值概率 + 对冲比率（一身三职）</h1>
+  <p class="lesson-lead">Delta 是 Greeks 里最常用的一个，它一身三职：① 标的涨 1 美元，期权变多少；② 到期变实值的概率；③ 对冲需要的股数。读懂 Delta，你就读懂了期权的「方向性」和「胜率」。</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：Greeks 希腊字母篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>Delta 是 Greeks 里最常用的一个，它一身三职：① 标的涨 1 美元，期权变多少；② 到期变实值的概率；③ 对冲需要的股数。读懂 Delta，你就读懂了期权的「方向性」和「胜率」。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>Call 和 Put 的 Delta 曲线</td><td>Delta 随行权价变化</td></tr>
+<tr><td>图 2</td><td>Delta 的三重含义对照</td><td>一个数字三种解读</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 320" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="320" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+        <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Call / Put Delta 曲线</text>
+        <line x1="56" y1="188" x2="696" y2="164" stroke="#8a7958" />
+        <path d="M56.0,162.7 L64.0,162.4 L72.0,162.1 L80.0,161.7 L88.0,161.3 L96.0,160.8 L104.0,160.3 L112.0,159.7 L120.0,159.1 L128.0,158.3 L136.0,157.5 L144.0,156.6 L152.0,155.7 L160.0,154.6 L168.0,153.5 L176.0,152.3 L184.0,151.0 L192.0,149.6 L200.0,148.1 L208.0,146.5 L216.0,144.9 L224.0,143.2 L232.0,141.3 L240.0,139.5 L248.0,137.5 L256.0,135.5 L264.0,133.4 L272.0,131.2 L280.0,129.0 L288.0,126.8 L296.0,124.5 L304.0,122.2 L312.0,119.9 L320.0,117.5 L328.0,115.1 L336.0,112.8 L344.0,110.4 L352.0,108.0 L360.0,105.6 L368.0,103.3 L376.0,101.0 L384.0,98.7 L392.0,96.5 L400.0,94.3 L408.0,92.1 L416.0,90.0 L424.0,87.9 L432.0,85.9 L440.0,83.9 L448.0,82.0 L456.0,80.2 L464.0,78.4 L472.0,76.7 L480.0,75.0 L488.0,73.5 L496.0,71.9 L504.0,70.5 L512.0,69.1 L520.0,67.8 L528.0,66.5 L536.0,65.3 L544.0,64.2 L552.0,63.1 L560.0,62.1 L568.0,61.1 L576.0,60.2 L584.0,59.3 L592.0,58.5 L600.0,57.7 L608.0,57.0 L616.0,56.3 L624.0,55.7 L632.0,55.1 L640.0,54.6 L648.0,54.1 L656.0,53.6 L664.0,53.2 L672.0,52.7 L680.0,52.4 L688.0,52.0 L696.0,51.7" fill="none" stroke="#5a8c5a" stroke-width="2.5"/>
+        <path d="M56.0,278.7 L64.0,278.4 L72.0,278.1 L80.0,277.7 L88.0,277.3 L96.0,276.8 L104.0,276.3 L112.0,275.7 L120.0,275.1 L128.0,274.3 L136.0,273.5 L144.0,272.6 L152.0,271.7 L160.0,270.6 L168.0,269.5 L176.0,268.3 L184.0,267.0 L192.0,265.6 L200.0,264.1 L208.0,262.5 L216.0,260.9 L224.0,259.2 L232.0,257.3 L240.0,255.5 L248.0,253.5 L256.0,251.5 L264.0,249.4 L272.0,247.2 L280.0,245.0 L288.0,242.8 L296.0,240.5 L304.0,238.2 L312.0,235.9 L320.0,233.5 L328.0,231.1 L336.0,228.8 L344.0,226.4 L352.0,224.0 L360.0,221.6 L368.0,219.3 L376.0,217.0 L384.0,214.7 L392.0,212.5 L400.0,210.3 L408.0,208.1 L416.0,206.0 L424.0,203.9 L432.0,201.9 L440.0,199.9 L448.0,198.0 L456.0,196.2 L464.0,194.4 L472.0,192.7 L480.0,191.0 L488.0,189.5 L496.0,187.9 L504.0,186.5 L512.0,185.1 L520.0,183.8 L528.0,182.5 L536.0,181.3 L544.0,180.2 L552.0,179.1 L560.0,178.1 L568.0,177.1 L576.0,176.2 L584.0,175.3 L592.0,174.5 L600.0,173.7 L608.0,173.0 L616.0,172.3 L624.0,171.7 L632.0,171.1 L640.0,170.6 L648.0,170.1 L656.0,169.6 L664.0,169.2 L672.0,168.7 L680.0,168.4 L688.0,168.0 L696.0,167.7" fill="none" stroke="#b85959" stroke-width="2.5"/>
+        <text x="696" y="62" fill="#5a8c5a" font-size="11" text-anchor="end">Call Δ</text>
+        <text x="696" y="78" fill="#b85959" font-size="11" text-anchor="end">Put Δ</text>
+        <text x="376" y="308" fill="#b8763a" font-size="11" text-anchor="middle">K</text>
+      
+    </svg></div>
+  <figcaption class="lesson-chart-cap">Delta 随行权价变化</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 260" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="260" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="32" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Delta 三重含义</text>
+        <rect x="138" y="80" width="140" height="120" rx="10" fill="#f5efe1" stroke="#b8763a" stroke-width="1.4"/>
+        <text x="208" y="130" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          价格敏感度
+        </text>
+        <text x="208" y="150" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          
+        </text>
+        <circle cx="208" cy="100" r="12" fill="#b8763a"/>
+        <text x="208" y="104" fill="#fdfaf2" font-size="12" font-weight="700" text-anchor="middle">1</text>
+      
+        <rect x="290" y="80" width="140" height="120" rx="10" fill="#f5efe1" stroke="#b8763a" stroke-width="1.4"/>
+        <text x="360" y="130" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          近似到期实值概率
+        </text>
+        <text x="360" y="150" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          
+        </text>
+        <circle cx="360" cy="100" r="12" fill="#b8763a"/>
+        <text x="360" y="104" fill="#fdfaf2" font-size="12" font-weight="700" text-anchor="middle">2</text>
+      
+        <rect x="442" y="80" width="140" height="120" rx="10" fill="#f5efe1" stroke="#b8763a" stroke-width="1.4"/>
+        <text x="512" y="130" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          对冲比率（股数）
+        </text>
+        <text x="512" y="150" fill="#2a2419" font-size="12" font-weight="600" text-anchor="middle">
+          
+        </text>
+        <circle cx="512" cy="100" r="12" fill="#b8763a"/>
+        <text x="512" y="104" fill="#fdfaf2" font-size="12" font-weight="700" text-anchor="middle">3</text>
+      
+    </svg></div>
+  <figcaption class="lesson-chart-cap">一个数字三种解读</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、Greeks 是什么：风险的「体检指标」</h3>
+<p>期权价格受多个因素影响（2.1 讲过 6 大因素），但每个因素的影响有多大？<strong>Greeks（希腊字母）就是量化这种「敏感度」的工具。</strong></p>
+<p>每个 Greek 衡量「某一个变量变动 1 个单位，期权价格变多少」：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>Greek</th><th>衡量</th><th>实战意义</th></tr></thead><tbody>
+<tr><td><strong>Delta</strong></td><td>标的价格变动的影响</td><td>方向</td></tr>
+<tr><td><strong>Gamma</strong></td><td>Delta 本身的变化</td><td>加速度</td></tr>
+<tr><td><strong>Theta</strong></td><td>时间流逝的影响</td><td>时间损耗</td></tr>
+<tr><td><strong>Vega</strong></td><td>波动率变动的影响</td><td>波动敏感性</td></tr>
+<tr><td><strong>Rho</strong></td><td>利率变动的影响</td><td>几乎可忽略</td></tr>
+</tbody></table></div>
+<p><strong>为什么重要</strong>：没有 Greeks，你只能凭感觉判断「我的期权会怎么走」。有了 Greeks，你能精确量化「股价涨 1 美元，我的期权大概涨 0.5 美元」「每天时间损耗掉 0.05 美元」「IV 升 1%，期权贵 0.2 美元」。这是从感性到理性的飞跃。</p>
+<p>我们用三篇（3.1–3.5）逐个拆，3.6 综合运用，3.7 讲对冲。</p>
+<h3>二、Delta 的定义：标的价格的敏感度</h3>
+<p><strong>Delta = 标的价格变动 1 美元时，期权权利金变动多少美元。</strong></p>
+<ul>
+<li>一张 Delta = 0.5 的 Call：标的涨 1 美元 → 权利金涨 0.5 美元/股 → 一张合约涨 50 美元</li>
+<li>一张 Delta = 0.3 的 Call：标的涨 1 美元 → 权利金涨 0.3 美元/股 → 一张合约涨 30 美元</li>
+</ul>
+<p><strong>Delta 的取值范围</strong>：</p>
+<ul>
+<li><strong>Call 的 Delta</strong>：0 到 +1 之间（标的价格涨，Call 涨）</li>
+<li><strong>Put 的 Delta</strong>：0 到 −1 之间（标的价格涨，Put 跌）</li>
+</ul>
+<blockquote class="lesson-pull-quote">⚠️ 注意：有些券商把 Delta 表示成百分比（0 到 100），有些用小数（0 到 1），看券商设置。本质一样。</blockquote>
+<h3>三、Delta 的第一个身份：方向敏感度</h3>
+<p>这是 Delta 最直接的用法——<strong>衡量你的期权「多像股票」</strong>。</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>Delta</th><th>含义</th><th>像…</th></tr></thead><tbody>
+<tr><td>Delta = 1（Call）</td><td>标的涨 1，期权涨 1</td><td>完全像 100 股股票</td></tr>
+<tr><td>Delta = 0.5（Call）</td><td>标的涨 1，期权涨 0.5</td><td>像 50 股股票</td></tr>
+<tr><td>Delta = 0.1（Call）</td><td>标的涨 1，期权涨 0.1</td><td>像 10 股股票</td></tr>
+<tr><td>Delta = 0（Call）</td><td>标的涨跌，期权几乎不动</td><td>像没持仓</td></tr>
+</tbody></table></div>
+<p><strong>直觉</strong>：Delta 越接近 1（Call），期权越像股票（高确定性、低杠杆）；Delta 越接近 0，期权越像彩票（低确定性、高杠杆）。</p>
+<h4>不同行权价的 Delta</h4>
+<div class="lesson-table-wrap"><table><thead><tr><th>类型</th><th>Call Delta</th><th>含义</th></tr></thead><tbody>
+<tr><td>深度实值</td><td>≈ 0.8–1.0</td><td>几乎必行权，像股票</td></tr>
+<tr><td>平值</td><td>≈ 0.5</td><td>五五开</td></tr>
+<tr><td>深度虚值</td><td>≈ 0.05–0.2</td><td>行权概率低，杠杆大</td></tr>
+</tbody></table></div>
+<p>这就是为什么 1.6 讲「深度实值期权失去杠杆」——它的 Delta 接近 1，跟股票同涨同跌，丧失了非线性的「爆发力」。</p>
+<h3>四、Delta 的第二个身份：到期实值概率</h3>
+<p>这是 Delta 最精妙的解读——<strong>Delta 约等于该期权到期时变实值的概率。</strong></p>
+<ul>
+<li>Delta = 0.5 的 Call：到期实值概率 ≈ 50%</li>
+<li>Delta = 0.3 的 Call：到期实值概率 ≈ 30%</li>
+<li>Delta = 0.8 的 Call：到期实值概率 ≈ 80%</li>
+</ul>
+<p><strong>为什么？</strong> 这个结论来自 BS 模型的数学推导（N(d2) 项），直觉理解：市场已经把「行权概率」定价进期权了，而 Delta 恰好捕捉了这个概率。</p>
+<p><strong>实战含义</strong>：</p>
+<ul>
+<li>买 Delta = 0.2 的虚值 Call：胜率约 20%，但赔率高（涨起来翻倍）</li>
+<li>买 Delta = 0.5 的平值 Call：胜率约 50%，赔率中等</li>
+<li>买 Delta = 0.8 的实值 Call：胜率约 80%，但赔率低（接近股票）</li>
+</ul>
+<p><strong>卖方的反向逻辑</strong>：</p>
+<ul>
+<li>卖 Delta = 0.2 的虚值 Put：被行权概率约 20%，胜率 80%（赚权利金）</li>
+<li>卖 Delta = 0.5 的平值 Put：被行权概率约 50%，胜率 50%</li>
+</ul>
+<p>这就是为什么<strong>卖方偏爱卖低 Delta（如 0.15–0.25）的虚值期权</strong>——胜率高（75–85%），但单次亏损大，靠的是「多次小赢覆盖偶发大亏」（详见 9.3 概率思维）。</p>
+<h3>五、Delta 的第三个身份：对冲比率</h3>
+<p>这是机构最常用的解读——<strong>Delta 告诉你要用多少股股票来对冲一张期权。</strong></p>
+<ul>
+<li>一张 Delta = 0.5 的 Call = 做多 50 股股票的敞口</li>
+<li>要完全对冲：做空 50 股股票 → 净 Delta = 0（Delta 中性）</li>
+</ul>
+<p><strong>例子</strong>：你卖了 10 张 Delta = 0.3 的 Call，相当于做空 300 股股票（10 × 100 × 0.3）的敞口。要做 Delta 中性，需要买入 300 股股票对冲。</p>
+<p>这就是 <strong>Delta 中性对冲</strong>的基础，是做市商和卖方风控的核心技术（详见 3.7）。新手了解即可，但要知道 Delta 这个身份的存在。</p>
+<h3>六、Delta 是动态的：Gamma 登场</h3>
+<p><strong>关键点</strong>：Delta 不是固定的，它会随股价变化。这就是下一个 Greek——<strong>Gamma</strong> 的领域（详见 3.2）。</p>
+<p>直觉：</p>
+<ul>
+<li>当 Call 从虚值变实值，它的 Delta 会从 0.2 慢慢升到 0.8</li>
+<li>这个「Delta 的变化速度」就是 Gamma</li>
+<li>平值期权 Gamma 最大（Delta 变化最快），所以平值期权最「活」</li>
+</ul>
+<p><strong>实战含义</strong>：买平值 Call，标的涨一点，Delta 也跟着涨，你的敞口「自我加速」——这就是期权在接近行权价时「突然爆发」的原因。</p>
+<h3>七、Delta 的实战决策表</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>你的目标</th><th>推荐 Delta</th><th>理由</th></tr></thead><tbody>
+<tr><td>买方博大涨（高杠杆）</td><td>0.25–0.35（轻度虚值）</td><td>杠杆大，需要大行情</td></tr>
+<tr><td>买方求平衡</td><td>0.45–0.55（平值附近）</td><td>胜率赔率均衡</td></tr>
+<tr><td>买方求稳健（接近股票）</td><td>0.7–0.8（实值）</td><td>时间损耗小，方向确定性高</td></tr>
+<tr><td>卖方高胜率收租</td><td>0.15–0.25（虚值）</td><td>被行权概率低</td></tr>
+<tr><td>卖方求高权利金</td><td>0.4–0.5（平值）</td><td>权利金大，但风险高</td></tr>
+</tbody></table></div>
+<p><strong>新手建议</strong>：</p>
+<ul>
+<li>买方：从 Delta 0.4–0.5 起步（平值附近），熟悉后再尝试虚值</li>
+<li>卖方：从 Delta 0.2 左右起步（轻度虚值），胜率高、心理压力小</li>
+</ul>
+<h3>八、组合头寸的总 Delta</h3>
+<p>如果你同时持有多个期权和股票，整个组合有一个<strong>总 Delta</strong>：</p>
+<ul>
+<li>总 Delta = Σ（各头寸 Delta × 张数 × 100）+ 股票股数</li>
+<li>总 Delta &gt; 0：整体偏多</li>
+<li>总 Delta &lt; 0：整体偏空</li>
+<li>总 Delta ≈ 0：Delta 中性</li>
+</ul>
+<p><strong>例子</strong>：你持有 100 股 <a href="https://lianyanshe.com/stockanalysis/?ticker=AAPL">AAPL</a>（Delta = 100）+ 卖了 1 张 Delta = 0.5 的 Call（Delta = -50），总 Delta = 100 − 50 = 50，相当于做多 50 股的敞口。这就是 Covered Call 的 Delta（详见 4.3）。</p>
+<p>管理总 Delta，就是管理你的「方向性风险敞口」。</p>
+<hr>
+<h3>老李案例</h3>
+<p>老李学会看 Delta 后，交易风格发生质变。他对比了两笔交易：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>交易 A</th><th>交易 B</th></tr></thead><tbody>
+<tr><td>操作</td><td>买 <a href="https://lianyanshe.com/stockanalysis/?ticker=NVDA">NVDA</a> 深度虚值 Call</td><td>买 NVDA 平值 Call</td></tr>
+<tr><td>Delta</td><td>0.15</td><td>0.50</td></tr>
+<tr><td>权利金</td><td>1.20</td><td>4.50</td></tr>
+<tr><td>NVDA 涨 5 美元后期权变化</td><td>涨 0.15×5 = 0.75（+63%）</td><td>涨 0.5×5 = 2.50（+56%）</td></tr>
+<tr><td>NVDA 横盘时</td><td>时间损耗，接近归零</td><td>时间损耗，但还有价值</td></tr>
+</tbody></table></div>
+<p><strong>老李的领悟</strong>：</p>
+<ul>
+<li>虚值 Call（低 Delta）需要「大行情」才赚，横盘就归零——是「彩票」</li>
+<li>平值 Call（中 Delta）方向稍微对就赚，但成本高——是「正经营生」</li>
+<li>没有「最好的 Delta」，只有「最适合当前判断的 Delta」</li>
+</ul>
+<p>他后来形成了规则：</p>
+<ul>
+<li><strong>强烈看好 + 等大行情</strong>：用低 Delta（0.25–0.35）虚值 Call，博杠杆</li>
+<li><strong>温和看好 + 不确定幅度</strong>：用中 Delta（0.5）平值 Call，平衡</li>
+<li><strong>想接近股票 + 怕时间损耗</strong>：用高 Delta（0.7+）实值 Call，稳健</li>
+</ul>
+<p><strong>老李的笔记</strong>：「以前我只看权利金便宜不便宜，现在我先看 Delta。Delta 告诉我这张期权『有多像股票』『胜率多高』『要涨多少才赚』。这是从赌博到交易的分水岭。」</p>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>只买低 Delta 虚值期权</strong>：贪便宜 + 高杠杆诱惑，结果胜率低、归零多。正确做法：根据判断确定性选 Delta。</li>
+<li><strong>忽视 Delta 的概率含义</strong>：不理解卖虚值期权的「高胜率」本质。正确做法：卖 Delta 0.15–0.25 的期权，胜率约 75–85%。</li>
+<li><strong>以为 Delta 固定不变</strong>：Delta 随股价变化（Gamma 效应）。正确做法：动态看待 Delta，特别是接近行权价时。</li>
+<li><strong>重仓单一 Delta</strong>：要么全低 Delta（赌彩票），要么全高 Delta（失去杠杆）。正确做法：根据判断分散不同 Delta。</li>
+<li><strong>卖方不计算总 Delta 敞口</strong>：不知不觉累积了巨大方向风险。正确做法：定期核算组合 Delta（详见 3.6）。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ Delta 衡量什么？取值范围是多少？</li>
+<li>☐ Delta = 0.3 的 Call，到期实值概率约为多少？</li>
+<li>☐ 为什么深度实值期权「失去杠杆」？</li>
+<li>☐ 卖方为什么偏爱低 Delta（0.15–0.25）的虚值期权？</li>
+<li>☐ Delta 的三重身份分别是什么？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇模块：<a href="black-scholes-intuition.html" class="content-next-link" data-go="beginner:02-06">2.6 Black-Scholes 模型直觉版</a></li>
+<li>下一篇：<a href="gamma-greek.html" class="content-next-link" data-go="beginner:03-02">3.2 Gamma：Delta 的加速度</a></li>
+<li>相关：<a href="greeks-four-risks.html" class="content-next-link" data-go="beginner:03-06">3.6 四维风险同框看</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="black-scholes-intuition.html">← 2.6 Black-Scholes 模型：不背公式，只讲直觉</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="gamma-greek.html">3.2 Gamma：Delta 的加速度，也是爆炸与爆仓的源头 →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/beginner/03-01">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>window.__CF$cv$params={r:'a646f38a589bb706',t:'MTc5NjM0NjgzNQ==',u:'01a23e9d729e7183bbdc8c1b6ae85f9c',ut:'nensTPTISOTKQUqEXXYHo27KfRpTA_ql84_eaXP6QW8-1796346835-1.2.1.1-swys.nr8GfHHw0SvtgMgGgj9pxz.t7N3sp4WVRE3IO8XrgznXPy0Z54zvlkP_U0XXyfkNQStgZ.6ydO55b_fR8K2.jgzfQZIThBPSVyU0HI',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f38a589bb706',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>

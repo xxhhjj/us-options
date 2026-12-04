@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5.5 用「风险预算」而非「资金比例」思考：Margin Buying Power 的误用 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="5.5 用「风险预算」而非「资金比例」思考：Margin Buying Power 的误用。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/risk-budgeting.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="5.5 用「风险预算」而非「资金比例」思考：Margin Buying Power 的误用 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="5.5 用「风险预算」而非「资金比例」思考：Margin Buying Power 的误用。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/risk-budgeting.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="5.5 用「风险预算」而非「资金比例」思考：Margin Buying Power 的误用 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="5.5 用「风险预算」而非「资金比例」思考：Margin Buying Power 的误用。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"5.5 用「风险预算」而非「资金比例」思考：Margin Buying Power 的误用","description":"5.5 用「风险预算」而非「资金比例」思考：Margin Buying Power 的误用。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/risk-budgeting.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"5.5 用「风险预算」而非「资金比例」思考：Margin Buying Power 的误用","item":"https://lianyanshe.com/courses/us-options/risk-budgeting.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="5.5 用「风险预算」而非「资金比例」思考：Margin Buying Power 的误用" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 05-05 课</span>
+  </nav>
+  <h1>5.5 用「风险预算」而非「资金比例」思考：Margin Buying Power 的误用</h1>
+  <p class="lesson-lead">「我有 10 万 Buying Power，能不能开 X 张？」——这是最危险的问题。Buying Power 是券商借你的额度，不是你的风险承受力。正确的问法是：「我的风险预算是多少？这笔交易最坏亏</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：仓位管理系统篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>「我有 10 万 Buying Power，能不能开 X 张？」——这是最危险的问题。Buying Power 是券商借你的额度，不是你的风险承受力。正确的问法是：「我的风险预算是多少？这笔交易最坏亏多少？」用风险预算思考，而不是用资金额度思考，是仓位管理的进阶心法。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>风险预算 vs 资金比例</td><td>两种思维模式对比</td></tr>
+<tr><td>图 2</td><td>Buying Power 的误用</td><td>为什么额度 ≠ 风险</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 280" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="280" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">风险预算 vs Buying Power</text>
+      <rect x="40" y="52" width="300" height="200" rx="10" fill="#f5efe1" stroke="#5a8c5a" stroke-width="1.5"/>
+      <rect x="380" y="52" width="300" height="200" rx="10" fill="#f5efe1" stroke="#b85959" stroke-width="1.5"/>
+      <text x="190" y="82" fill="#5a8c5a" font-size="14" font-weight="700" text-anchor="middle">正确：风险预算</text>
+      <text x="530" y="82" fill="#b85959" font-size="14" font-weight="700" text-anchor="middle">错误：盯 BP</text>
+      <text x="60" y="120" fill="#5e4f37" font-size="13">• 按最大亏损设限</text><text x="60" y="148" fill="#5e4f37" font-size="13">• 组合相关性</text><text x="60" y="176" fill="#5e4f37" font-size="13">• 预留跳空缓冲</text><text x="390" y="120" fill="#5e4f37" font-size="13">• BP 够 ≠ 风险可控</text><text x="390" y="148" fill="#5e4f37" font-size="13">• 卖方易过度开仓</text><text x="390" y="176" fill="#5e4f37" font-size="13">• 连环强平风险</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">两种思维模式对比</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 280" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="280" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">风险预算 vs Buying Power</text>
+      <rect x="40" y="52" width="300" height="200" rx="10" fill="#f5efe1" stroke="#5a8c5a" stroke-width="1.5"/>
+      <rect x="380" y="52" width="300" height="200" rx="10" fill="#f5efe1" stroke="#b85959" stroke-width="1.5"/>
+      <text x="190" y="82" fill="#5a8c5a" font-size="14" font-weight="700" text-anchor="middle">正确：风险预算</text>
+      <text x="530" y="82" fill="#b85959" font-size="14" font-weight="700" text-anchor="middle">错误：盯 BP</text>
+      <text x="60" y="120" fill="#5e4f37" font-size="13">• 按最大亏损设限</text><text x="60" y="148" fill="#5e4f37" font-size="13">• 组合相关性</text><text x="60" y="176" fill="#5e4f37" font-size="13">• 预留跳空缓冲</text><text x="390" y="120" fill="#5e4f37" font-size="13">• BP 够 ≠ 风险可控</text><text x="390" y="148" fill="#5e4f37" font-size="13">• 卖方易过度开仓</text><text x="390" y="176" fill="#5e4f37" font-size="13">• 连环强平风险</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">为什么额度 ≠ 风险</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、两种仓位思维：资金比例 vs 风险预算</h3>
+<h4>思维 ①：资金比例（常见但容易出错）</h4>
+<p>「我有 100000 美元，拿 30% 做期权，就是 30000。」</p>
+<p>问题：30000 是「投入资金」，不是「风险」。你投入 30000，最坏可能亏多少？这才是关键。</p>
+<h4>思维 ②：风险预算（正确）</h4>
+<p>「我的风险预算是账户的 20% = 20000。这是我能承受的总亏损上限。每笔交易从风险预算里扣除，扣完就停。」</p>
+<p>风险预算思维关注的是「最坏亏多少」，而不是「投入多少」。</p>
+<h3>二、为什么 Buying Power 是危险指标</h3>
+<p><strong>Margin Buying Power（保证金购买力）</strong> 是券商告诉你的「你能借多少钱开仓」。</p>
+<p>它的陷阱：</p>
+<ol>
+<li><strong>Buying Power 是借款额度</strong>，不是你的钱</li>
+<li><strong>用满 Buying Power = 满仓 + 杠杆</strong>，风险被放大</li>
+<li><strong>Buying Power 会变</strong>：券商随时调整保证金要求，可能突然收紧</li>
+<li><strong>Buying Power 不反映风险</strong>：同样占用 10000 Buying Power，价差风险 1000，裸卖风险可能 50000</li>
+</ol>
+<p><strong>典型误用</strong>：</p>
+<ul>
+<li>散户看 Buying Power 还有 50000，就再开仓</li>
+<li>结果保证金占用 90%，一次波动被追加保证金</li>
+<li>没钱追加 → 强制平仓 → 实际亏损远超预期</li>
+</ul>
+<h3>三、风险预算的运作方式</h3>
+<h4>Step 1：确定总风险预算</h4>
+<p>风险预算 = 你能承受的最大总亏损。通常建议：</p>
+<ul>
+<li>保守型：账户的 10–15%</li>
+<li>标准型：账户的 15–20%</li>
+<li>激进型：账户的 20–25%（不建议超过 25%）</li>
+</ul>
+<p>例：账户 100000，标准型风险预算 = 15000–20000。</p>
+<h4>Step 2：每笔交易分配风险额度</h4>
+<p>从总风险预算里给每笔交易分配。每笔 ≤ 2%（详见 5.2）。</p>
+<p>例：风险预算 20000，每笔 2% = 2000。</p>
+<h4>Step 3：累计跟踪已用风险</h4>
+<div class="lesson-table-wrap"><table><thead><tr><th>交易</th><th>分配风险</th><th>已用风险</th><th>剩余预算</th></tr></thead><tbody>
+<tr><td>初始</td><td>—</td><td>0</td><td>20000</td></tr>
+<tr><td>交易 1</td><td>2000</td><td>2000</td><td>18000</td></tr>
+<tr><td>交易 2</td><td>1500</td><td>3500</td><td>16500</td></tr>
+<tr><td>交易 3</td><td>2000</td><td>5500</td><td>14500</td></tr>
+<tr><td>...</td><td>...</td><td>...</td><td>...</td></tr>
+<tr><td>上限</td><td>—</td><td>20000</td><td>0</td></tr>
+</tbody></table></div>
+<p><strong>已用风险接近上限时，停止开新仓。</strong></p>
+<h4>Step 4：平仓后释放风险额度</h4>
+<p>一笔交易平仓（无论盈亏），它的风险额度释放回预算池，可以重新分配。</p>
+<h3>四、风险预算 vs 资金占用的区别</h3>
+<p>这是新手最容易混淆的点：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th></th><th>资金占用</th><th>风险</th></tr></thead><tbody>
+<tr><td>买 Call 花 2000</td><td>2000</td><td>2000（最坏归零）</td></tr>
+<tr><td>CSP 冻结 19000 接货现金</td><td>19000</td><td>19000？不！风险是「接货后浮亏」</td></tr>
+<tr><td>价差净支出 1000</td><td>1000</td><td>1000（最坏亏净支出）</td></tr>
+<tr><td>价差保证金占用 4000</td><td>4000</td><td>1000（最坏亏损，不是保证金）</td></tr>
+</tbody></table></div>
+<p><strong>洞察</strong>：</p>
+<ul>
+<li>买方：资金占用 = 风险（一致）</li>
+<li>卖方：资金占用 ≠ 风险（保证金是「冻结」，风险是「最坏亏损」）</li>
+</ul>
+<p><strong>风险预算应该按「最坏亏损」算，而不是按「资金占用」算。</strong></p>
+<h3>五、Buying Power 的正确使用方式</h3>
+<p>Buying Power 不是不能用，而是不能作为「能否开仓」的唯一依据：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>正确用法</th><th>错误用法</th></tr></thead><tbody>
+<tr><td>确认有足够 Buying Power 开仓</td><td>用满 Buying Power 开仓</td></tr>
+<tr><td>关注 Buying Power 剩余（避免不足）</td><td>把 Buying Power 当风险承受力</td></tr>
+<tr><td>结合风险预算综合判断</td><td>只看 Buying Power</td></tr>
+</tbody></table></div>
+<p><strong>正确流程</strong>：</p>
+<ol>
+<li>先算风险预算（这笔最坏亏多少）</li>
+<li>再看 Buying Power 是否足够（能否开仓）</li>
+<li>两者都满足才下单</li>
+</ol>
+<h3>六、保证金 Spike 的应对</h3>
+<p>卖方最怕的情况：<strong>保证金要求突然提高</strong>。</p>
+<p>券商会在高波动期动态调高保证金要求。你原本占用 30% 的保证金，可能突然变成 50%，触发追加。</p>
+<p><strong>应对</strong>：</p>
+<ol>
+<li><strong>永远留 50%+ Buying Power 缓冲</strong>：应对 Spike</li>
+<li><strong>高波动期降仓</strong>：保证金要求会涨，提前降</li>
+<li><strong>价差优于裸卖</strong>：价差保证金要求低且稳定</li>
+<li><strong>监控保证金使用率</strong>：超过 50% 就警惕</li>
+</ol>
+<h3>七、一个完整的风险预算示例</h3>
+<p>账户 100000，标准型：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>金额</th></tr></thead><tbody>
+<tr><td>总风险预算（20%）</td><td>20000</td></tr>
+<tr><td>单笔上限（2%）</td><td>2000</td></tr>
+<tr><td>同时持仓数</td><td>最多 10 笔（20000/2000）</td></tr>
+<tr><td>Buying Power 缓冲</td><td>留 50000+</td></tr>
+</tbody></table></div>
+<p>持仓示例：</p>
+<ul>
+<li>买方：5 笔，每笔权利金 1500（风险 1500×5 = 7500）</li>
+<li>卖方价差：3 笔，每笔最坏亏 1000（风险 1000×3 = 3000）</li>
+<li>CSP：1 笔，接货资金 19000（风险按接货后浮亏评估，分配 2000 预算）</li>
+<li><strong>总风险已用</strong>：7500 + 3000 + 2000 = 12500（&lt; 20000 上限）✓</li>
+<li><strong>Buying Power 占用</strong>：约 35000（&lt; 50000 缓冲）✓</li>
+</ul>
+<hr>
+<h3>老李案例</h3>
+<p>老李曾经是「Buying Power 思维」的受害者：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody>
+<tr><td>账户</td><td>50000</td></tr>
+<tr><td>Buying Power</td><td>100000（保证金账户，2 倍杠杆）</td></tr>
+<tr><td>老李的错误</td><td>看 BP 有 10 万，开了大量卖方仓位，占用 BP 80000</td></tr>
+<tr><td>事件</td><td>市场波动，券商提高保证金要求</td></tr>
+<tr><td>结果</td><td>BP 突然不够，被追加保证金，没钱追加 → 部分强平，<strong>亏 12000</strong></td></tr>
+</tbody></table></div>
+<p>老李的觉醒：<strong>「Buying Power 是借款额度，不是我的钱。我用 8 万 BP，实际是用 3 万本金 + 5 万借款，风险被杠杆放大。从此我改用风险预算思维——只看最坏亏多少，不看能借多少。」</strong></p>
+<p><strong>老李现在的规则</strong>：</p>
+<ol>
+<li>总风险预算 = 账户 20% = 10000</li>
+<li>每笔 ≤ 2% = 1000</li>
+<li>BP 占用 ≤ 50%（留足缓冲）</li>
+<li>高波动期降仓</li>
+</ol>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>用满 Buying Power</strong>：满仓 + 杠杆，风险被放大。正确做法：BP 占用 ≤ 50%。</li>
+<li><strong>把 BP 当风险承受力</strong>：BP 是借款，不是风险额度。正确做法：用风险预算思维。</li>
+<li><strong>卖方按资金占用算风险</strong>：保证金 ≠ 风险。正确做法：按最坏亏损算。</li>
+<li><strong>不留缓冲应对 Spike</strong>：保证金要求提高时被动。正确做法：留 50%+ BP。</li>
+<li><strong>不跟踪累计风险</strong>：开了很多笔却不知道总风险。正确做法：累计跟踪已用风险。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ 资金比例思维和风险预算思维有什么区别？</li>
+<li>☐ 为什么 Buying Power 是危险指标？</li>
+<li>☐ 风险预算如何运作（四步）？</li>
+<li>☐ 卖方的资金占用和风险有什么区别？</li>
+<li>☐ 如何应对保证金 Spike？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="long-vs-short-position-sizing.html" class="content-next-link" data-go="advanced:05-04">5.4 买方 vs 卖方仓位差异</a></li>
+<li>下一篇：<a href="scale-in-and-out-rules.html" class="content-next-link" data-go="advanced:05-06">5.6 加仓与减仓规则</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="long-vs-short-position-sizing.html">← 5.4 买方 vs 卖方的仓位逻辑差异（卖方要按「最坏情况」算）</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="scale-in-and-out-rules.html">5.6 加仓与减仓规则：盈利加、亏损绝不摊 →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/advanced/05-05">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script>window.__CF$cv$params={r:'a646f5793d33fbf8',t:'MTc5NjM0NjkxNA==',u:'01a23e9ea826749dab34db941a2964aa',ut:'CgY7fDRKbNabKvGWNf2DJ3l8aIZTG77KhClnd.3vIIU-1796346914-1.2.1.1-i4S2KKXr8RKtZDWJLCSlXP0XRpNYwVErys8DGfKEtJjAGPN3lGGTxUeOGHisnShhu5K.BHebAb37m3K1mULc9Dg_n_Cocg.tnlezkvfnm98',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f5793d33fbf8',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

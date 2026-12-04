@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.6 Black-Scholes 模型：不背公式，只讲直觉 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="2.6 Black-Scholes 模型：不背公式，只讲直觉。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/black-scholes-intuition.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2.6 Black-Scholes 模型：不背公式，只讲直觉 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="2.6 Black-Scholes 模型：不背公式，只讲直觉。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/black-scholes-intuition.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2.6 Black-Scholes 模型：不背公式，只讲直觉 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="2.6 Black-Scholes 模型：不背公式，只讲直觉。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"2.6 Black-Scholes 模型：不背公式，只讲直觉","description":"2.6 Black-Scholes 模型：不背公式，只讲直觉。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/black-scholes-intuition.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"2.6 Black-Scholes 模型：不背公式，只讲直觉","item":"https://lianyanshe.com/courses/us-options/black-scholes-intuition.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="2.6 Black-Scholes 模型：不背公式，只讲直觉" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 02-06 课</span>
+  </nav>
+  <h1>2.6 Black-Scholes 模型：不背公式，只讲直觉</h1>
+  <p class="lesson-lead">Black-Scholes 模型（BS 模型）是期权定价的「祖师爷公式」，它告诉你：给定股价、行权价、时间、波动率、利率，期权「应该」值多少钱。你不用背公式，但要懂它的直觉——它把期权价格拆成「内在</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：定价原理篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>Black-Scholes 模型（BS 模型）是期权定价的「祖师爷公式」，它告诉你：给定股价、行权价、时间、波动率、利率，期权「应该」值多少钱。你不用背公式，但要懂它的直觉——它把期权价格拆成「内在 + 时间价值」，并揭示了波动率是定价的灵魂。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>BS 模型的输入与输出</td><td>5 个输入 → 1 个输出（理论价）</td></tr>
+<tr><td>图 2</td><td>BS 理论价 vs 市场实际价</td><td>看到两者的偏离</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 280" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="280" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">BS 模型：输入 → 输出</text>
+      <rect x="40" y="60" width="160" height="28" rx="6" fill="#f5efe1" stroke="#d6c9aa"/>
+       <text x="120" y="80" fill="#2a2419" font-size="12" text-anchor="middle">S 现价</text><rect x="40" y="96" width="160" height="28" rx="6" fill="#f5efe1" stroke="#d6c9aa"/>
+       <text x="120" y="116" fill="#2a2419" font-size="12" text-anchor="middle">K 行权价</text><rect x="40" y="132" width="160" height="28" rx="6" fill="#f5efe1" stroke="#d6c9aa"/>
+       <text x="120" y="152" fill="#2a2419" font-size="12" text-anchor="middle">T 到期</text><rect x="40" y="168" width="160" height="28" rx="6" fill="#f5efe1" stroke="#d6c9aa"/>
+       <text x="120" y="188" fill="#2a2419" font-size="12" text-anchor="middle">σ 波动率</text><rect x="40" y="204" width="160" height="28" rx="6" fill="#f5efe1" stroke="#d6c9aa"/>
+       <text x="120" y="224" fill="#2a2419" font-size="12" text-anchor="middle">r 利率</text><rect x="520" y="60" width="160" height="28" rx="6" fill="#f5efe1" stroke="#b8763a"/>
+       <text x="600" y="80" fill="#2a2419" font-size="12" text-anchor="middle">理论价</text><rect x="520" y="96" width="160" height="28" rx="6" fill="#f5efe1" stroke="#b8763a"/>
+       <text x="600" y="116" fill="#2a2419" font-size="12" text-anchor="middle">Delta</text><rect x="520" y="132" width="160" height="28" rx="6" fill="#f5efe1" stroke="#b8763a"/>
+       <text x="600" y="152" fill="#2a2419" font-size="12" text-anchor="middle">Gamma</text><rect x="520" y="168" width="160" height="28" rx="6" fill="#f5efe1" stroke="#b8763a"/>
+       <text x="600" y="188" fill="#2a2419" font-size="12" text-anchor="middle">Theta</text><rect x="520" y="204" width="160" height="28" rx="6" fill="#f5efe1" stroke="#b8763a"/>
+       <text x="600" y="224" fill="#2a2419" font-size="12" text-anchor="middle">Vega</text>
+      <rect x="280" y="110" width="160" height="60" rx="12" fill="#b8763a"/>
+      <text x="360" y="145" fill="#fdfaf2" font-size="14" font-weight="700" text-anchor="middle">BS 模型</text>
+      <path d="M200,140 L280,140" stroke="#786747" stroke-width="2"/>
+      <path d="M440,140 L520,140" stroke="#786747" stroke-width="2"/>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">5 个输入 → 1 个输出（理论价）</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 300" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="300" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">BS 理论价 vs 市场价格</text>
+      <path d="M40.0,192.0 L50.9,185.3 L61.9,178.8 L72.8,172.6 L83.7,166.9 L94.7,161.8 L105.6,157.4 L116.5,153.9 L127.5,151.3 L138.4,149.6 L149.3,149.0 L160.3,149.3 L171.2,150.6 L182.1,152.8 L193.1,155.9 L204.0,159.7 L214.9,164.0 L225.9,168.8 L236.8,174.0 L247.7,179.2 L258.7,184.5 L269.6,189.5 L280.5,194.2 L291.5,198.4 L302.4,202.0 L313.3,204.8 L324.3,206.7 L335.2,207.8 L346.1,207.8 L357.1,206.9 L368.0,204.9 L378.9,202.0 L389.9,198.2 L400.8,193.6 L411.7,188.3 L422.7,182.5 L433.6,176.1 L444.5,169.5 L455.5,162.8 L466.4,156.2 L477.3,149.7 L488.3,143.7 L499.2,138.1 L510.1,133.2 L521.1,129.1 L532.0,125.8 L542.9,123.5 L553.9,122.2 L564.8,121.8 L575.7,122.5 L586.7,124.1 L597.6,126.5 L608.5,129.8 L619.5,133.8 L630.4,138.3 L641.3,143.2 L652.3,148.4 L663.2,153.7 L674.1,158.9 L685.1,163.8 L696.0,168.4 " fill="none" stroke="#4a7c8c" stroke-width="2.2"/>
+      <path d="M40.0,121.9 L50.9,116.7 L61.9,113.6 L72.8,112.8 L83.7,114.3 L94.7,118.0 L105.6,123.8 L116.5,131.5 L127.5,140.7 L138.4,151.1 L149.3,162.3 L160.3,173.8 L171.2,185.1 L182.1,195.9 L193.1,205.6 L204.0,214.0 L214.9,220.6 L225.9,225.2 L236.8,227.6 L247.7,227.8 L258.7,225.6 L269.6,221.3 L280.5,214.9 L291.5,206.8 L302.4,197.2 L313.3,186.5 L324.3,175.2 L335.2,163.7 L346.1,152.5 L357.1,141.9 L368.0,132.6 L378.9,124.7 L389.9,118.6 L400.8,114.6 L411.7,112.9 L422.7,113.4 L433.6,116.2 L444.5,121.2 L455.5,128.1 L466.4,136.7 L477.3,146.7 L488.3,157.6 L499.2,169.0 L510.1,180.4 L521.1,191.5 L532.0,201.7 L542.9,167.5 L553.9,174.9 L564.8,180.4 L575.7,183.7 L586.7,184.8 L597.6,183.6 L608.5,180.2 L619.5,174.6 L630.4,167.1 L641.3,158.1 L652.3,147.8 L663.2,136.7 L674.1,125.3 L685.1,113.9 L696.0,103.0 " fill="none" stroke="#b8763a" stroke-width="2.4"/>
+      <text x="696" y="58" fill="#4a7c8c" font-size="11" text-anchor="end">BS 理论</text>
+      <text x="696" y="74" fill="#b8763a" font-size="11" text-anchor="end">市场实际</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">看到两者的偏离</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、BS 模型是什么：期权定价的里程碑</h3>
+<p>1973 年，Fischer Black、Myron Scholes、Robert Merton 发表了期权定价公式（Scholes 和 Merton 因此获 1997 年诺贝尔经济学奖）。这个公式第一次给出了期权「应该值多少」的解析解，是金融工程的里程碑。</p>
+<p><strong>为什么重要</strong>：在 BS 之前，期权定价全靠经验和讨价还价；BS 之后，期权有了「理论锚」，市场效率大幅提升。现代期权市场（包括 IV 的概念）都建立在 BS 框架之上。</p>
+<h3>二、不背公式，看输入输出</h3>
+<p>BS 模型长这样（别怕，不用背）：</p>
+<pre class="lesson-code"><code>Call 价格 = S · N(d1) − K · e^(-rT) · N(d2)
+Put 价格  = K · e^(-rT) · N(-d2) − S · N(-d1)
+
+其中 d1、d2 是关于 S, K, T, r, σ 的复杂函数</code></pre>
+<p>你只需要记住它的<strong>输入和输出</strong>：</p>
+<pre class="lesson-code"><code>输入（5 个）                  输出
+┌──────────────────────┐    ┌──────────┐
+│ S：标的现价           │    │          │
+│ K：行权价             │ →  │ 期权理论价│
+│ T：到期时间           │    │          │
+│ r：无风险利率         │    └──────────┘
+│ σ：波动率             │
+└──────────────────────┘</code></pre>
+<p><strong>关键洞察</strong>：5 个输入里，4 个是「已知」的（股价、行权价、时间、利率），唯一「未知」的是波动率 σ。</p>
+<h3>三、BS 模型的核心逻辑（直觉版）</h3>
+<p>BS 模型本质在做一件事：<strong>计算「期权到期时变实值的概率」，再折现。</strong></p>
+<p>直觉理解：</p>
+<ol>
+<li><strong>概率加权</strong>：期权到期时可能变实值（赚钱）或虚值（不值钱）。BS 用对数正态分布算出「变实值的概率」</li>
+<li><strong>折现</strong>：未来的钱不如现在的钱值钱，所以要按无风险利率折现到现在</li>
+<li><strong>波动率决定分布</strong>：波动率越大，未来价格分布越「散」，期权变实值的概率越高，期权越贵</li>
+</ol>
+<p><strong>这就是为什么波动率是定价的灵魂</strong>——它决定了「未来价格分布的形状」，直接决定期权的期望价值。</p>
+<h3>四、BS 模型的「反向使用」：算 IV</h3>
+<p>这里有个绝妙的反转：</p>
+<ul>
+<li>正向用：输入波动率 σ → 输出理论价</li>
+<li><strong>反向用：输入市场实际价 → 反推 IV</strong></li>
+</ul>
+<p>实务中，我们几乎不用 BS 正向算理论价（因为市场价才是真实价格），而是<strong>用 BS 反向算 IV</strong>——把市场报价代回去，解出市场「隐含」的波动率。这就是 IV（隐含波动率）的由来（详见 2.3）。</p>
+<p><strong>所以 BS 模型在现代实务中的主要作用，是把期权报价「翻译」成 IV 这个可比指标。</strong></p>
+<h3>五、BS 模型的假设与局限</h3>
+<p>BS 模型是伟大的，但它建立在一系列「理想化假设」上，这些假设在现实中不成立：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>假设</th><th>现实</th><th>后果</th></tr></thead><tbody>
+<tr><td>波动率恒定</td><td>波动率时刻变化</td><td>产生波动率微笑/偏斜</td></tr>
+<tr><td>价格连续变动（无跳空）</td><td>股票经常跳空（财报、利空）</td><td>低估尾部风险</td></tr>
+<tr><td>无股息</td><td>美股有股息</td><td>需用 Black-Scholes-Merton 修正版</td></tr>
+<tr><td>欧式期权（仅到期行权）</td><td>美股是美式（可提前行权）</td><td>需用二叉树等模型修正</td></tr>
+<tr><td>交易无成本、无税</td><td>有手续费、有税</td><td>小幅偏差</td></tr>
+<tr><td>利率恒定</td><td>利率会变</td><td>影响极小，可忽略</td></tr>
+</tbody></table></div>
+<p><strong>最重要的局限是「波动率恒定」假设</strong>。现实中波动率会变，这就是为什么会有波动率微笑/偏斜（2.5）——市场用不同行权价对应不同 IV 的方式，来「修正」BS 模型的这个缺陷。</p>
+<h3>六、BS 模型 vs 实际市场价</h3>
+<p>如果用同一个 IV 代入 BS 算所有行权价的理论价，你会发现：</p>
+<ul>
+<li>平值附近：BS 价 ≈ 市场价（吻合得好）</li>
+<li>深度实值/虚值：BS 价 ≠ 市场价（偏离明显）</li>
+</ul>
+<p><strong>偏离的原因就是波动率偏斜</strong>——市场实际给不同行权价不同的 IV，而 BS 假设单一 IV。</p>
+<p>所以实务中，大家不用「BS + 单一 IV」，而是用「BS + 每个行权价对应的实际 IV」（即波动率曲面）。这是进阶话题，新手了解即可。</p>
+<h3>七、BS 之外的其他模型</h3>
+<p>为了修正 BS 的局限，金融界发展了多种模型：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>模型</th><th>修正点</th><th>适用</th></tr></thead><tbody>
+<tr><td><strong>Black-Scholes-Merton (BSM)</strong></td><td>加入股息</td><td>含股息股票</td></tr>
+<tr><td><strong>二叉树模型 (Binomial)</strong></td><td>支持美式提前行权</td><td>美式期权</td></tr>
+<tr><td><strong>Heston 模型</strong></td><td>波动率随机变化</td><td>波动率衍生品</td></tr>
+<tr><td><strong>局部波动率模型</strong></td><td>拟合波动率偏斜</td><td>做市商</td></tr>
+<tr><td><strong>Monte Carlo 模拟</strong></td><td>复杂路径依赖</td><td>异式期权</td></tr>
+</tbody></table></div>
+<p><strong>新手结论</strong>：你不需要会用这些模型。券商的期权链已经用这些模型算好了 IV 和 Greeks，你只需要<strong>读懂它们、会用它们做决策</strong>。BS 给你的是「理解期权定价的框架」，不是「你要手算的工具」。</p>
+<h3>八、BS 模型给你的三个实战启示</h3>
+<ol>
+<li><strong>波动率是定价的灵魂</strong>：5 个输入里只有波动率是「未知」的，它决定了期权价格的主要不确定性。所以关注 IV 比关注其他更重要。</li>
+<li><strong>时间价值有数学结构</strong>：BS 揭示了时间价值 ≈ √T 的衰减规律（详见 2.2），这不是经验，是数学。</li>
+<li><strong>期权价格 = 概率 × 收益的折现</strong>：本质是在算期望值。这呼应了模块九要讲的「概率思维」（9.3）。</li>
+</ol>
+<hr>
+<h3>老李案例</h3>
+<p>老李第一次听说 BS 模型时吓得想放弃学期权：「我一个散户，要算这么复杂的公式？」</p>
+<p>后来他明白了：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody>
+<tr><td>老李的误区</td><td>以为要手算 BS 公式</td></tr>
+<tr><td>真相</td><td>券商已经算好，他只要读懂 IV 和 Greeks</td></tr>
+<tr><td>老李的实际收益</td><td>理解 BS 后，更懂得为什么 IV 重要</td></tr>
+</tbody></table></div>
+<p>老李做了一笔「验证 BS 直觉」的交易：</p>
+<ul>
+<li>某股现价 100，他用券商工具查到 100C（30 天）IV 30%</li>
+<li>他把 IV 改成 40% 模拟，理论价从 3.5 涨到 4.6</li>
+<li>他把到期日改成 60 天模拟，理论价从 3.5 涨到 5.0</li>
+</ul>
+<p><strong>老李的领悟</strong>：「我不算公式，但 BS 让我直观看到——IV 升 10 个点，期权贵 30%；时间翻倍，期权贵 40%。这些比例感，就是我做决策的锚。」</p>
+<p>他总结出三句话：</p>
+<ol>
+<li><strong>波动率 + 时间，是期权定价的两大杠杆</strong>（比方向还重要）</li>
+<li><strong>BS 不是用来算的，是用来「理解」的</strong></li>
+<li><strong>真正干活的是 IV 和 Greeks，券商帮你算好了</strong></li>
+</ol>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>被公式吓退</strong>：以为学期权要先学高数。正确做法：理解输入输出和直觉即可，不用手算。</li>
+<li><strong>迷信 BS 理论价</strong>：BS 有假设缺陷，深度实/虚值偏离大。正确做法：以市场实际价为准，BS 用于理解而非定价。</li>
+<li><strong>忽视波动率可变</strong>：用单一 IV 给整个期权链定价。正确做法：每个行权价用对应 IV。</li>
+<li><strong>用欧式 BS 给美式期权定价</strong>：美股个股期权是美式，提前行权会让 BS 偏低。正确做法：用券商提供的修正后 Greeks。</li>
+<li><strong>以为 BS 能预测价格</strong>：BS 是定价框架，不是预测工具。期权价格最终由市场供需决定。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ BS 模型的 5 个输入是什么？哪个是「未知」的？</li>
+<li>☐ BS 模型在实务中如何「反向使用」得出 IV？</li>
+<li>☐ BS 模型最重要的假设局限是什么？产生了什么现象？</li>
+<li>☐ 为什么不用手算 BS 公式？</li>
+<li>☐ BS 模型给你的三个实战启示是什么？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="volatility-smile-curve.html" class="content-next-link" data-go="beginner:02-05">2.5 波动率微笑与偏斜</a></li>
+<li>下一篇模块：<a href="delta-greek.html" class="content-next-link" data-go="beginner:03-01">3.1 Delta</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="volatility-smile-curve.html">← 2.5 波动率微笑与偏斜：为什么虚值 Put 通常更贵</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="delta-greek.html">3.1 Delta：方向 + 到期实值概率 + 对冲比率（一身三职） →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/beginner/02-06">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script>window.__CF$cv$params={r:'a646f30b9f992abc',t:'MTc5NjM0NjgxNQ==',u:'01a23e9d236d76cdb6beff0c764f8800',ut:'Ta1mU0wb9pkkoMrAE3ToClKER8G4wW2v7_5A3oDPakg-1796346815-1.2.1.1-68D6ZpO47ReMG7eBqTKljsafpcMnJ9Wg7LXjw5JKUCATZOWF3GBBtdB_2l4LCnfqifbihofATpLPfqKspmwHSUpRvaCGToQGdAfP0YztCnA',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f30b9f992abc',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9.5 不同市场环境（牛/熊/震荡/高 IV/低 IV）的策略选择表 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="9.5 不同市场环境（牛/熊/震荡/高 IV/低 IV）的策略选择表。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/market-regime-strategy-table.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="9.5 不同市场环境（牛/熊/震荡/高 IV/低 IV）的策略选择表 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="9.5 不同市场环境（牛/熊/震荡/高 IV/低 IV）的策略选择表。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/market-regime-strategy-table.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="9.5 不同市场环境（牛/熊/震荡/高 IV/低 IV）的策略选择表 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="9.5 不同市场环境（牛/熊/震荡/高 IV/低 IV）的策略选择表。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"9.5 不同市场环境（牛/熊/震荡/高 IV/低 IV）的策略选择表","description":"9.5 不同市场环境（牛/熊/震荡/高 IV/低 IV）的策略选择表。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/market-regime-strategy-table.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"9.5 不同市场环境（牛/熊/震荡/高 IV/低 IV）的策略选择表","item":"https://lianyanshe.com/courses/us-options/market-regime-strategy-table.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="9.5 不同市场环境（牛/熊/震荡/高 IV/低 IV）的策略选择表" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 09-05 课</span>
+  </nav>
+  <h1>9.5 不同市场环境（牛/熊/震荡/高 IV/低 IV）的策略选择表</h1>
+  <p class="lesson-lead">没有「万能策略」，只有「匹配环境的策略」。牛市用买方/牛市价差，熊市用买方/熊市价差，震荡用 Iron Condor/CSP，高 IV 偏卖方，低 IV 偏买方。先判断环境，再选策略——这是模块四速查</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：交易系统与心法篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>没有「万能策略」，只有「匹配环境的策略」。牛市用买方/牛市价差，熊市用买方/熊市价差，震荡用 Iron Condor/CSP，高 IV 偏卖方，低 IV 偏买方。先判断环境，再选策略——这是模块四速查表的实战版，也是交易系统的「策略调度中枢」。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>市场环境矩阵（方向 × IV）</td><td>四象限</td></tr>
+<tr><td>图 2</td><td>策略选择总表</td><td>环境到策略的映射</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 340" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="340" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="32" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">方向 × 波动率 四象限</text>
+      <rect x="60" y="70" width="290" height="100" rx="10" fill="#f5efe1" stroke="#d6c9aa"/>
+      <text x="205" y="110" fill="#2a2419" font-size="13" text-anchor="middle" font-family="system-ui,sans-serif">看涨 + IV 低</text><text x="205" y="126" fill="#2a2419" font-size="13" text-anchor="middle" font-family="system-ui,sans-serif">买 Call / 牛价差</text>
+    
+      <rect x="370" y="70" width="290" height="100" rx="10" fill="#f5efe1" stroke="#d6c9aa"/>
+      <text x="515" y="110" fill="#2a2419" font-size="13" text-anchor="middle" font-family="system-ui,sans-serif">看涨 + IV 高</text><text x="515" y="126" fill="#2a2419" font-size="13" text-anchor="middle" font-family="system-ui,sans-serif">卖 Put / CC</text>
+    
+      <rect x="60" y="190" width="290" height="100" rx="10" fill="#f5efe1" stroke="#d6c9aa"/>
+      <text x="205" y="230" fill="#2a2419" font-size="13" text-anchor="middle" font-family="system-ui,sans-serif">看跌 + IV 低</text><text x="205" y="246" fill="#2a2419" font-size="13" text-anchor="middle" font-family="system-ui,sans-serif">买 Put / 熊价差</text>
+    
+      <rect x="370" y="190" width="290" height="100" rx="10" fill="#f5efe1" stroke="#d6c9aa"/>
+      <text x="515" y="230" fill="#2a2419" font-size="13" text-anchor="middle" font-family="system-ui,sans-serif">看跌 + IV 高</text><text x="515" y="246" fill="#2a2419" font-size="13" text-anchor="middle" font-family="system-ui,sans-serif">买保护 / 谨慎</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">四象限</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 270" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="270" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="32" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">策略速查（方向 × IV）</text><rect x="24" y="58" width="224" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="136" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">场景</text><rect x="248" y="58" width="224" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="360" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">优先策略</text><rect x="472" y="58" width="224" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="584" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">避免</text><rect x="24" y="94" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="136" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">温和看涨</text><rect x="248" y="94" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="360" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">牛价差 / CSP</text><rect x="472" y="94" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="584" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">裸买远月</text><rect x="24" y="130" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="136" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">大涨预期</text><rect x="248" y="130" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="360" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">Long Call</text><rect x="472" y="130" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="584" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">卖 Call</text><rect x="24" y="166" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="136" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">震荡高 IV</text><rect x="248" y="166" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="360" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">Iron Condor</text><rect x="472" y="166" width="224" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="584" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">Long Straddle</text><rect x="24" y="202" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="136" y="226" fill="#5e4f37" font-size="12" text-anchor="middle">财报前</text><rect x="248" y="202" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="360" y="226" fill="#5e4f37" font-size="12" text-anchor="middle">观望 / 卖波动</text><rect x="472" y="202" width="224" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="584" y="226" fill="#5e4f37" font-size="12" text-anchor="middle">买跨式赌方向</text>
+    </svg></div>
+  <figcaption class="lesson-chart-cap">环境到策略的映射</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、判断市场环境的两个维度</h3>
+<h4>维度 ①：方向（趋势）</h4>
+<ul>
+<li><strong>牛市</strong>：标的上升趋势</li>
+<li><strong>熊市</strong>：标的下降趋势</li>
+<li><strong>震荡</strong>：标的横盘区间</li>
+</ul>
+<h4>维度 ②：波动率（IV）</h4>
+<ul>
+<li><strong>高 IV</strong>：IV Rank &gt; 50（期权贵）</li>
+<li><strong>低 IV</strong>：IV Rank &lt; 30（期权便宜）</li>
+</ul>
+<p>两维交叉，形成四象限：</p>
+<div class="lesson-table-wrap"><table ><thead><tr><th></th><th>高 IV</th><th>低 IV</th></tr></thead><tbody><tr><td>牛市</td><td>高 IV 牛市<br>卖方牛市价差<br>CSP</td><td>低 IV 牛市<br>买 Call<br>牛市价差</td></tr><tr><td>震荡</td><td>高 IV 震荡<br>Iron Condor<br>Iron Butterfly</td><td>低 IV 震荡<br>观望/日历价差</td></tr><tr><td>熊市</td><td>高 IV 熊市<br>卖方熊市价差</td><td>低 IV 熊市<br>买 Put<br>熊市价差</td></tr></tbody></table></div>
+<h3>二、牛市环境的策略</h3>
+<h4>低 IV 牛市（最佳买方环境）</h4>
+<p><strong>特征</strong>：上升趋势 + IV 低（期权便宜）</p>
+<p><strong>推荐策略</strong>：</p>
+<ul>
+<li><strong>Long Call</strong>：低成本博大涨</li>
+<li><strong>Bull Call Spread</strong>：温和看多，风险封顶</li>
+<li><strong>Risk Reversal</strong>：低成本做多</li>
+</ul>
+<p><strong>理由</strong>：低 IV 买方占优，牛市方向有利。</p>
+<h4>高 IV 牛市</h4>
+<p><strong>特征</strong>：上升趋势 + IV 高（期权贵）</p>
+<p><strong>推荐策略</strong>：</p>
+<ul>
+<li><strong>CSP</strong>：温和看多，收高 IV 权利金 + 想接货</li>
+<li><strong>Bull Put Spread</strong>（贷方）：温和看多，赚 IV 降</li>
+<li><strong>Covered Call</strong>：持股增收</li>
+</ul>
+<p><strong>理由</strong>：高 IV 卖方占优，牛市方向有利，但要封顶风险。</p>
+<h3>三、震荡环境的策略</h3>
+<h4>高 IV 震荡（卖方天堂）</h4>
+<p><strong>特征</strong>：横盘 + IV 高</p>
+<p><strong>推荐策略</strong>：</p>
+<ul>
+<li><strong>Iron Condor</strong> ⭐：区间震荡 + 赚 IV 降</li>
+<li><strong>Iron Butterfly</strong>：精准横盘</li>
+<li><strong>Calendar Spread</strong>：赚 Theta 差</li>
+</ul>
+<p><strong>理由</strong>：高 IV + 横盘 = 卖方完美环境。赚 Theta + Vega。</p>
+<h4>低 IV 震荡（最难赚钱）</h4>
+<p><strong>特征</strong>：横盘 + IV 低</p>
+<p><strong>推荐策略</strong>：</p>
+<ul>
+<li><strong>观望</strong>：低 IV + 横盘，机会少</li>
+<li><strong>Calendar Spread</strong>：温和赚 Theta</li>
+<li><strong>等待突破</strong>：等方向出来再做</li>
+</ul>
+<p><strong>理由</strong>：低 IV + 横盘，买方没方向、卖方没权利金。最好观望。</p>
+<h3>四、熊市环境的策略</h3>
+<h4>低 IV 熊市</h4>
+<p><strong>特征</strong>：下降趋势 + IV 低</p>
+<p><strong>推荐策略</strong>：</p>
+<ul>
+<li><strong>Long Put</strong>：低成本博大跌</li>
+<li><strong>Bear Put Spread</strong>：温和看空，风险封顶</li>
+<li><strong>持股 Collar</strong>：保护持股</li>
+</ul>
+<p><strong>理由</strong>：低 IV 买方占优，熊市方向有利。</p>
+<h4>高 IV 熊市（最危险环境）</h4>
+<p><strong>特征</strong>：下降趋势 + IV 高（通常伴随恐慌）</p>
+<p><strong>推荐策略</strong>：</p>
+<ul>
+<li><strong>Bear Call Spread</strong>（贷方）：温和看空，赚 IV 降</li>
+<li><strong>Collar</strong>：保护持股</li>
+<li><strong>降仓/空仓</strong>：高 IV 熊市风险大</li>
+</ul>
+<p><strong>理由</strong>：高 IV 熊市通常伴随恐慌，波动剧烈。卖方要谨慎（方向风险大），买方 IV 高（贵）。最安全是降仓。</p>
+<h3>五、特殊环境：财报季</h3>
+<p><strong>特征</strong>：IV 极高 + 跳空风险</p>
+<p><strong>推荐策略</strong>：详见模块七</p>
+<ul>
+<li><strong>Iron Condor</strong>：赚 IV Crush（小仓位）</li>
+<li><strong>Collar</strong>：持股保护</li>
+<li><strong>降仓</strong>：&lt; 15%</li>
+</ul>
+<p><strong>避免</strong>：买方（IV Crush 必杀）</p>
+<h3>六、完整策略选择总表</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>环境</th><th>方向</th><th>IV</th><th>首选策略</th><th>备选</th></tr></thead><tbody>
+<tr><td>牛市</td><td>多</td><td>低</td><td>Long Call</td><td>Bull Call Spread</td></tr>
+<tr><td>牛市</td><td>多</td><td>高</td><td>CSP</td><td>Bull Put Spread</td></tr>
+<tr><td>震荡</td><td>中</td><td>高</td><td>Iron Condor</td><td>Iron Butterfly</td></tr>
+<tr><td>震荡</td><td>中</td><td>低</td><td>观望</td><td>Calendar</td></tr>
+<tr><td>熊市</td><td>空</td><td>低</td><td>Long Put</td><td>Bear Put Spread</td></tr>
+<tr><td>熊市</td><td>空</td><td>高</td><td>Bear Call Spread</td><td>降仓</td></tr>
+<tr><td>财报</td><td>不定</td><td>极高</td><td>Iron Condor（小）</td><td>Collar / 降仓</td></tr>
+<tr><td>恐慌</td><td>不定</td><td>极高</td><td>降仓</td><td>Collar</td></tr>
+</tbody></table></div>
+<h3>七、如何判断当前市场环境</h3>
+<h4>判断方向（趋势）</h4>
+<ul>
+<li><strong>均线系统</strong>：股价在 200 日均线上方 = 牛市</li>
+<li><strong>趋势线</strong>：上升/下降趋势线</li>
+<li><strong>市场宽度</strong>：上涨股票占比</li>
+</ul>
+<h4>判断 IV</h4>
+<ul>
+<li><strong>VIX 指数</strong>：&lt; 20 低，&gt; 30 高（详见 2.3）</li>
+<li><strong>个股 IV Rank</strong>：&lt; 30 低，&gt; 50 高</li>
+<li><strong>IV vs HV</strong>：IV Premium（详见 2.4）</li>
+</ul>
+<h3>八、环境会变化，策略要调整</h3>
+<p>市场环境不是固定的，会切换：</p>
+<ul>
+<li>牛市 → 转震荡 → 转熊市</li>
+<li>低 IV → 升高 → 回落</li>
+</ul>
+<p><strong>交易者要动态判断环境，调整策略</strong>：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>环境变化</th><th>策略调整</th></tr></thead><tbody>
+<tr><td>牛市转震荡</td><td>从 Long Call 转 Iron Condor</td></tr>
+<tr><td>低 IV 升高</td><td>从买方转卖方</td></tr>
+<tr><td>震荡转突破</td><td>从 Iron Condor 转方向性</td></tr>
+<tr><td>牛市转熊市</td><td>从多头策略转空头/保护</td></tr>
+</tbody></table></div>
+<p><strong>定期（每周）评估环境，调整策略库权重。</strong></p>
+<h3>九、环境判断的常见误区</h3>
+<h4>误区 ①：用单一指标</h4>
+<p>只用 VIX 或只用均线，不够全面。<strong>综合判断</strong>。</p>
+<h4>误区 ②：固执己见</h4>
+<p>环境变了，但还坚持原判断。<strong>跟随市场，不固执</strong>。</p>
+<h4>误区 ③：频繁切换</h4>
+<p>环境短期波动就频繁换策略。<strong>给环境时间，避免过度反应</strong>。</p>
+<h4>误区 ④：忽视大环境</h4>
+<p>只看个股，忽视大盘环境。<strong>大盘环境是基础</strong>。</p>
+<h3>十、把环境判断纳入交易系统</h3>
+<p>回顾 9.1 的交易系统五要素，环境判断属于「信号」：</p>
+<ol>
+<li>每周评估市场环境（方向 + IV）</li>
+<li>根据环境调整策略库权重</li>
+<li>信号要匹配当前环境</li>
+<li>环境变化时主动调整持仓</li>
+</ol>
+<p><strong>这让你的系统始终「匹配」市场，而不是逆市场而动。</strong></p>
+<hr>
+<h3>老李案例</h3>
+<p>老李的「环境适配」实战：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>时期</th><th>环境</th><th>老李的策略</th><th>结果</th></tr></thead><tbody>
+<tr><td>2023 牛市 + 低 IV</td><td>牛/低</td><td>Long Call + Bull Spread</td><td>赚</td></tr>
+<tr><td>2024 转震荡 + IV 升</td><td>震荡/高</td><td>Iron Condor + CSP</td><td>赚</td></tr>
+<tr><td>某次熊市反弹</td><td>熊/低</td><td>Long Put</td><td>赚</td></tr>
+<tr><td>财报季</td><td>高 IV</td><td>降仓 + Collar</td><td>保本</td></tr>
+</tbody></table></div>
+<p><strong>老李的复盘</strong>：「我不追求『最佳策略』，我追求『最匹配策略』。环境变了我就换策略，不固执。牛市我做多，震荡我收租，熊市我做空/保护，财报我降仓。跟着环境走，不跟情绪走。」</p>
+<p><strong>老李的每周例行</strong>：</p>
+<ul>
+<li>周日晚上评估市场环境</li>
+<li>判断方向（均线/趋势）</li>
+<li>判断 IV（VIX + 个股 IV Rank）</li>
+<li>调整下周策略权重</li>
+<li>写进交易计划</li>
+</ul>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>逆环境交易</strong>：熊市硬做多。正确做法：匹配环境。</li>
+<li><strong>只用单一策略</strong>：环境变了不换。正确做法：动态调整。</li>
+<li><strong>频繁切换</strong>：过度反应。正确做法：给环境时间。</li>
+<li><strong>忽视大盘</strong>：只看个股。正确做法：大盘优先。</li>
+<li><strong>固执己见</strong>：不跟随市场。正确做法：谦逊，跟随。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ 判断市场环境的两个维度是什么？</li>
+<li>☐ 牛市 + 低 IV 推荐什么策略？高 IV 呢？</li>
+<li>☐ 震荡 + 高 IV 推荐什么策略？</li>
+<li>☐ 熊市 + 高 IV 为什么最危险？</li>
+<li>☐ 如何把环境判断纳入交易系统？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="emotion-management-trading.html" class="content-next-link" data-go="advanced:09-04">9.4 情绪管理</a></li>
+<li>下一篇模块：<a href="tools-and-data-sources.html" class="content-next-link" data-go="advanced:10-01">10.1 常用工具与数据源</a></li>
+<li>相关：<a href="strategy-cheatsheet.html" class="content-next-link" data-go="advanced:04-12">4.12 策略速查表</a></li>
+<li>相关：<a href="earnings-strategy-matrix.html" class="content-next-link" data-go="advanced:07-03">7.3 财报季策略矩阵</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="emotion-management-trading.html">← 9.4 情绪管理：贪婪（重仓）/ 恐惧（不止损）/ 侥幸（Roll 死扛）</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="tools-and-data-sources.html">10.1 常用工具与数据源：IV Rank、期权链、波动率排名、Greeks 计算器 →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/implied-volatility.html">隐含波动率 IV 是什么？为什么会影响期权价格？</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/advanced/09-05">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>window.__CF$cv$params={r:'a646f4c81deb0432',t:'MTc5NjM0Njg4Ng==',u:'01a23e9e393876eda7fe560985d1fc19',ut:'dlyejHPG_cyr.sdayewwrwq0fZRvCVpQjtCqHoWSfdw-1796346886-1.2.1.1-dwdBHCmWW91jo_5vIO2ehKqfYaWvKBJSVSBTedMpQerg2KqgExohzS7ugbwt0ThRMz3B.TVW3p9OFLImPAfus99ZIqmvnm0ohiucc47bAQg',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f4c81deb0432',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>

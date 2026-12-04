@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4.11 Risk Reversal：低成本博方向 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="4.11 Risk Reversal：低成本博方向。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/risk-reversal-strategy.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="4.11 Risk Reversal：低成本博方向 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="4.11 Risk Reversal：低成本博方向。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/risk-reversal-strategy.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="4.11 Risk Reversal：低成本博方向 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="4.11 Risk Reversal：低成本博方向。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"4.11 Risk Reversal：低成本博方向","description":"4.11 Risk Reversal：低成本博方向。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/risk-reversal-strategy.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"4.11 Risk Reversal：低成本博方向","item":"https://lianyanshe.com/courses/us-options/risk-reversal-strategy.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="4.11 Risk Reversal：低成本博方向" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 04-11 课</span>
+  </nav>
+  <h1>4.11 Risk Reversal：低成本博方向</h1>
+  <p class="lesson-lead">Risk Reversal = 卖虚值 Put + 买虚值 Call，利用波动率偏斜（Put 贵于 Call），用卖 Put 的权利金补贴买 Call 的成本，几乎「零成本或净收入」建立多头头寸。它是</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：交易策略大全篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>Risk Reversal = 卖虚值 Put + 买虚值 Call，利用波动率偏斜（Put 贵于 Call），用卖 Put 的权利金补贴买 Call 的成本，几乎「零成本或净收入」建立多头头寸。它是看多但资金有限时的精巧工具——但卖 Put 那侧的风险别忘了。</strong></blockquote>
+<hr>
+<h2>一、策略速览</h2>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody>
+<tr><td><strong>结构</strong></td><td>卖虚值 Put + 买虚值 Call（同行权日）</td></tr>
+<tr><td><strong>适用场景</strong></td><td>看多，但想低成本建仓</td></tr>
+<tr><td><strong>最大收益</strong></td><td>无限（Call 侧）</td></tr>
+<tr><td><strong>最大亏损</strong></td><td>Put 行权价 − 净收入（较大）</td></tr>
+<tr><td><strong>净 Greeks</strong></td><td>+Delta, Gamma 中性偏正, Theta 微, Vega 微负</td></tr>
+</tbody></table></div>
+<hr>
+<h2>二、核心逻辑：利用波动率偏斜</h2>
+<p>回顾 2.5：<strong>股票期权的虚值 Put 通常比虚值 Call 贵</strong>（市场怕跌，给下跌保护定价高）。</p>
+<p>Risk Reversal 利用这个偏斜：</p>
+<ul>
+<li>卖虚值 Put（贵的）→ 收较多权利金</li>
+<li>买虚值 Call（便宜的）→ 付较少权利金</li>
+<li><strong>净效果</strong>：权利金相抵后，可能是零成本甚至净收入</li>
+</ul>
+<p><strong>你用「卖保险（Put）的钱」买了「上涨入场券（Call）」</strong>。</p>
+<hr>
+<h2>三、盈亏结构（标的 100，卖 90P 收 3，买 110C 花 2，净收入 1）</h2>
+<div class="lesson-table-wrap"><table><thead><tr><th>到期标的价</th><th>盈亏</th></tr></thead><tbody>
+<tr><td>&lt; 90</td><td>亏损（Put 侧，类似接货亏损）</td></tr>
+<tr><td>90–110</td><td>微赚（净权利金）</td></tr>
+<tr><td>&gt; 110</td><td>越涨越赚（Call 侧，无限）</td></tr>
+</tbody></table></div>
+<p><strong>形态</strong>：下方有较大风险（卖 Put），上方收益无限（买 Call），中间小赚。</p>
+<hr>
+<h2>四、本质：合成多头 + 卖保险</h2>
+<p>Risk Reversal 可以拆解为：</p>
+<ul>
+<li>买 Call + 卖 Put ≈ <strong>合成多头</strong>（Synthetic Long，类似持有股票）</li>
+<li>但行权价都虚值，所以是「打折版的多头」</li>
+</ul>
+<p><strong>心态</strong>：你本质上是个多头，但用卖 Put 的钱降低了做多成本。代价是：如果标的暴跌，你要承担 Put 的接货亏损。</p>
+<hr>
+<h2>五、适用场景</h2>
+<ol>
+<li><strong>强烈看多 + 资金有限</strong>：低成本建立大敞口</li>
+<li><strong>高 IV 环境</strong>：Put 权利金丰厚，补贴效果好</li>
+<li><strong>波动率偏斜明显</strong>：股票典型形态</li>
+<li><strong>想替代持股</strong>：用更少资金获得类似多头敞口</li>
+</ol>
+<hr>
+<h2>六、风险与注意事项</h2>
+<h3>风险 ①：卖 Put 一侧亏损大</h3>
+<p>如果标的暴跌，你卖 Put 要接货，亏损可能很大（最大 = Put 行权价 − 净收入）。</p>
+<p><strong>对策</strong>：</p>
+<ul>
+<li>只在你「愿意接货」的价位卖 Put</li>
+<li>确保有足够保证金接货</li>
+<li>或做成 Risk Reversal + 买更虚值 Put（变成牛市价差 + Call，封顶风险）</li>
+</ul>
+<h3>风险 ②：保证金占用</h3>
+<p>卖 Put 要冻结保证金，不是「零成本」就无负担。</p>
+<h3>风险 ③：需要权限</h3>
+<p>卖 Put 需要 Level 2+，且要有现金担保（CSP 形式）。</p>
+<hr>
+<h2>七、变形与对冲</h2>
+<ul>
+<li><strong>熊市版 Risk Reversal</strong>：卖虚值 Call + 买虚值 Put（看空）</li>
+<li><strong>封顶版</strong>：再加一条买虚值 Put，把卖 Put 的风险封顶（变成有保护的组合）</li>
+</ul>
+<hr>
+<h3>老李案例</h3>
+<p>老李强烈看多 <a href="https://lianyanshe.com/stockanalysis/?ticker=MSFT">MSFT</a>（400 美元），但不想花 4 万美元买 100 股：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody>
+<tr><td>标的</td><td>MSFT 400</td></tr>
+<tr><td>操作</td><td>卖 370P（收 6）+ 买 430C（花 4），净收入 2</td></tr>
+<tr><td>心理准备</td><td>跌到 370 愿意接货</td></tr>
+<tr><td>结果</td><td>MSFT 涨到 450，Call 内在价值 20，<strong>赚 (20+2)×100 = 2200</strong></td></tr>
+<tr><td>对比</td><td>如果买股票赚 (450−400)×100 = 5000，但老李没那么多资金</td></tr>
+</tbody></table></div>
+<p><strong>老李的复盘</strong>：「Risk Reversal 让我用接近零成本，建立了跟持股差不多的多头敞口。杠杆比直接买股票大，但前提是『跌了我愿意接货』。我把它当成『带杠杆的限价接货单』。」</p>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>忽视卖 Put 风险</strong>：以为「零成本」就无风险。正确做法：卖 Put 侧要按接货风险评估。</li>
+<li><strong>在不想持有的股票上做</strong>：被接货后套牢。正确做法：只做愿意持有的股票。</li>
+<li><strong>保证金不足</strong>：卖 Put 冻结保证金，可能影响其他操作。正确做法：预留充足保证金。</li>
+<li><strong>IV 低时做</strong>：偏斜不明显，补贴效果差。正确做法：高 IV + 偏斜明显时做。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ Risk Reversal 的结构是什么？</li>
+<li>☐ 它如何利用波动率偏斜实现「低成本」？</li>
+<li>☐ 它的最大风险在哪一侧？</li>
+<li>☐ 什么场景适合 Risk Reversal？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="collar-strategy.html" class="content-next-link" data-go="advanced:04-10">4.10 Collar</a></li>
+<li>下一篇：<a href="strategy-cheatsheet.html" class="content-next-link" data-go="advanced:04-12">4.12 策略速查表</a></li>
+<li>相关：<a href="volatility-smile-curve.html" class="content-next-link" data-go="beginner:02-05">2.5 波动率微笑与偏斜</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+<h3>本篇图表</h3>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 340" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="340" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Risk Reversal 收益图</text>
+      
+      <line x1="56" y1="174" x2="696" y2="174" stroke="#8a7958" stroke-width="1.2"/>
+      <line x1="56" y1="48" x2="56" y2="300" stroke="#e8dcc4" stroke-width="1"/>
+      <text x="696" y="168" fill="#786747" font-size="10" text-anchor="end">标的价格 →</text>
+      <text x="60" y="60" fill="#786747" font-size="10">盈亏</text>
+    
+      <path d="M56.0,283.6 L62.4,280.6 L68.8,277.6 L75.2,274.6 L81.6,271.6 L88.0,268.6 L94.4,265.6 L100.8,262.6 L107.2,259.7 L113.6,256.7 L120.0,253.7 L126.4,250.7 L132.8,247.7 L139.2,244.7 L145.6,241.7 L152.0,238.7 L158.4,235.8 L164.8,232.8 L171.2,229.8 L177.6,226.8 L184.0,223.8 L190.4,220.8 L196.8,217.8 L203.2,214.8 L209.6,211.8 L216.0,208.9 L222.4,205.9 L228.8,202.9 L235.2,199.9 L241.6,196.9 L248.0,193.9 L254.4,190.9 L260.8,187.9 L267.2,185.0 L273.6,182.0 L280.0,179.0 L286.4,176.0 L292.8,174.0 L299.2,174.0 L305.6,174.0 L312.0,174.0 L318.4,174.0 L324.8,174.0 L331.2,174.0 L337.6,174.0 L344.0,174.0 L350.4,174.0 L356.8,174.0 L363.2,174.0 L369.6,174.0 L376.0,174.0 L382.4,174.0 L388.8,174.0 L395.2,174.0 L401.6,174.0 L408.0,174.0 L414.4,174.0 L420.8,174.0 L427.2,174.0 L433.6,174.0 L440.0,174.0 L446.4,174.0 L452.8,174.0 L459.2,174.0 L465.6,172.0 L472.0,169.0 L478.4,166.0 L484.8,163.0 L491.2,160.1 L497.6,157.1 L504.0,154.1 L510.4,151.1 L516.8,148.1 L523.2,145.1 L529.6,142.1 L536.0,139.1 L542.4,136.2 L548.8,133.2 L555.2,130.2 L561.6,127.2 L568.0,124.2 L574.4,121.2 L580.8,118.2 L587.2,115.2 L593.6,112.2 L600.0,109.3 L606.4,106.3 L612.8,103.3 L619.2,100.3 L625.6,97.3 L632.0,94.3 L638.4,91.3 L644.8,88.3 L651.2,85.4 L657.6,82.4 L664.0,79.4 L670.4,76.4 L676.8,73.4 L683.2,70.4 L689.6,67.4 L696.0,64.4" fill="none" stroke="#b8763a" stroke-width="2.8"/>
+      <line x1="376" y1="48" x2="376" y2="300" stroke="#4a7c8c" stroke-dasharray="3,3"/>
+      <text x="376" y="316" fill="#4a7c8c" font-size="11" text-anchor="middle">现价 100</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">Risk Reversal收益图</figcaption>
+</figure>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="collar-strategy.html">← 4.10 领口策略 Collar：给持仓买保险</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="strategy-cheatsheet.html">4.12 策略速查表：一张表按「方向 × 波动率 × 时间」选策略 →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/advanced/04-11">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script>window.__CF$cv$params={r:'a646f5840aa2a2d6',t:'MTc5NjM0NjkxNg==',u:'01a23e9eaeae7451beba6084a60ca76d',ut:'TgwelcipAFahwbjReHIUROv3SvILYP15IyVcjqg_jq0-1796346916-1.2.1.1-Qp9KaEEj_O8GleNEfq4EKavhNdlIS65G3GfWZdzhS3f2CIb66TG0xaSkJ9mMI3f9EKGwvfxDkGp3lVoJusTvDVuhbfscL9j6QOVxJ70GA.I',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f5840aa2a2d6',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

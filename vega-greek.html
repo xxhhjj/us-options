@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3.4 Vega：波动率一跳，账户变多少 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="3.4 Vega：波动率一跳，账户变多少。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/vega-greek.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="3.4 Vega：波动率一跳，账户变多少 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="3.4 Vega：波动率一跳，账户变多少。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/vega-greek.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="3.4 Vega：波动率一跳，账户变多少 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="3.4 Vega：波动率一跳，账户变多少。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"3.4 Vega：波动率一跳，账户变多少","description":"3.4 Vega：波动率一跳，账户变多少。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/vega-greek.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"3.4 Vega：波动率一跳，账户变多少","item":"https://lianyanshe.com/courses/us-options/vega-greek.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="3.4 Vega：波动率一跳，账户变多少" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 03-04 课</span>
+  </nav>
+  <h1>3.4 Vega：波动率一跳，账户变多少</h1>
+  <p class="lesson-lead">Vega = IV 每变动 1%（绝对值），期权权利金变动多少。Vega 是「看不见的风险」——股价没动，仅 IV 一跳，你的期权可能涨跌 20%。读懂 Vega，你才能解释「方向对了却亏钱」的谜团，</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：Greeks 希腊字母篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>Vega = IV 每变动 1%（绝对值），期权权利金变动多少。Vega 是「看不见的风险」——股价没动，仅 IV 一跳，你的期权可能涨跌 20%。读懂 Vega，你才能解释「方向对了却亏钱」的谜团，也才能抓住「IV 套利」的机会。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>Vega 随行权价变化（平值最大）</td><td>跟 Gamma/Theta 类似的驼峰</td></tr>
+<tr><td>图 2</td><td>Vega 随到期日变化（长期最大）</td><td>跟 Gamma 相反，远期 Vega 大</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 320" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="320" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Vega 随行权价（ATM 最大）</text>
+      <line x1="56" y1="280" x2="696" y2="280" stroke="#e8dcc4"/>
+      <line x1="56" y1="48" x2="56" y2="280" stroke="#e8dcc4"/>
+      <path d="M56.0,268.7 L64.0,266.6 L72.0,264.3 L80.0,261.6 L88.0,258.6 L96.0,255.3 L104.0,251.7 L112.0,247.7 L120.0,243.4 L128.0,238.7 L136.0,233.7 L144.0,228.3 L152.0,222.6 L160.0,216.6 L168.0,210.3 L176.0,203.7 L184.0,196.9 L192.0,189.9 L200.0,182.7 L208.0,175.4 L216.0,168.0 L224.0,160.6 L232.0,153.2 L240.0,145.8 L248.0,138.6 L256.0,131.5 L264.0,124.6 L272.0,117.9 L280.0,111.5 L288.0,105.5 L296.0,99.8 L304.0,94.6 L312.0,89.8 L320.0,85.4 L328.0,81.5 L336.0,78.2 L344.0,75.3 L352.0,73.0 L360.0,71.2 L368.0,70.0 L376.0,69.3 L384.0,69.1 L392.0,69.4 L400.0,70.3 L408.0,71.6 L416.0,73.4 L424.0,75.7 L432.0,78.3 L440.0,81.4 L448.0,84.8 L456.0,88.6 L464.0,92.7 L472.0,97.0 L480.0,101.6 L488.0,106.4 L496.0,111.4 L504.0,116.5 L512.0,121.8 L520.0,127.2 L528.0,132.6 L536.0,138.1 L544.0,143.6 L552.0,149.1 L560.0,154.5 L568.0,160.0 L576.0,165.3 L584.0,170.6 L592.0,175.8 L600.0,180.9 L608.0,185.9 L616.0,190.7 L624.0,195.4 L632.0,200.0 L640.0,204.4 L648.0,208.7 L656.0,212.8 L664.0,216.7 L672.0,220.5 L680.0,224.1 L688.0,227.6 L696.0,230.9" fill="none" stroke="#b8763a" stroke-width="2.6"/>
+      <text x="360" y="310" fill="#786747" font-size="10" text-anchor="middle">标的价格 →</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">跟 Gamma/Theta 类似的驼峰</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 320" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="320" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Vega 随到期日（长期更大）</text>
+      <line x1="56" y1="280" x2="696" y2="280" stroke="#e8dcc4"/>
+      <line x1="56" y1="48" x2="56" y2="280" stroke="#e8dcc4"/>
+      <path d="M56.0,237.9 L64.0,231.9 L72.0,226.5 L80.0,221.6 L88.0,217.1 L96.0,213.0 L104.0,209.0 L112.0,205.3 L120.0,201.7 L128.0,198.3 L136.0,195.1 L144.0,191.9 L152.0,188.9 L160.0,186.0 L168.0,183.1 L176.0,180.4 L184.0,177.7 L192.0,175.1 L200.0,172.5 L208.0,170.1 L216.0,167.6 L224.0,165.3 L232.0,162.9 L240.0,160.6 L248.0,158.4 L256.0,156.2 L264.0,154.1 L272.0,151.9 L280.0,149.9 L288.0,147.8 L296.0,145.8 L304.0,143.8 L312.0,141.9 L320.0,139.9 L328.0,138.0 L336.0,136.2 L344.0,134.3 L352.0,132.5 L360.0,130.7 L368.0,128.9 L376.0,127.1 L384.0,125.4 L392.0,123.7 L400.0,122.0 L408.0,120.3 L416.0,118.7 L424.0,117.0 L432.0,115.4 L440.0,113.8 L448.0,112.2 L456.0,110.6 L464.0,109.1 L472.0,107.5 L480.0,106.0 L488.0,104.5 L496.0,103.0 L504.0,101.5 L512.0,100.0 L520.0,98.5 L528.0,97.1 L536.0,95.7 L544.0,94.2 L552.0,92.8 L560.0,91.4 L568.0,90.0 L576.0,88.6 L584.0,87.3 L592.0,85.9 L600.0,84.6 L608.0,83.2 L616.0,81.9 L624.0,80.6 L632.0,79.3 L640.0,78.0 L648.0,76.7 L656.0,75.4 L664.0,74.1 L672.0,72.8 L680.0,71.6 L688.0,70.3 L696.0,69.1" fill="none" stroke="#b8763a" stroke-width="2.6"/>
+      <text x="360" y="310" fill="#786747" font-size="10" text-anchor="middle">到期天数 →</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">跟 Gamma 相反，远期 Vega 大</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、Vega 的定义</h3>
+<p><strong>Vega = 隐含波动率（IV）每变动 1%（绝对百分点），期权权利金变动多少美元。</strong></p>
+<ul>
+<li>一张 Vega = 0.10 的 Call：IV 升 1%（如从 30% 升到 31%）→ 权利金涨 0.10 美元/股，一张合约涨 10 美元</li>
+<li>一张 Vega = 0.20 的 Call：IV 升 1% → 权利金涨 0.20 美元/股，一张合约涨 20 美元</li>
+</ul>
+<p><strong>注意单位</strong>：Vega 的「1%」指的是<strong>绝对百分点变化</strong>，不是相对百分比。IV 从 30% 升到 31% 是「+1%」，从 30% 升到 33% 是「+3%」。</p>
+<h3>二、Vega 的符号：跟 Theta 类似的买卖对立</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th></th><th>Vega</th><th>含义</th></tr></thead><tbody>
+<tr><td><strong>买方（Long）</strong></td><td>正</td><td>IV 升 → 赚；IV 降 → 亏</td></tr>
+<tr><td><strong>卖方（Short）</strong></td><td>负</td><td>IV 升 → 亏；IV 降 → 赚</td></tr>
+</tbody></table></div>
+<p><strong>直觉</strong>：</p>
+<ul>
+<li>IV 升 = 期权变贵 = 买方赚（持有的期权升值）、卖方亏（卖出的期权变贵）</li>
+<li>IV 降 = 期权变便宜 = 买方亏、卖方赚</li>
+</ul>
+<h3>三、Vega 的核心特征</h3>
+<h4>特征 ①：平值期权 Vega 最大</h4>
+<p>跟 Gamma、Theta 一样，Vega 在平值处最大（驼峰）。</p>
+<ul>
+<li>深度实值/虚值：Vega 小（对 IV 不敏感）</li>
+<li>平值：Vega 最大（对 IV 最敏感）</li>
+</ul>
+<h4>特征 ②：长期期权 Vega 远大于短期</h4>
+<p>这是 Vega 跟 Gamma/Theta 的关键差异——<strong>Vega 随到期日增加而增大</strong>。</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>到期</th><th>平值 Vega（典型）</th></tr></thead><tbody>
+<tr><td>7 天</td><td>0.02</td></tr>
+<tr><td>30 天</td><td>0.05</td></tr>
+<tr><td>90 天</td><td>0.10</td></tr>
+<tr><td>180 天</td><td>0.15</td></tr>
+<tr><td>365 天（LEAPS）</td><td>0.20+</td></tr>
+</tbody></table></div>
+<p><strong>为什么</strong>：长期期权的时间价值大（详见 2.2），所以 IV 变化对它的影响也大。短期期权快到期了，时间价值快没了，IV 变化影响小。</p>
+<p><strong>实战含义</strong>：</p>
+<ul>
+<li><strong>想博 IV 变化</strong>：用长期期权（Vega 大）</li>
+<li><strong>想避开 IV 风险</strong>：用短期期权（Vega 小）—— 但 Theta 又大了，trade-off</li>
+</ul>
+<h4>特征 ③：Vega 是「看不见的风险」</h4>
+<p>这是 Vega 最坑新手的一点——<strong>它不依赖股价变动，IV 一变期权就跳</strong>。</p>
+<p>典型场景：</p>
+<ul>
+<li>你买了一张 Call，标的横盘没动</li>
+<li>但市场情绪变化，IV 从 30% 降到 25%</li>
+<li>你的 Call 因为 Vega 损失，权利金跌了 0.5 美元（Vega 0.1 × 5% 降幅）</li>
+</ul>
+<p><strong>这就是「方向对了却亏钱」的常见原因之一</strong>（另一个是 Theta）。新手只看股价，看不懂为什么期权在跌。</p>
+<h3>四、Vega 的实战应用</h3>
+<h4>应用 ①：解释「股价没动期权却跌」</h4>
+<div class="lesson-table-wrap"><table><thead><tr><th>现象</th><th>可能原因</th></tr></thead><tbody>
+<tr><td>标的横盘，买方期权跌</td><td>IV 下降（Vega 损失）+ 时间流逝（Theta 损失）</td></tr>
+<tr><td>标的横盘，卖方期权赚</td><td>IV 下降（Vega 收益）+ 时间流逝（Theta 收益）</td></tr>
+</tbody></table></div>
+<p><strong>Vega + Theta 是卖方的两大盟友</strong>，是买方的两大敌人。</p>
+<h4>应用 ②：判断「IV 风险」大小</h4>
+<p>进场前看 Vega，预估 IV 变化对自己盈亏的影响：</p>
+<ul>
+<li>你买了一张 Vega = 0.15 的 Call</li>
+<li>你预期 IV 可能从 35% 降到 25%（降 10%）</li>
+<li>预期 Vega 损失 = 0.15 × 10 = 1.50 美元/股，一张 150 美元</li>
+<li>如果你的权利金才 3 美元，那 IV 一降就要亏 50%</li>
+</ul>
+<p><strong>这就是为什么高 IV 时不能买</strong>（详见 2.3）：IV 回落造成的 Vega 损失，可能吃光方向盈利。</p>
+<h4>应用 ③：IV 套利（进阶）</h4>
+<p>Vega 让我们可以「纯粹交易波动率」：</p>
+<ul>
+<li><strong>看多波动率（预期 IV 升）</strong>：买期权（正 Vega），如 Long Straddle</li>
+<li><strong>看空波动率（预期 IV 降）</strong>：卖期权（负 Vega），如 Iron Condor</li>
+</ul>
+<p>这是模块四策略选择的核心维度之一（详见 4.12 策略速查表）。</p>
+<h3>五、Vega 在财报季的特殊地位</h3>
+<p>财报是 Vega 的「超级秀场」：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>时点</th><th>IV</th><th>Vega 影响</th></tr></thead><tbody>
+<tr><td>财报前 1–2 周</td><td>IV 暴涨（市场预期大波动）</td><td>买方 Vega 高位接盘</td></tr>
+<tr><td>财报公布后</td><td>IV 暴跌（IV Crush）</td><td>买方 Vega 损失巨大</td></tr>
+</tbody></table></div>
+<p><strong>典型惨剧</strong>：买方在财报前买 Call，标的确实涨了（方向对），但 IV 从 80% 砸到 30%，Vega 损失盖过方向盈利，结果还亏钱。这就是模块七要重点讲的「IV Crush 陷阱」（7.1）。</p>
+<p><strong>反过来</strong>：卖方在财报前卖期权（高 IV），财报后 IV 崩塌，Vega 收益丰厚——但承担方向风险（万一标的大涨/大跌，方向亏损远大于 Vega 收益）。</p>
+<h3>六、Vega 与其他 Greeks 的综合视角</h3>
+<p>实战中不能只看一个 Greek。一张平值 30 天 Call 的典型 Greeks：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>Greek</th><th>数值</th><th>含义</th></tr></thead><tbody>
+<tr><td>Delta</td><td>0.50</td><td>标的涨 1，期权涨 0.50</td></tr>
+<tr><td>Gamma</td><td>0.10</td><td>标的涨 1，Delta 升 0.10</td></tr>
+<tr><td>Theta</td><td>-0.05</td><td>每天掉 0.05</td></tr>
+<tr><td>Vega</td><td>0.08</td><td>IV 升 1%，期权涨 0.08</td></tr>
+</tbody></table></div>
+<p><strong>综合解读</strong>：</p>
+<ul>
+<li>标的涨 1 美元：期权约涨 0.50（Delta 主导）</li>
+<li>标的横盘 1 天：期权约跌 0.05（Theta）</li>
+<li>IV 降 5%：期权约跌 0.40（Vega）</li>
+<li>一周横盘 + IV 降 5%：期权约跌 0.05×7 + 0.40 = 0.75（Theta + Vega 联手）</li>
+</ul>
+<p><strong>这就是为什么买方经常说「横盘比下跌还难受」</strong>——Theta 和 Vega 双杀。</p>
+<hr>
+<h3>老李案例</h3>
+<p>老李最痛的一次亏损，就是被 Vega 教训的：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody>
+<tr><td>标的</td><td>某半导体股，现价 200</td></tr>
+<tr><td>老李操作</td><td>买平值 Call，60 天到期，权利金 6.00，Vega 0.12</td></tr>
+<tr><td>当时 IV</td><td>45%（偏高）</td></tr>
+<tr><td>持有 2 周后</td><td>标的还是 200（横盘），但 IV 降到 30%</td></tr>
+<tr><td>权利金变化</td><td>Vega 损失 0.12 × 15 = 1.80 + Theta 损失约 0.05×14 = 0.70</td></tr>
+<tr><td>当前权利金</td><td>约 3.50（亏 42%）</td></tr>
+</tbody></table></div>
+<p>老李懵了：<strong>股价一分没动，期权却跌了 42%</strong>。学了 Vega 他才明白，是 IV 从 45% 降到 30%，Vega 一项就吃掉 1.80（30% 的权利金）。</p>
+<p><strong>老李的复盘</strong>：「我以前以为期权只跟股价有关。现在才知道 IV 是隐形的第二战场。高 IV 时买期权，等于在高位接盘，IV 一回归就挨刀。从此我下单前必看 IV Rank + Vega，IV 高于 50% Rank 时，宁可不做买方。」</p>
+<p>他形成的规则：</p>
+<ol>
+<li><strong>买方前算 Vega 风险</strong>：预期 IV 能降多少 × Vega = 潜在 Vega 损失</li>
+<li><strong>高 IV 时改做卖方</strong>：用贷方价差收割 Vega</li>
+<li><strong>低 IV 时才做买方</strong>：IV 有上升空间，Vega 是助力不是阻力</li>
+</ol>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>只看 Delta 不看 Vega</strong>：方向对了却亏，找不到原因。正确做法：进场前同时算 Delta、Theta、Vega 三项预期。</li>
+<li><strong>高 IV 时买期权</strong>：Vega 高位接盘，IV 回落挨刀。正确做法：高 IV 偏卖方。</li>
+<li><strong>财报前买期权</strong>：IV 极高，财报后 IV Crush，Vega 损失巨大。正确做法：详见模块七。</li>
+<li><strong>忽视长期期权的 Vega</strong>：LEAPS 的 Vega 大，IV 变化影响显著。正确做法：长期期权也要评估 IV。</li>
+<li><strong>以为 Vega 影响小</strong>：实际 IV 变化常达 5–20%，Vega 影响可能盖过方向。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ Vega 衡量什么？单位是什么？</li>
+<li>☐ 买方和卖方的 Vega 符号分别是？</li>
+<li>☐ 为什么长期期权 Vega 更大？</li>
+<li>☐ 为什么会出现「股价没动期权却跌」？</li>
+<li>☐ 财报前买期权，Vega 会怎么影响盈亏？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="theta-greek.html" class="content-next-link" data-go="beginner:03-03">3.3 Theta</a></li>
+<li>下一篇：<a href="rho-greek.html" class="content-next-link" data-go="beginner:03-05">3.5 Rho：可忽略的利率因子</a></li>
+<li>相关：<a href="implied-volatility-iv.html" class="content-next-link" data-go="beginner:02-03">2.3 隐含波动率 IV</a></li>
+<li>进阶：<a href="iv-crush-explained.html" class="content-next-link" data-go="advanced:07-01">7.1 IV Crush</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="theta-greek.html">← 3.3 Theta：每天开盘就先扣你的钱</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="rho-greek.html">3.5 Rho：利率因子（为什么实战中可以忽略） →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/vega.html">Vega 是什么？IV 变化如何影响期权价格？</a></li>
+<li><a href="https://lianyanshe.com/encyclopedia/implied-volatility.html">隐含波动率 IV 是什么？为什么会影响期权价格？</a></li>
+<li><a href="https://lianyanshe.com/encyclopedia/calls-and-puts.html">期权是什么？Call 与 Put 入门</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/beginner/03-04">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script>window.__CF$cv$params={r:'a646f6589c1e55c7',t:'MTc5NjM0Njk1MA==',u:'01a23e9f33d37372a2a9d549627b2910',ut:'L2vLzLHLhX2XHtpa0_JQM9Ryt1iagqVvnZnGUSrYKGM-1796346950-1.2.1.1-riVnOra90GzpS.x6XvAW5NgtzRxQRtvdiEAqEAvFb5QumfxfKs3dDo_NKDxLUvwraOEUfFZ0S8onrxsd4FufUl14TX6Awc2DcBmuy9psGmk',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f6589c1e55c7',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

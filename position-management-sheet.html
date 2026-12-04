@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5.7 一份可复用的仓位管理表（含老李账户实战模板） | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="5.7 一份可复用的仓位管理表（含老李账户实战模板）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/position-management-sheet.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="5.7 一份可复用的仓位管理表（含老李账户实战模板） | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="5.7 一份可复用的仓位管理表（含老李账户实战模板）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/position-management-sheet.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="5.7 一份可复用的仓位管理表（含老李账户实战模板） | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="5.7 一份可复用的仓位管理表（含老李账户实战模板）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"5.7 一份可复用的仓位管理表（含老李账户实战模板）","description":"5.7 一份可复用的仓位管理表（含老李账户实战模板）。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。内容仅供教育参考，不构成…","url":"https://lianyanshe.com/courses/us-options/position-management-sheet.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"5.7 一份可复用的仓位管理表（含老李账户实战模板）","item":"https://lianyanshe.com/courses/us-options/position-management-sheet.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="5.7 一份可复用的仓位管理表（含老李账户实战模板）" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 05-07 课</span>
+  </nav>
+  <h1>5.7 一份可复用的仓位管理表（含老李账户实战模板）</h1>
+  <p class="lesson-lead">仓位管理不是抽象原则，是具体数字。本篇给你一份可复用的「仓位管理表」——把账户、风险预算、每笔仓位、总敞口全部量化，下单前填一遍，仓位失控的概率降到零。这是模块五的总结，也是你未来每笔交易的「风控仪表</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：仓位管理系统篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>仓位管理不是抽象原则，是具体数字。本篇给你一份可复用的「仓位管理表」——把账户、风险预算、每笔仓位、总敞口全部量化，下单前填一遍，仓位失控的概率降到零。这是模块五的总结，也是你未来每笔交易的「风控仪表盘」。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>仓位管理表模板（空白）</td><td>可复制使用</td></tr>
+<tr><td>图 2</td><td>老李账户实战示例</td><td>填满的范例</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 270" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="270" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="32" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">仓位管理表示意</text><rect x="24" y="58" width="134.4" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="91.2" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">标的</text><rect x="158.4" y="58" width="134.4" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="225.60000000000002" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">策略</text><rect x="292.8" y="58" width="134.4" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="360" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">张数</text><rect x="427.20000000000005" y="58" width="134.4" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="494.40000000000003" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">风险$</text><rect x="561.6" y="58" width="134.4" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="628.8000000000001" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">占净值</text><rect x="24" y="94" width="134.4" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="91.2" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">AAPL</text><rect x="158.4" y="94" width="134.4" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="225.60000000000002" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">CSP</text><rect x="292.8" y="94" width="134.4" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="360" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">2</text><rect x="427.20000000000005" y="94" width="134.4" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="494.40000000000003" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">400</text><rect x="561.6" y="94" width="134.4" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="628.8000000000001" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">0.8%</text><rect x="24" y="130" width="134.4" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="91.2" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">NVDA</text><rect x="158.4" y="130" width="134.4" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="225.60000000000002" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">Long Call</text><rect x="292.8" y="130" width="134.4" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="360" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">1</text><rect x="427.20000000000005" y="130" width="134.4" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="494.40000000000003" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">350</text><rect x="561.6" y="130" width="134.4" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="628.8000000000001" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">0.7%</text><rect x="24" y="166" width="134.4" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="91.2" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">SPY</text><rect x="158.4" y="166" width="134.4" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="225.60000000000002" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">IC</text><rect x="292.8" y="166" width="134.4" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="360" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">1</text><rect x="427.20000000000005" y="166" width="134.4" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="494.40000000000003" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">300</text><rect x="561.6" y="166" width="134.4" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="628.8000000000001" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">0.6%</text><rect x="24" y="202" width="134.4" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="91.2" y="226" fill="#5e4f37" font-size="12" text-anchor="middle">合计</text><rect x="158.4" y="202" width="134.4" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="225.60000000000002" y="226" fill="#5e4f37" font-size="12" text-anchor="middle">—</text><rect x="292.8" y="202" width="134.4" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="360" y="226" fill="#5e4f37" font-size="12" text-anchor="middle">—</text><rect x="427.20000000000005" y="202" width="134.4" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="494.40000000000003" y="226" fill="#5e4f37" font-size="12" text-anchor="middle">1050</text><rect x="561.6" y="202" width="134.4" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="628.8000000000001" y="226" fill="#5e4f37" font-size="12" text-anchor="middle">2.1%</text>
+    </svg></div>
+  <figcaption class="lesson-chart-cap">可复制使用</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 270" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="270" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      <text x="360" y="32" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">仓位管理表示意</text><rect x="24" y="58" width="134.4" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="91.2" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">标的</text><rect x="158.4" y="58" width="134.4" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="225.60000000000002" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">策略</text><rect x="292.8" y="58" width="134.4" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="360" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">张数</text><rect x="427.20000000000005" y="58" width="134.4" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="494.40000000000003" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">风险$</text><rect x="561.6" y="58" width="134.4" height="36" fill="#b8763a" opacity="0.2" stroke="#d6c9aa"/>
+        <text x="628.8000000000001" y="82" fill="#2a2419" font-size="12" font-weight="700" text-anchor="middle">占净值</text><rect x="24" y="94" width="134.4" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="91.2" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">AAPL</text><rect x="158.4" y="94" width="134.4" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="225.60000000000002" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">CSP</text><rect x="292.8" y="94" width="134.4" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="360" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">2</text><rect x="427.20000000000005" y="94" width="134.4" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="494.40000000000003" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">400</text><rect x="561.6" y="94" width="134.4" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="628.8000000000001" y="118" fill="#5e4f37" font-size="12" text-anchor="middle">0.8%</text><rect x="24" y="130" width="134.4" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="91.2" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">NVDA</text><rect x="158.4" y="130" width="134.4" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="225.60000000000002" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">Long Call</text><rect x="292.8" y="130" width="134.4" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="360" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">1</text><rect x="427.20000000000005" y="130" width="134.4" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="494.40000000000003" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">350</text><rect x="561.6" y="130" width="134.4" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="628.8000000000001" y="154" fill="#5e4f37" font-size="12" text-anchor="middle">0.7%</text><rect x="24" y="166" width="134.4" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="91.2" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">SPY</text><rect x="158.4" y="166" width="134.4" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="225.60000000000002" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">IC</text><rect x="292.8" y="166" width="134.4" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="360" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">1</text><rect x="427.20000000000005" y="166" width="134.4" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="494.40000000000003" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">300</text><rect x="561.6" y="166" width="134.4" height="36" fill="#fdfaf2" stroke="#d6c9aa"/>
+          <text x="628.8000000000001" y="190" fill="#5e4f37" font-size="12" text-anchor="middle">0.6%</text><rect x="24" y="202" width="134.4" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="91.2" y="226" fill="#5e4f37" font-size="12" text-anchor="middle">合计</text><rect x="158.4" y="202" width="134.4" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="225.60000000000002" y="226" fill="#5e4f37" font-size="12" text-anchor="middle">—</text><rect x="292.8" y="202" width="134.4" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="360" y="226" fill="#5e4f37" font-size="12" text-anchor="middle">—</text><rect x="427.20000000000005" y="202" width="134.4" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="494.40000000000003" y="226" fill="#5e4f37" font-size="12" text-anchor="middle">1050</text><rect x="561.6" y="202" width="134.4" height="36" fill="#f5efe1" stroke="#d6c9aa"/>
+          <text x="628.8000000000001" y="226" fill="#5e4f37" font-size="12" text-anchor="middle">2.1%</text>
+    </svg></div>
+  <figcaption class="lesson-chart-cap">填满的范例</figcaption>
+</figure>
+<hr>
+<h2>一、为什么需要一张表</h2>
+<p>模块五前 6 篇讲了原则，但原则要落地成数字。人的大脑不擅长同时处理「账户总值 × 2% × 单张成本 × 总仓位上限」这种多变量计算——<strong>算错一次就可能重仓</strong>。</p>
+<p><strong>仓位管理表的作用</strong>：把所有计算外化到纸面/表格上，下单前填一遍，让数字说话，而不是让情绪决定。</p>
+<p>这一篇是模块五的实操总结。建议你<strong>打印或复制这张表，每笔交易前都填</strong>。</p>
+<hr>
+<h2>二、仓位管理表模板</h2>
+<h3>A. 账户总览（每周更新一次）</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th><th>说明</th></tr></thead><tbody>
+<tr><td>账户总值</td><td>$____</td><td>当前总资产</td></tr>
+<tr><td>现金比例</td><td>____%</td><td>目标 ≥ 50%</td></tr>
+<tr><td>期权仓位</td><td>$____</td><td>权利金 + 保证金</td></tr>
+<tr><td>期权仓位比例</td><td>____%</td><td>目标 ≤ 25–30%</td></tr>
+<tr><td>股票仓位</td><td>$____</td><td>长期持股</td></tr>
+<tr><td>总风险预算</td><td>$____</td><td>账户 × 20%</td></tr>
+<tr><td>已用风险</td><td>$____</td><td>所有持仓最坏亏损之和</td></tr>
+<tr><td>剩余风险预算</td><td>$____</td><td>总预算 − 已用</td></tr>
+<tr><td>Buying Power 占用</td><td>____%</td><td>目标 ≤ 50%</td></tr>
+</tbody></table></div>
+<h3>B. 单笔交易决策表（每笔交易前填）</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th><th>检查</th></tr></thead><tbody>
+<tr><td>标的</td><td>____</td><td></td></tr>
+<tr><td>当前股价</td><td>$____</td><td></td></tr>
+<tr><td>策略</td><td>____</td><td>（Long Call/CSP/Iron Condor...）</td></tr>
+<tr><td>方向判断</td><td>多/空/中性</td><td></td></tr>
+<tr><td>IV Rank</td><td>____%</td><td>&lt; 40 买方，&gt; 50 卖方</td></tr>
+<tr><td>合约</td><td>____C/P ___/___ 到期</td><td></td></tr>
+<tr><td>单张权利金/净支出</td><td>$____</td><td></td></tr>
+<tr><td>单张最坏亏损</td><td>$____</td><td>买方=权利金，卖方按最坏算</td></tr>
+<tr><td>单笔风险上限（2%）</td><td>$____</td><td>账户 × 2%</td></tr>
+<tr><td>可交易张数</td><td>____张</td><td>单笔风险上限 / 单张最坏亏损</td></tr>
+<tr><td>实际下单张数</td><td>____张</td><td>≤ 可交易张数</td></tr>
+<tr><td>本笔风险</td><td>$____</td><td>实际张数 × 单张最坏亏损</td></tr>
+<tr><td>加仓后总风险</td><td>$____</td><td>≤ 总风险预算？□</td></tr>
+<tr><td>加仓后总仓位</td><td>____%</td><td>≤ 30%？□</td></tr>
+<tr><td>止损位</td><td>$____ / 标的价 ___</td><td></td></tr>
+<tr><td>止盈位</td><td>$____ / 标的价 ___</td><td></td></tr>
+<tr><td>交易逻辑</td><td>__________</td><td>一句话</td></tr>
+</tbody></table></div>
+<h3>C. 持仓跟踪表（每日更新）</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>持仓</th><th>策略</th><th>张数</th><th>成本</th><th>现价</th><th>盈亏</th><th>最坏亏损</th><th>Delta</th><th>Theta</th><th>止损/止盈</th></tr></thead><tbody>
+<tr><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>...</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><strong>合计</strong></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody></table></div>
+<h3>D. 风控检查清单（每周）</h3>
+<ul>
+<li>☐ 总仓位 ≤ 30%？</li>
+<li>☐ 现金 ≥ 50%？</li>
+<li>☐ 单一标的不超过总仓位 30%？</li>
+<li>☐ 买卖方 Delta 合并后是否超预期？</li>
+<li>☐ Buying Power 占用 ≤ 50%？</li>
+<li>☐ 是否有临近到期（&lt; 2 周）需处理？</li>
+<li>☐ 是否有持仓接近止损位？</li>
+<li>☐ 连亏 3 次？降仓至 10%</li>
+</ul>
+<hr>
+<h2>三、老李的实战示例（账户 50000）</h2>
+<h3>A. 账户总览</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th></tr></thead><tbody>
+<tr><td>账户总值</td><td>$50000</td></tr>
+<tr><td>现金</td><td>$36000（72%）✓</td></tr>
+<tr><td>期权仓位</td><td>$11500（23%）✓</td></tr>
+<tr><td>股票仓位</td><td>$2500（5%）</td></tr>
+<tr><td>总风险预算</td><td>$10000（20%）</td></tr>
+<tr><td>已用风险</td><td>$6500</td></tr>
+<tr><td>剩余风险预算</td><td>$3500</td></tr>
+<tr><td>BP 占用</td><td>38% ✓</td></tr>
+</tbody></table></div>
+<h3>B. 当前持仓（跟踪表）</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>持仓</th><th>策略</th><th>张数</th><th>成本</th><th>现价</th><th>盈亏</th><th>最坏亏损</th><th>Delta</th><th>Theta</th></tr></thead><tbody>
+<tr><td><a href="https://lianyanshe.com/stockanalysis/?ticker=AAPL">AAPL</a> 200C</td><td>Long Call</td><td>2</td><td>600</td><td>850</td><td>+250×2=+500</td><td>600</td><td>+100</td><td>-8</td></tr>
+<tr><td><a href="https://lianyanshe.com/stockanalysis/?ticker=MSFT">MSFT</a> CSP 380P</td><td>卖 Put</td><td>1</td><td>-500</td><td>-200</td><td>+300</td><td>2000(接货)</td><td>+25</td><td>+3</td></tr>
+<tr><td>SPY Iron Condor</td><td>铁鹰</td><td>2</td><td>-500×2</td><td>-250×2</td><td>+250×2=+500</td><td>700×2=1400</td><td>0</td><td>+10</td></tr>
+<tr><td><strong>合计</strong></td><td></td><td></td><td></td><td></td><td>+1300</td><td>6500</td><td>+125</td><td>+5</td></tr>
+</tbody></table></div>
+<h3>C. 老李想开新仓的决策（Bull Call Spread on <a href="https://lianyanshe.com/stockanalysis/?ticker=NVDA">NVDA</a>）</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>项目</th><th>数值</th><th>检查</th></tr></thead><tbody>
+<tr><td>标的</td><td>NVDA</td><td></td></tr>
+<tr><td>当前股价</td><td>$120</td><td></td></tr>
+<tr><td>策略</td><td>Bull Call Spread</td><td></td></tr>
+<tr><td>方向</td><td>温和看多</td><td></td></tr>
+<tr><td>IV Rank</td><td>35%</td><td>中性 ✓</td></tr>
+<tr><td>合约</td><td>买 120C / 卖 130C，30 天</td><td></td></tr>
+<tr><td>单张净支出</td><td>$3.5（350）</td><td></td></tr>
+<tr><td>单张最坏亏损</td><td>$350（净支出）</td><td></td></tr>
+<tr><td>单笔风险上限</td><td>$1000</td><td></td></tr>
+<tr><td>可交易张数</td><td>2.8 → 2 张</td><td></td></tr>
+<tr><td>实际下单</td><td>2 张</td><td>≤ 2.8 ✓</td></tr>
+<tr><td>本笔风险</td><td>$700</td><td></td></tr>
+<tr><td>加仓后总风险</td><td>$7200</td><td>≤ $10000 ✓</td></tr>
+<tr><td>加仓后总仓位</td><td>~28%</td><td>≤ 30% ✓</td></tr>
+<tr><td>止损</td><td>NVDA 跌破 115</td><td></td></tr>
+<tr><td>止盈</td><td>NVDA 涨到 128</td><td></td></tr>
+</tbody></table></div>
+<p><strong>决策</strong>：全部检查通过，下单 2 张。</p>
+<hr>
+<h2>四、表格的使用建议</h2>
+<h3>建议 ①：用 Excel/<a href="https://lianyanshe.com/stockanalysis/?ticker=GOOGL">Google</a> Sheets 建 电子版</h3>
+<p>便于自动计算（公式：可交易张数 = 单笔风险上限 / 单张最坏亏损）。</p>
+<h3>建议 ②：每周固定时间更新账户总览</h3>
+<p>如周日晚上，复盘上周，规划下周。</p>
+<h3>建议 ③：每笔交易前必填单笔决策表</h3>
+<p>哪怕只填 30 秒，也比凭感觉强 100 倍。</p>
+<h3>建议 ④：持仓跟踪表每日更新</h3>
+<p>监控盈亏、Delta、Theta，及时发现异常。</p>
+<h3>建议 ⑤：风控检查每周做一次</h3>
+<p>系统性检视，避免局部失控。</p>
+<hr>
+<h2>五、仓位管理表的核心价值</h2>
+<p>这张表不是「文书工作」，它的价值在于：</p>
+<ol>
+<li><strong>强制量化思考</strong>：把模糊的「感觉」变成清晰的数字</li>
+<li><strong>拦截冲动交易</strong>：填表时发现「超标」，自然停手</li>
+<li><strong>复盘有据</strong>：每笔决策都有记录，可追溯</li>
+<li><strong>降低情绪干扰</strong>：让规则代替情绪做决定</li>
+<li><strong>培养纪律</strong>：重复使用形成肌肉记忆</li>
+</ol>
+<p><strong>这张表，就是你的「仓位管理教练」</strong>。它不会让你赚更多，但会确保你不因为仓位失控而爆仓。在期权市场，<strong>不爆仓 = 已经赢了一半</strong>。</p>
+<hr>
+<h3>老李案例</h3>
+<p>老李从「凭感觉交易」到「填表交易」的转变：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>阶段</th><th>方式</th><th>结果</th></tr></thead><tbody>
+<tr><td>早期</td><td>凭感觉，看 BP 下单</td><td>半年亏 40%</td></tr>
+<tr><td>中期</td><td>知道规则但不执行</td><td>时好时坏，总体亏</td></tr>
+<tr><td>现在</td><td>每笔填表，机械化执行</td><td>稳定盈利</td></tr>
+</tbody></table></div>
+<p><strong>老李的话</strong>：「这张表救了我的账户。以前我『觉得』仓位没问题，填表才发现经常超标。现在数字摆在那儿，超标就是超标，没有『感觉良好』的余地。期权赚钱靠策略，活下来靠这张表。」</p>
+<p><strong>老李的终极心法</strong>（也是模块五的总结）：</p>
+<blockquote class="lesson-pull-quote"><strong>「仓位管理不是赚钱的工具，是活命的工具。先活下来，才有资格谈赚钱。」</strong></blockquote>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>知道规则不填表</strong>：执行不下去。正确做法：每笔必填。</li>
+<li><strong>填表但超标还下单</strong>：自欺欺人。正确做法：超标就停。</li>
+<li><strong>不更新持仓表</strong>：失控而不自知。正确做法：每日更新。</li>
+<li><strong>表格太复杂</strong>：懒得填。正确做法：保持简洁，核心字段即可。</li>
+<li><strong>不复盘</strong>：填了不总结。正确做法：每周复盘，优化规则。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ 仓位管理表包含哪几部分？</li>
+<li>☐ 单笔交易决策表的关键字段有哪些？</li>
+<li>☐ 风控检查清单每周要查什么？</li>
+<li>☐ 这张表的核心价值是什么？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>模块五首页：<a href="position-size-is-the-killer.html" class="content-next-link" data-go="advanced:05-01">5.1 仓位第一杀手</a></li>
+<li>下一篇模块：<a href="options-stop-loss-quirks.html" class="content-next-link" data-go="advanced:06-01">6.1 期权止损的特殊性</a></li>
+<li>相关：<a href="trade-journal-template.html" class="content-next-link" data-go="advanced:09-02">9.2 期权交易日志模板</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="scale-in-and-out-rules.html">← 5.6 加仓与减仓规则：盈利加、亏损绝不摊</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="options-stop-loss-quirks.html">6.1 期权止损的特殊性：为什么不能像股票一样硬扛 →</a></div>
+  </nav>
+  
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/advanced/05-07">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script>window.__CF$cv$params={r:'a646f52cdde9f514',t:'MTc5NjM0NjkwMg==',u:'01a23e9e789872b9919109992cc660a7',ut:'rBfoR645c7rz0R7lcuO_gpzGRWDTmKRhxDo2qDqG8vw-1796346902-1.2.1.1-fyNnF6KxoP_Zj5VBC9rWmJTuyY9RZNWQht4GPFYiTIJSsJeE2NHGamoi1xmqMlLRjeGHSoYfu5Kl9HsABtRXliU7TNzY2z_I8boH2jEXaFQ',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f52cdde9f514',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

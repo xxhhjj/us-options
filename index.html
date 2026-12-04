@@ -1,0 +1,3142 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>美股期权教程与交易规则 · 从 Call/Put、Greeks 到策略实战、仓位管理与风险控制 | 链研社</title>
+<meta name="description" content="链研社美股期权教程共 68 篇，系统讲清 Call、Put、合约要素、交易规则、Greeks、隐含波动率与定价，并覆盖价差、铁鹰、仓位管理、止损、财报季 IV Crush 和展期自救。配套盈亏图、策略决策树与仓位计算器，适合从零建立可执行交易流程的投资者；强调最坏情形、风险预算与逐课复盘，内容仅供教育，不构成投资建议。">
+<meta name="theme-color" content="#b8763a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="美股期权">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<meta property="og:title" content="美股期权完全指南 · Call/Put、Greeks 与策略实战">
+<meta property="og:description" content="链研社美股期权系统课共 68 篇，从期权是什么、合约五要素、Greeks 与定价直觉，到策略矩阵、仓位管理、止损规则、财报季生存与展期自救，并配套盈亏图、决策树与仓位计算等互动工具。帮助中文投资者从零系统学到可动手交易美股期权，强调规则与风控；内容仅供教育不构成投资建议。适合公开检索与系统学习。页面持续维护便于收藏复盘。">
+<meta property="og:type" content="website">
+<style>
+  /* ============ Reset & Base ============ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  :root, [data-theme="light"] {
+    --bg-primary: #f5efe1;        /* 主背景 - 米黄 */
+    --bg-secondary: #ede5d3;      /* 卡片背景 - 深一点米色 */
+    --bg-tertiary: #faf6ec;       /* 浅色卡片 */
+    --bg-card: #fdfaf2;           /* 卡片白 */
+    --bg-hover: #ede5d3;
+    --border: #d6c9aa;            /* 边框 - 浅棕 */
+    --border-light: #e5d8b8;
+    --text-primary: #2a2419;      /* 主文字 - 深棕 */
+    --text-secondary: #5e4f37;    /* 次要文字 - 中棕 */
+    --text-muted: #8a7958;        /* 浅棕 */
+    --accent-primary: #b8763a;    /* 主色 - 焦糖棕 */
+    --accent-secondary: #8b5a2b;  /* 强调色 - 深棕 */
+    --accent-soft: #e6c896;       /* 柔和米色 */
+    --accent-highlight: #d4a857;  /* 金黄高亮 */
+    --accent-call: #5a8c5a;       /* Call 绿色 */
+    --accent-put: #b85959;        /* Put 红色 */
+    --accent-info: #4a7c8c;       /* 信息蓝绿 */
+    --gradient-warm: linear-gradient(135deg, #b8763a 0%, #d4a857 100%);
+    --shadow-sm: 0 1px 3px rgba(139, 90, 43, 0.08);
+    --shadow: 0 2px 12px rgba(139, 90, 43, 0.1);
+    --shadow-lg: 0 8px 32px rgba(139, 90, 43, 0.15);
+    --grid-color: rgba(139, 90, 43, 0.06);
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", "Helvetica Neue", sans-serif;
+  }
+  
+  [data-theme="dark"] {
+    --bg-primary: #1a1610;
+    --bg-secondary: #221c14;
+    --bg-tertiary: #2a2218;
+    --bg-card: #1f1a12;
+    --bg-hover: #2d2519;
+    --border: #3d3325;
+    --border-light: #4a3e2d;
+    --text-primary: #f0e6d2;
+    --text-secondary: #c9b894;
+    --text-muted: #8a7958;
+    --accent-primary: #d4a857;
+    --accent-secondary: #e6c896;
+    --accent-soft: #3d2f1c;
+    --accent-highlight: #f0c878;
+    --accent-call: #7ab87a;
+    --accent-put: #d47878;
+    --accent-info: #6aaabc;
+    --gradient-warm: linear-gradient(135deg, #d4a857 0%, #f0c878 100%);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --grid-color: rgba(212, 168, 87, 0.05);
+  }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    font-family: var(--sans);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 0.3s, color 0.3s;
+  }
+  
+  /* 网格背景 */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(var(--grid-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  /* ============ Layout ============ */
+  .app {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+  }
+  
+  /* ============ Top Header (新) ============ */
+  .top-header {
+    position: fixed;
+    top: 0; left: 280px; right: 0;
+    height: 64px;
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    z-index: 50;
+    transition: left 0.3s;
+  }
+  
+  .top-header-left {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  
+  .breadcrumb-mini {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  
+  .breadcrumb-mini a {
+    color: var(--text-secondary);
+    cursor: pointer;
+    text-decoration: none;
+  }
+  
+  .breadcrumb-mini a:hover { color: var(--accent-primary); }
+
+  .breadcrumb-sep { margin: 0 6px; opacity: 0.5; }
+  
+  .top-header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+  }
+  
+  /* 主题切换按钮 */
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+  }
+  
+  .theme-toggle:hover {
+    border-color: var(--accent-primary);
+    color: var(--text-primary);
+  }
+  
+  .theme-icon { font-size: 14px; }
+  
+  /* ============ 顶栏收藏按钮 + 下拉浮层 ============ */
+  .bookmark-btn { position: relative; }
+  .bookmark-btn .bm-count {
+    position: absolute;
+    top: -4px; right: -4px;
+    min-width: 15px; height: 15px;
+    padding: 0 4px;
+    background: var(--accent-put);
+    color: white;
+    font-size: 9px; font-weight: 700;
+    border-radius: 100px;
+    display: inline-flex; align-items: center; justify-content: center;
+    line-height: 1; font-family: var(--sans);
+  }
+  .bookmark-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 320px;
+    max-width: calc(100vw - 32px);
+    max-height: 440px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    z-index: 200;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .bookmark-dropdown[hidden] { display: none; }
+  .bd-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 18px 10px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .bd-title {
+    font-family: var(--serif);
+    font-size: 14px; font-weight: 700;
+    color: var(--accent-primary);
+  }
+  .bd-close {
+    background: none; border: none;
+    color: var(--text-muted);
+    font-size: 14px; cursor: pointer;
+    padding: 2px 6px; border-radius: 4px; line-height: 1;
+  }
+  .bd-close:hover { color: var(--text-primary); background: var(--bg-hover); }
+  .bd-list { overflow-y: auto; padding: 8px; flex: 1; }
+  .bd-list::-webkit-scrollbar { width: 5px; }
+  .bd-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  .bd-item {
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .bd-item:hover { background: var(--bg-hover); }
+  .bd-item-badge {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 100px;
+    background: var(--accent-soft);
+    color: var(--accent-secondary);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .bd-item-title {
+    font-family: var(--serif);
+    font-size: 13.5px; font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+    line-height: 1.35;
+  }
+  .bd-item-desc {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  .bd-empty {
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+  
+  /* ============ Sidebar ============ */
+  .sidebar {
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    height: 100vh;
+    position: fixed;
+    top: 0; left: 0;
+    width: 280px;
+    padding: 24px 0;
+    z-index: 51;
+    transition: left 0.3s;
+  }
+  
+  .sidebar::-webkit-scrollbar { width: 6px; }
+  .sidebar::-webkit-scrollbar-track { background: var(--bg-secondary); }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  
+  .brand {
+    padding: 8px 24px 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .brand-mark {
+    width: 32px; height: 32px;
+    background: var(--gradient-warm);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 18px;
+  }
+  
+  .brand-text .brand-title {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+  
+  .brand-text p {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  
+  .search-box {
+    margin: 0 16px 16px;
+    position: relative;
+  }
+  
+  .search-box input {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px 9px 32px;
+    color: var(--text-primary);
+    font-size: 13px;
+    outline: none;
+    transition: border 0.2s;
+  }
+  
+  .search-box input::placeholder { color: var(--text-muted); }
+  .search-box input:focus { border-color: var(--accent-primary); }
+  
+  .search-box::before {
+    content: "⌕";
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  
+  .nav-group {
+    margin-bottom: 8px;
+  }
+  
+  .nav-group-title {
+    padding: 12px 24px 6px;
+    font-family: var(--serif);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  
+  .nav-item {
+    display: flex;
+    align-items: center;
+    padding: 9px 24px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+    font-size: 13px;
+    color: var(--text-secondary);
+    user-select: none;
+  }
+  
+  .nav-item:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+  }
+  
+  .nav-item.active {
+    background: var(--bg-card);
+    color: var(--accent-primary);
+    border-left-color: var(--accent-primary);
+    font-weight: 500;
+  }
+  
+  .nav-item .nav-icon {
+    margin-right: 10px;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: var(--serif);
+    min-width: 24px;
+  }
+  
+  .nav-item.active .nav-icon { color: var(--accent-primary); }
+  
+  .nav-item .nav-tag {
+    margin-left: auto;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: var(--bg-primary);
+    color: var(--text-muted);
+  }
+  
+  .nav-item .nav-tag.essential {
+    background: var(--accent-soft);
+    color: var(--accent-secondary);
+  }
+  
+  /* ============ Main ============ */
+  .main {
+    grid-column: 2;
+    overflow-y: auto;
+    height: 100vh;
+    padding-top: 64px;
+  }
+  
+  .main::-webkit-scrollbar { width: 8px; }
+  .main::-webkit-scrollbar-track { background: var(--bg-primary); }
+  .main::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  
+  /* ============ 阅读进度条 ============ */
+  .read-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-highlight));
+    z-index: 9999;
+    transition: width 0.1s linear;
+    box-shadow: 0 1px 4px rgba(184, 118, 58, 0.4);
+    pointer-events: none;
+  }
+  
+  /* ============ 顶栏工具组 ============ */
+  .reading-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .rt-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-family: var(--serif);
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    line-height: 1;
+  }
+  
+  .rt-btn:hover {
+    border-color: var(--accent-primary);
+    color: var(--text-primary);
+  }
+  
+  .rt-divider {
+    width: 1px;
+    height: 18px;
+    background: var(--border);
+    margin: 0 2px;
+  }
+  
+  /* ============ 浮动目录大纲 ============ */
+  .floating-toc {
+    position: fixed;
+    top: 96px;
+    right: 24px;
+    width: 200px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 0;
+    z-index: 30;
+    opacity: 0;
+    transform: translateX(20px);
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+  }
+  
+  .floating-toc.visible {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+  
+  .toc-title {
+    font-family: var(--serif);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0 16px 10px;
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 6px;
+  }
+  
+  .toc-list { list-style: none; padding: 0; margin: 0; }
+  .toc-list li { margin: 0; }
+  .toc-list a {
+    display: block;
+    padding: 5px 16px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+    line-height: 1.5;
+  }
+  .toc-list a:hover {
+    color: var(--text-primary);
+    background: var(--bg-hover);
+  }
+  .toc-list a.active {
+    color: var(--accent-primary);
+    border-left-color: var(--accent-primary);
+    background: var(--bg-hover);
+    font-weight: 500;
+  }
+  .toc-list .toc-h3 { padding-left: 30px; font-size: 11px; color: var(--text-muted); }
+  .toc-list .toc-h3.active { color: var(--accent-secondary); border-left-color: var(--accent-secondary); }
+  
+  .floating-toc::-webkit-scrollbar { width: 4px; }
+  .floating-toc::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  
+  /* ============ 章节翻页按钮 ============ */
+  .chapter-nav-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 40px;
+  }
+  
+  .chapter-nav-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: all 0.2s;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  
+  .chapter-nav-btn:hover {
+    border-color: var(--accent-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  
+  .chapter-nav-btn.next { text-align: right; align-items: flex-end; }
+  
+  .chapter-nav-btn .nav-direction {
+    font-family: var(--serif);
+    font-size: 11px;
+    color: var(--accent-primary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  
+  .chapter-nav-btn .nav-title {
+    font-family: var(--serif);
+    font-size: 15px;
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  
+  .chapter-nav-btn .nav-chapter-num {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  
+  .chapter-nav-btn.empty {
+    visibility: hidden;
+  }
+  
+  /* ============ 学习进度标记 ============ */
+  .chapter-progress {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 6px 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  
+  .chapter-progress:hover { border-color: var(--accent-primary); }
+  .chapter-progress.read { background: var(--accent-soft); border-color: var(--accent-primary); color: var(--accent-secondary); }
+  .chapter-progress .check {
+    width: 16px; height: 16px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    transition: all 0.2s;
+  }
+  .chapter-progress.read .check { background: var(--accent-primary); color: white; border-color: var(--accent-primary); }
+  
+  .home-progress {
+    margin-top: 24px;
+    padding: 20px 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  
+  .home-progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  
+  .home-progress-label strong {
+    color: var(--accent-primary);
+    font-family: var(--serif);
+    font-size: 18px;
+  }
+  
+  .progress-bar-track {
+    width: 100%;
+    height: 6px;
+    background: var(--bg-tertiary);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-highlight));
+    border-radius: 3px;
+    transition: width 0.4s;
+  }
+  
+  /* ============ 字号/行距 ============ */
+  body[data-font="0"]  { --font-scale: 1; }
+  body[data-font="-1"] { --font-scale: 0.88; }
+  body[data-font="-2"] { --font-scale: 0.76; }
+  body[data-font="1"]  { --font-scale: 1.12; }
+  body[data-font="2"]  { --font-scale: 1.24; }
+  body[data-font="3"]  { --font-scale: 1.36; }
+  
+  .tutorial-content { font-size: calc(15px * var(--font-scale, 1)); }
+  
+  body[data-line="compact"] { --line-scale: 1.55; }
+  body[data-line="cozy"]  { --line-scale: 1.75; }
+  body[data-line="loose"] { --line-scale: 1.95; }
+  
+  .tutorial-content p, .tutorial-content li { line-height: var(--line-scale, 1.75); }
+  
+  /* ============ 快捷键提示 ============ */
+  .kbd-hint {
+    position: fixed;
+    bottom: 80px;
+    right: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    box-shadow: var(--shadow-lg);
+    z-index: 100;
+    min-width: 240px;
+  }
+  
+  .kbd-hint-title {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  
+  .kbd-row {
+    padding: 3px 0;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  
+  kbd {
+    display: inline-block;
+    padding: 2px 6px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 10px;
+    color: var(--text-primary);
+    box-shadow: 0 1px 0 var(--border);
+  }
+  
+  /* ============ 学习指引（章末） ============ */
+  .next-step-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 28px;
+    margin-top: 32px;
+    background: linear-gradient(135deg, var(--bg-card), var(--bg-tertiary));
+    border: 1px solid var(--accent-soft);
+    border-left: 4px solid var(--accent-primary);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .next-step-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+    border-left-width: 6px;
+  }
+  .next-step-icon {
+    font-family: var(--serif);
+    font-size: 32px;
+    color: var(--accent-primary);
+    flex-shrink: 0;
+  }
+  .next-step-body { flex: 1; }
+  .next-step-eyebrow {
+    font-family: var(--serif);
+    font-size: 11px;
+    color: var(--accent-primary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .next-step-title {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .next-step-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .next-step-arrow {
+    font-size: 24px;
+    color: var(--accent-primary);
+    transition: transform 0.2s;
+  }
+  .next-step-card:hover .next-step-arrow { transform: translateX(4px); }
+  
+  /* ============ Hero ============ */
+  .hero {
+    padding: 100px 60px 60px;
+    text-align: center;
+    background: transparent;
+    border-bottom: 1px solid var(--border-light);
+  }
+  
+  .hero-eyebrow {
+    font-family: var(--serif);
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '— ';
+    color: var(--accent-soft);
+  }
+  .hero-eyebrow::after { content: ' —'; }
+  
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+    letter-spacing: -1px;
+  }
+  
+  .hero h1 .accent-1 { color: var(--accent-primary); font-style: italic; }
+  .hero h1 .accent-2 { color: var(--accent-secondary); font-style: italic; }
+  
+  .hero h2 {
+    font-family: var(--serif);
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 32px;
+    color: var(--text-primary);
+    letter-spacing: -1px;
+  }
+  
+  .hero .description {
+    font-size: 15px;
+    color: var(--text-secondary);
+    max-width: 720px;
+    margin: 0 auto 40px;
+    line-height: 1.8;
+  }
+  
+  .hero-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 60px;
+  }
+  
+  .btn-primary, .btn-outline {
+    padding: 12px 28px;
+    border-radius: 100px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--sans);
+    font-weight: 500;
+  }
+  
+  .btn-primary {
+    background: var(--accent-primary);
+    color: white;
+    border: 1px solid var(--accent-primary);
+  }
+  
+  .btn-primary:hover {
+    background: var(--accent-secondary);
+    border-color: var(--accent-secondary);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+  }
+  
+  .btn-outline {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+  }
+  
+  .btn-outline:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+  }
+  
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    max-width: 720px;
+    margin: 0 auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-card);
+    overflow: hidden;
+  }
+  
+  .hero-stat {
+    padding: 24px 16px;
+    border-right: 1px solid var(--border-light);
+  }
+  
+  .hero-stat:last-child { border-right: none; }
+  
+  .hero-stat-value {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+  
+  .hero-stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  
+  /* ============ Section ============ */
+  .section-block {
+    padding: 80px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .section-eyebrow {
+    font-family: var(--serif);
+    font-size: 11px;
+    color: var(--accent-primary);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  
+  .section-title {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  
+  .section-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+  
+  /* ============ Learning Paths ============ */
+  .paths-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  
+  .path-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: all 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+  
+  .path-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent-primary);
+  }
+  
+  .path-card-meta {
+    color: var(--accent-primary);
+    font-weight: 500;
+    font-size: 12px;
+    transition: transform 0.2s;
+  }
+  
+  .path-card:hover .path-card-meta {
+    transform: translateX(3px);
+  }
+  
+  .path-card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  
+  .path-card-badge {
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: var(--accent-soft);
+    color: var(--accent-secondary);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  
+  .path-card-badge.level-2 { background: #d4a85733; color: var(--accent-primary); }
+  .path-card-badge.level-3 { background: #b8595933; color: var(--accent-put); }
+  
+  .path-card-difficulty {
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+  
+  .path-card-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+  
+  .path-card-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  
+  .path-card-chapters {
+    border-top: 1px solid var(--border-light);
+    padding-top: 16px;
+  }
+  
+  .path-chapter-item {
+    font-size: 12px;
+    color: var(--text-secondary);
+    padding: 5px 0;
+    display: flex;
+    align-items: center;
+  }
+  
+  .path-chapter-item::before {
+    content: '·';
+    color: var(--accent-primary);
+    margin-right: 8px;
+    font-weight: 700;
+  }
+  
+  .path-card-meta {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-light);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  
+  /* ============ Content Section (Tutorial) ============ */
+  .content-page {
+    padding: 60px 60px;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  
+  .page-eyebrow {
+    font-family: var(--serif);
+    font-size: 11px;
+    color: var(--accent-primary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  
+  .page-title {
+    font-family: var(--serif);
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  
+  .page-hook {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--accent-secondary);
+    font-style: italic;
+    margin-bottom: 12px;
+  }
+  
+  .page-summary {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  
+  .section-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--accent-soft);
+    margin: 0 auto 48px;
+  }
+  
+  .tutorial-section {
+    margin-bottom: 56px;
+  }
+  
+  .tutorial-section h2 {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    position: relative;
+    padding-left: 16px;
+  }
+  
+  .tutorial-section h2::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 12px;
+    width: 4px;
+    height: calc(100% - 24px);
+    background: var(--accent-primary);
+    border-radius: 2px;
+  }
+  
+  .tutorial-section h3 {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent-secondary);
+    margin: 28px 0 12px;
+  }
+  
+  .tutorial-section p {
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+    line-height: 1.85;
+  }
+  
+  .tutorial-section ul, .tutorial-section ol {
+    margin-left: 20px;
+    margin-bottom: 16px;
+  }
+  
+  .tutorial-section li {
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    line-height: 1.7;
+  }
+  
+  .tutorial-section li::marker {
+    color: var(--accent-primary);
+  }
+  
+  .tutorial-section code {
+    background: var(--bg-tertiary);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--accent-secondary);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  
+  .tutorial-section strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  
+  /* Markdown 渲染区 */
+  .tutorial-content h2 {
+    font-family: var(--serif);
+    font-size: calc(26px * var(--font-scale, 1));
+    color: var(--text-primary);
+    margin: 48px 0 18px;
+    padding: 24px 0 12px;
+    border-top: 1px solid var(--border);
+    letter-spacing: -0.4px;
+    font-weight: 700;
+    position: relative;
+  }
+  
+  .tutorial-content h2::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 0;
+    width: 48px; height: 2px;
+    background: var(--accent-primary);
+  }
+  
+  .tutorial-content h2:first-child {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 0;
+  }
+  
+  /* h1 降级为 h2.md-h1（教程内的大节标题，如"第一招"） */
+  .tutorial-content h2.md-h1 {
+    font-size: calc(24px * var(--font-scale, 1));
+    margin: 36px 0 18px;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-warm));
+    color: #fff;
+    border-radius: 8px;
+    border: none;
+  }
+  [data-theme="dark"] .tutorial-content h2.md-h1 { color: #1a1610; }
+  
+  .tutorial-content h2:first-child::before {
+    display: none;
+  }
+  
+  .tutorial-content h3 {
+    font-family: var(--serif);
+    font-size: calc(19px * var(--font-scale, 1));
+    color: var(--text-primary);
+    margin: 32px 0 12px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+  }
+  
+  .tutorial-content h4 {
+    font-family: var(--serif);
+    font-size: calc(16px * var(--font-scale, 1));
+    color: var(--accent-primary);
+    margin: 22px 0 10px;
+    font-weight: 600;
+  }
+  
+  .tutorial-content p {
+    font-size: calc(14.5px * var(--font-scale, 1));
+    color: var(--text-primary);
+    line-height: 1.9;
+    margin: 12px 0;
+    letter-spacing: 0.1px;
+  }
+  
+  /* 段落首字符 drop cap（首段） */
+  .tutorial-content > p:first-of-type::first-letter {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--accent-primary);
+    float: left;
+    line-height: 1;
+    padding: 4px 8px 0 0;
+    margin: 2px 0 0 0;
+  }
+  
+  .tutorial-content ul,
+  .tutorial-content ol {
+    margin: 12px 0 18px;
+    padding-left: 24px;
+  }
+  
+  .tutorial-content ul li,
+  .tutorial-content ol li {
+    font-size: calc(14px * var(--font-scale, 1));
+    color: var(--text-primary);
+    line-height: 1.9;
+    margin: 8px 0;
+  }
+  
+  /* 嵌套列表 */
+  .tutorial-content ul ul,
+  .tutorial-content ol ol,
+  .tutorial-content ul ol,
+  .tutorial-content ol ul {
+    margin: 6px 0 6px 4px;
+    padding-left: 20px;
+    font-size: calc(13.5px * var(--font-scale, 1));
+  }
+  
+  /* 列表项前缀 - 用 ::marker 改色 */
+  .tutorial-content ul li::marker {
+    color: var(--accent-primary);
+  }
+  
+  .tutorial-content ol li::marker {
+    color: var(--accent-primary);
+    font-weight: 600;
+    font-family: var(--serif);
+  }
+  
+  .tutorial-content strong {
+    color: var(--accent-primary);
+    font-weight: 700;
+    background: linear-gradient(transparent 60%, rgba(216, 167, 102, 0.18) 60%);
+    padding: 0 2px;
+  }
+  
+  .tutorial-content em {
+    font-style: italic;
+    color: var(--text-secondary);
+  }
+  
+  .tutorial-content code {
+    background: rgba(184, 118, 58, 0.08);
+    border: 1px solid rgba(184, 118, 58, 0.2);
+    border-radius: 3px;
+    padding: 1px 6px;
+    font-family: "SF Mono", "Monaco", "Menlo", monospace;
+    font-size: calc(12.5px * var(--font-scale, 1));
+    color: var(--accent-primary);
+  }
+  
+  .tutorial-content blockquote.md-quote {
+    border-left: 4px solid var(--accent-primary);
+    background: linear-gradient(90deg, rgba(184, 118, 58, 0.06) 0%, rgba(184, 118, 58, 0.02) 100%);
+    margin: 20px 0;
+    padding: 16px 22px;
+    border-radius: 0 8px 8px 0;
+    color: var(--text-primary);
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.85;
+    position: relative;
+  }
+  
+  /* 引用块大引号 */
+  .tutorial-content blockquote.md-quote::before {
+    content: '“';
+    position: absolute;
+    top: 8px; left: 8px;
+    font-family: var(--serif);
+    font-size: 48px;
+    line-height: 1;
+    color: var(--accent-primary);
+    opacity: 0.15;
+  }
+  
+  .tutorial-content blockquote.md-quote p {
+    margin: 6px 0;
+    color: var(--text-primary);
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.85;
+  }
+  
+  /* ============ 提示框 highlight-box ============ */
+  .highlight-box {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-light);
+    border-left: 4px solid var(--accent-primary);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: calc(13.5px * var(--font-scale, 1));
+    line-height: 1.75;
+    color: var(--text-secondary);
+  }
+  .highlight-box strong { color: var(--accent-primary); }
+  
+  /* ============ 文内下一课链接 ============ */
+  .tutorial-content a.content-next-link,
+  .tutorial-content a[href^="#/"] {
+    color: var(--accent-primary);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--accent-primary);
+    padding-bottom: 1px;
+    transition: all 0.2s;
+  }
+  .tutorial-content a.content-next-link:hover,
+  .tutorial-content a[href^="#/"]:hover {
+    color: var(--accent-warm);
+    border-bottom-style: solid;
+  }
+  
+  /* ============ 代码块（等宽美化版） ============ */
+  .tutorial-content pre.md-code {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-primary);
+    border-radius: 0 12px 12px 0;
+    padding: 18px 22px;
+    overflow-x: auto;
+    margin: 20px 0;
+    font-family: "SF Mono", "Monaco", "Menlo", "Courier New", monospace;
+    font-size: calc(12.5px * var(--font-scale, 1));
+    line-height: 1.75;
+    color: var(--text-primary);
+    white-space: pre;
+    position: relative;
+  }
+  .tutorial-content pre.md-code code {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: inherit;
+    white-space: pre;
+  }
+  
+  /* ============ 数据表格 ============ */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: var(--bg-card);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    font-size: calc(13px * var(--font-scale, 1));
+  }
+  .data-table thead {
+    background: linear-gradient(180deg, var(--bg-tertiary) 0%, rgba(184,118,58,0.04) 100%);
+    border-bottom: 2px solid var(--accent-primary);
+  }
+  .data-table th {
+    text-align: left;
+    padding: 14px 18px;
+    font-family: var(--serif);
+    font-size: calc(13px * var(--font-scale, 1));
+    font-weight: 700;
+    color: var(--accent-primary);
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .data-table td {
+    padding: 12px 18px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-light);
+    line-height: 1.7;
+    vertical-align: top;
+  }
+  .data-table tbody tr:nth-child(even) td {
+    background: rgba(184, 118, 58, 0.025);
+  }
+  .data-table tbody tr:last-child td { border-bottom: none; }
+  .data-table tbody tr:hover td { background: rgba(184, 118, 58, 0.06); }
+  .data-table tbody tr { transition: background 0.15s; }
+  .data-table td:first-child {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+  .data-table th:first-child { border-top-left-radius: 7px; }
+  .data-table th:last-child { border-top-right-radius: 7px; }
+  .table-wrap {
+    overflow-x: auto;
+    margin: 20px 0;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+  }
+  
+  /* ============ 盈亏图 SVG ============ */
+  .payoff-svg, .strategy-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    border: 1px solid var(--border-light);
+  }
+
+  /* ============ 章节配图（lesson-charts） ============ */
+  .lesson-chart-figure {
+    margin: 24px 0 28px;
+    padding: 0;
+  }
+  .lesson-chart-frame {
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm, 0 1px 3px rgba(42,36,25,.06));
+  }
+  .lesson-chart-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    vertical-align: top;
+  }
+  .lesson-chart-cap {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.5;
+  }
+  
+  /* ============ 暗色模式 ============ */
+  [data-theme="dark"] .tutorial-content pre.md-code {
+    background: linear-gradient(135deg, #0d0a06 0%, #1a1208 100%);
+    color: #e8c97a;
+  }
+  [data-theme="dark"] .tutorial-content pre.md-code code { color: #e8c97a; }
+  
+
+  /* ============ Tool Cards (互动工具) ============ */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin: 32px 0;
+  }
+  
+  .tool-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .tool-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--accent-primary);
+    transition: width 0.25s;
+  }
+  
+  .tool-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent-primary);
+  }
+  
+  .tool-card:hover::before {
+    width: 6px;
+  }
+  
+  .tool-card-num {
+    font-family: var(--serif);
+    font-size: 32px;
+    color: var(--accent-primary);
+    line-height: 1;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  
+  .tool-card-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+  
+  .tool-card-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+  
+  .tool-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+  
+  .tool-card-tags span {
+    font-size: 11px;
+    padding: 3px 10px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--text-secondary);
+  }
+  
+  .tool-card-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--sans);
+    background: var(--accent-primary);
+    color: white;
+    border: 1px solid var(--accent-primary);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .tool-card:hover .tool-card-btn {
+    background: var(--accent-secondary);
+    border-color: var(--accent-secondary);
+    transform: translateX(2px);
+  }
+  
+  /* Checklist */
+  .checklist {
+    background: var(--bg-card);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 20px 0;
+    border: 1px solid var(--border);
+  }
+  
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 8px 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  
+  .checklist-item:last-child { border-bottom: none; }
+  
+  .checklist-item::before {
+    content: '☐';
+    margin-right: 12px;
+    color: var(--accent-primary);
+    font-size: 18px;
+    line-height: 1.4;
+  }
+  
+  /* Rules */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin: 20px 0;
+  }
+  
+  .rule-card {
+    background: var(--bg-card);
+    border-left: 3px solid var(--accent-primary);
+    border-radius: 8px;
+    padding: 16px 20px;
+  }
+  
+  .rule-card .num {
+    font-family: var(--serif);
+    font-size: 11px;
+    color: var(--accent-primary);
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  
+  .rule-card h4 {
+    font-family: var(--serif);
+    font-size: 15px;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+  
+  .rule-card p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 0;
+  }
+  
+  /* Chapter cards list */
+  .chapter-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .chapter-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 22px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  
+  .chapter-card:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow);
+    border-color: var(--accent-primary);
+  }
+  
+  .chapter-num {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent-primary);
+    line-height: 1;
+  }
+  
+  .chapter-content h3 {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+  
+  .chapter-content p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+  
+  .chapter-key {
+    font-size: 12px;
+    color: var(--accent-secondary);
+    padding-top: 8px;
+    border-top: 1px dashed var(--border-light);
+    font-style: italic;
+  }
+  
+  /* ============ Interactive Components ============ */
+  .interactive-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    margin: 32px 0;
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .interactive-card h3 {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+  
+  .interactive-card .card-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+  
+  .payoff-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+  }
+  
+  .stat-item {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+  }
+  
+  .stat-label {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  
+  .stat-value {
+    display: block;
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+  }
+  
+  /* Greeks - Summary Cards Row */
+  .greeks-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .gs-card {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 14px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-top: 3px solid var(--border-light);
+  }
+  .gs-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  }
+  .gs-card.active {
+    background: var(--bg-card);
+    border-top-color: var(--gc);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  }
+  .gs-label {
+    font-family: var(--serif);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .gs-val {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  /* Greeks - Main Panel */
+  .greeks-main {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .gm-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 18px;
+    background: var(--bg-card);
+    border-radius: 10px;
+    padding: 4px;
+    border: 1px solid var(--border-light);
+  }
+  .gm-tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .gm-tab:hover { color: var(--text-primary); }
+  .gm-tab.active {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .gm-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+
+  .gm-chart-wrap {
+    background: var(--bg-card);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .greek-svg-lg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Analogy Box */
+  .gm-analogy {
+    display: flex;
+    gap: 12px;
+    padding: 14px 18px;
+    background: var(--bg-card);
+    border-radius: 10px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 12px;
+  }
+  .gm-analogy-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .gm-analogy-text {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+
+  /* Scenario Card */
+  .gm-scenario {
+    padding: 14px 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-left: 4px solid var(--accent-primary);
+    border-radius: 0 10px 10px 0;
+  }
+  .gm-s-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 100px;
+    margin-bottom: 8px;
+  }
+  .gm-s-impact {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+  .gm-s-advice {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .greek-svg { width: 100%; height: auto; margin-bottom: 8px }
+  .greeks-controls, .strategy-controls {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  
+  .control-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 8px 0;
+  }
+  
+  .control-row label {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  
+  .control-row label span {
+    color: var(--accent-primary);
+    font-weight: 600;
+    margin-left: 4px;
+  }
+  
+  .control-row input[type="range"] {
+    width: 100%;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    outline: none;
+    -webkit-appearance: none;
+  }
+  
+  .control-row input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px; height: 16px;
+    background: var(--accent-primary);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid var(--bg-tertiary);
+  }
+  
+  .control-row input[type="range"]::-moz-range-thumb {
+    width: 16px; height: 16px;
+    background: var(--accent-primary);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid var(--bg-tertiary);
+  }
+  
+  .btn-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  
+  .btn-active, .btn-secondary {
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.15s;
+    font-family: var(--sans);
+  }
+  
+  .btn-active {
+    background: var(--accent-primary);
+    color: white;
+    border-color: var(--accent-primary);
+  }
+  
+  .btn-secondary {
+    background: var(--bg-card);
+    color: var(--text-secondary);
+  }
+  
+  .btn-secondary:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+  }
+  
+  /* Strategy Tabs */
+  .strat-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 16px;
+    background: var(--bg-tertiary);
+    border-radius: 10px;
+    padding: 4px;
+    border: 1px solid var(--border-light);
+  }
+  .strat-tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .strat-tab:hover {
+    color: var(--text-primary);
+    background: var(--bg-card);
+  }
+  .strat-tab.active {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .strat-tab-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .strat-tab.active .strat-tab-dot {
+    box-shadow: 0 0 6px currentColor;
+  }
+
+  /* Strategy Detail Card */
+  .strat-detail-card {
+    margin-top: 16px;
+    padding: 18px 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-left: 4px solid var(--accent-primary);
+    border-radius: 0 10px 10px 0;
+  }
+  .strat-detail-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .strat-detail-name {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .strat-detail-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+  .strat-detail-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+  }
+  .strat-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+  }
+  .strat-fit {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-light);
+  }
+  .strat-pnl-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .strat-pnl-label {
+    color: var(--text-muted);
+  }
+  .strat-pnl-item strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  
+  /* Decision Tree */
+  .decision-question {
+    text-align: center;
+    padding: 40px 20px;
+  }
+  
+  .question-progress {
+    font-family: var(--serif);
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  
+  .question-text {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 40px;
+    line-height: 1.4;
+    color: var(--text-primary);
+  }
+  
+  .question-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+  
+  .option-btn {
+    padding: 16px 36px;
+    border-radius: 100px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--sans);
+  }
+  
+  .option-btn:hover {
+    border-color: var(--accent-primary);
+    background: var(--bg-card);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  
+  .strategy-result {
+    background: var(--bg-card);
+    border: 1px solid var(--accent-primary);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  
+  .result-header {
+    padding: 24px 32px;
+    background: var(--accent-primary);
+  }
+  
+  .result-header h3 {
+    font-family: var(--serif);
+    color: white;
+    font-size: 24px;
+    margin: 0;
+  }
+  
+  .result-body {
+    padding: 32px;
+  }
+  
+  .result-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+  }
+  
+  .result-body h4 {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--accent-secondary);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  
+  .result-body ul {
+    margin-left: 20px;
+    margin-bottom: 24px;
+  }
+  
+  .result-body li {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+  
+  /* ============ Glossary ============ */
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  .glossary-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    border-left: 3px solid var(--accent-primary);
+  }
+  
+  .glossary-en {
+    font-size: 12px;
+    color: var(--accent-primary);
+    font-weight: 600;
+    margin-bottom: 2px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  
+  .glossary-zh {
+    font-family: var(--serif);
+    font-size: 15px;
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  
+  .glossary-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  
+  /* Resources */
+  .resource-category {
+    margin-bottom: 32px;
+  }
+  
+  .resource-category h3 {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .resource-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 20px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .resource-name {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  
+  .resource-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  
+  .resource-url {
+    font-size: 12px;
+    color: var(--accent-primary);
+    text-decoration: none;
+  }
+  
+  .resource-url:hover { text-decoration: underline; }
+  
+  /* ============ Footer ============ */
+  .footer {
+    padding: 60px 60px 40px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border-light);
+    background: var(--bg-secondary);
+    margin-top: 80px;
+  }
+  
+  .footer p { margin-bottom: 6px; }
+  
+  /* ============ Mobile ============ */
+  .menu-toggle {
+    display: none;
+    position: fixed;
+    top: 16px; left: 16px;
+    z-index: 100;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  /* ============ 移动端 hamburger 菜单 ============ */
+  @media (max-width: 1024px) {
+    .app {
+      grid-template-columns: 1fr;
+    }
+    .sidebar {
+      position: fixed;
+      top: 0; bottom: 0;
+      left: -300px;
+      width: 280px;
+      box-shadow: var(--shadow-lg);
+      transition: left 0.3s;
+    }
+    .sidebar.open { left: 0; }
+    .top-header { left: 0; padding: 0 16px; }
+    .floating-toc { display: none; }
+    .hero { padding: 60px 24px 40px; }
+    .hero h1 { font-size: 36px !important; }
+    .hero h2 { font-size: 22px !important; }
+    .paths-grid, .reasons-grid, .glossary-grid { grid-template-columns: 1fr !important; }
+    .hero-buttons { flex-direction: column; align-items: stretch; }
+    .chapter-nav-buttons { grid-template-columns: 1fr; }
+    .home-progress-label { font-size: 12px; }
+    .reading-tools .theme-toggle span:not(.theme-icon) { display: none; }
+  }
+  
+  @media (max-width: 640px) {
+    .kbd-hint { display: none; }
+    .top-header { height: 56px; padding: 0 12px; }
+    .main { padding-top: 56px; }
+    .top-header-left { gap: 12px; }
+    .breadcrumb-mini { font-size: 11px; }
+    .rt-btn { padding: 4px 7px; font-size: 11px; }
+  }
+  
+  /* ============ 暗色模式杂志感微调 ============ */
+  [data-theme="dark"] body::before {
+    background-image:
+      linear-gradient(rgba(212, 168, 87, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212, 168, 87, 0.04) 1px, transparent 1px);
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+  [data-theme="dark"] .brand-mark {
+    background: linear-gradient(135deg, #d4a857 0%, #f0c878 100%);
+    color: #1a1610;
+  }
+  [data-theme="dark"] .tutorial-content > p:first-of-type::first-letter {
+    color: var(--accent-highlight);
+  }
+  [data-theme="dark"] .md-quote {
+    background: linear-gradient(135deg, rgba(212, 168, 87, 0.06), rgba(212, 168, 87, 0.02));
+  }
+  [data-theme="dark"] .next-step-card {
+    background: linear-gradient(135deg, rgba(212, 168, 87, 0.08), rgba(212, 168, 87, 0.02));
+  }
+  [data-theme="dark"] .chapter-progress.read {
+    background: rgba(212, 168, 87, 0.18);
+  }
+  [data-theme="dark"] .home-progress {
+    background: rgba(212, 168, 87, 0.06);
+  }
+  
+  /* ============ 章节切换淡入 ============ */
+  #main-content {
+    animation: fadeIn 0.25s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* ============ 笔记/收藏 ============ */
+  .notes-panel {
+    margin-top: 24px;
+    padding: 20px;
+    background: var(--bg-card);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+  }
+  .notes-panel-title {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--accent-primary);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .notes-panel-title .notes-count {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: normal;
+  }
+  .notes-panel textarea {
+    width: 100%;
+    min-height: 80px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--text-primary);
+    resize: vertical;
+    outline: none;
+    transition: border 0.2s;
+  }
+  .notes-panel textarea:focus { border-color: var(--accent-primary); }
+  .notes-panel .notes-status {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    text-align: right;
+  }
+  
+  .bookmark-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 6px 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .bookmark-toggle:hover { border-color: var(--accent-primary); }
+  .bookmark-toggle.bookmarked {
+    background: var(--accent-soft);
+    border-color: var(--accent-primary);
+    color: var(--accent-secondary);
+  }
+  .bookmark-toggle .star { font-size: 12px; }
+  
+  /* ============ 资源页分类筛选 ============ */
+  .resource-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .resource-cat {
+    padding: 6px 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .resource-cat:hover { border-color: var(--accent-primary); }
+  .resource-cat.active {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: white;
+  }
+  
+  .resource-link::after {
+    content: '↗';
+    margin-left: 4px;
+    font-size: 10px;
+    opacity: 0.6;
+  }
+  
+  /* ============ 搜索结果高亮 ============ */
+  mark.search-hit {
+    background: var(--accent-highlight);
+    color: var(--text-primary);
+    padding: 1px 3px;
+    border-radius: 2px;
+  }
+  
+  /* ============ 章节内嵌工具入口 ============ */
+  .inline-tool-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 16px 0;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, var(--bg-card), var(--bg-tertiary));
+    border: 1px solid var(--accent-soft);
+    border-left: 3px solid var(--accent-primary);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    text-align: left;
+    width: 100%;
+  }
+  .inline-tool-card:hover {
+    border-left-width: 5px;
+    transform: translateX(2px);
+    box-shadow: var(--shadow);
+  }
+  .inline-tool-card .it-icon {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--accent-primary);
+  }
+  .inline-tool-card .it-body { flex: 1; }
+  .inline-tool-card .it-title {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .inline-tool-card .it-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .inline-tool-card .it-arrow {
+    color: var(--accent-primary);
+    font-size: 18px;
+  }
+  
+  /* ============ Toast 提示 ============ */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    padding: 10px 20px;
+    border-radius: 100px;
+    font-size: 13px;
+    z-index: 300;
+    opacity: 0;
+    transition: all 0.3s;
+    pointer-events: none;
+    box-shadow: var(--shadow-lg);
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  
+  /* ============ 路径图 (SVG) ============ */
+  .path-graph {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 20px;
+    overflow-x: auto;
+  }
+  .path-graph svg { max-width: 100%; height: auto; display: block; }
+  .path-graph .pg-node { cursor: pointer; transition: opacity 0.2s; }
+  .path-graph .pg-node:hover { opacity: 0.8; }
+  .path-graph .pg-node text { font-family: var(--serif); }
+  .path-graph .pg-edge { fill: none; }
+  
+  /* ============ 移动端 sidebar 遮罩 ============ */
+  .sidebar-mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .sidebar-mask.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  
+  /* ============ 打印样式 ============ */
+  @media print {
+    .sidebar, .top-header, .floating-toc, .read-progress,
+    .chapter-nav-buttons, .next-step-card, .notes-panel,
+    .bookmark-toggle, .chapter-progress, .sidebar-mask,
+    .inline-tool-card, .kbd-hint, .toast { display: none !important; }
+    
+    body, body::before { background: white !important; }
+    .main { padding: 0; height: auto; overflow: visible; }
+    .app { display: block; }
+    
+    .tutorial-content h2, .tutorial-content h3, .tutorial-content h4 {
+      page-break-after: avoid;
+      color: #000 !important;
+    }
+    .tutorial-content p, .tutorial-content li { color: #000 !important; }
+    .md-code { 
+      background: #f5f5f5 !important; 
+      color: #000 !important;
+      border: 1px solid #ccc;
+      page-break-inside: avoid;
+    }
+    .page-title, .page-eyebrow, .page-hook, .page-summary { color: #000 !important; }
+    .tutorial-content h2::before, .tutorial-content > p:first-of-type::first-letter { 
+      background: transparent !important; 
+      color: #8b5a2b !important;
+    }
+  }
+  
+  @media (max-width: 1024px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar {
+      left: -300px;
+    }
+    .sidebar.open { left: 0; }
+    .top-header { left: 0; }
+    .menu-toggle { display: block; }
+    .content-page, .section-block, .hero { padding-left: 24px; padding-right: 24px; }
+    .hero h1, .hero h2 { font-size: 36px; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .hero-stat:nth-child(2) { border-right: none; }
+    .paths-grid, .greeks-summary { grid-template-columns: repeat(2, 1fr); }
+    .reasons-grid, .rules-grid, .glossary-grid { grid-template-columns: 1fr; }
+    .control-row { grid-template-columns: 1fr; }
+    .payoff-stats { grid-template-columns: 1fr; }
+  }
+  
+  /* ============ Animations ============ */
+  .content-page, .hero, .section-block { animation: fadeIn 0.4s ease-out; }
+  
+  /* ============ 返回顶部按钮 ============ */
+  .back-to-top {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--accent-primary);
+    color: white;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 90;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    transform: translateY(20px) scale(0.8);
+    pointer-events: none;
+    transition: all 0.25s;
+  }
+  .back-to-top.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+  .back-to-top:hover {
+    background: var(--accent-secondary);
+    transform: translateY(-2px) scale(1.05);
+  }
+  
+  /* ============ 搜索结果下拉 ============ */
+  .search-box { position: relative; }
+  .search-results {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 16px; right: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg);
+    max-height: 320px;
+    overflow-y: auto;
+    z-index: 60;
+    padding: 4px 0;
+  }
+  .search-results::-webkit-scrollbar { width: 5px; }
+  .search-results::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .search-result-item {
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: background 0.15s;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .search-result-item:last-child { border-bottom: none; }
+  .search-result-item:hover, .search-result-item.active {
+    background: var(--bg-hover);
+  }
+  .sr-title {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--text-primary);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .sr-title em {
+    font-style: normal;
+    background: var(--accent-highlight);
+    color: var(--text-primary);
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  .sr-meta {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .sr-empty {
+    padding: 16px 14px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+</style>
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<link rel="stylesheet" href="assets/course-theme.css">
+<link rel="stylesheet" href="assets/site/courses-article.css">
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://lianyanshe.com/courses/us-options/">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:url" content="https://lianyanshe.com/courses/us-options/">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:title" content="美股期权教程与交易规则 · 从 Call/Put、Greeks 到策略实战、仓位管理与风险控制 | 链研社">
+  <meta name="twitter:description" content="链研社美股期权教程共 68 篇，系统讲清 Call、Put、合约要素、交易规则、Greeks、隐含波动率与定价，并覆盖价差、铁鹰、仓位管理、止损、财报季 IV Crush 和展期自救。配套盈亏图、策略决策树与仓位计算器，适合从零建立可执行交易流程的投资者；强调最坏情形、风险预算与逐课复盘，内容仅供教育，不构成投资建议。">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lys-course">
+<div data-portal-host data-back="/courses/" data-back-label="← 交易课程" data-name="美股期权完全指南" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<script src="assets/site/lianyanshe.js"></script>
+<script>
+// 强制清理旧 Service Worker 缓存（开发期，确保拿到最新代码）
+if ('serviceWorker' in navigator) {
+  // 清空所有缓存
+  caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
+  // 注销所有 SW
+  navigator.serviceWorker.getRegistrations().then(regs => {
+    regs.forEach(r => r.unregister());
+    // 如果之前有 SW，注销后刷新一次确保干净
+    if (regs.length > 0 && !location.search.includes('noswflush')) {
+      location.replace(location.pathname + (location.hash || '') + (location.hash ? '&' : '?') + 'noswflush=1');
+    }
+  });
+}
+</script>
+<button type="button" class="menu-toggle" id="mobile-menu-toggle" aria-label="打开课程目录" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <!-- 阅读进度条 (在 .app 之外，避免 stacking context 干扰) -->
+  <div class="read-progress" id="read-progress"></div>
+  
+  <div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">期</div>
+      <div class="brand-text">
+        <div class="brand-title">美股期权教程</div>
+        <p>Call/Put · Greeks · 68 篇系统教程</p>
+      </div>
+    </div>
+    
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="搜索章节、术语...">
+      <div class="search-results" id="search-results" hidden></div>
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">首页</div>
+      <div class="nav-item" data-page="home">
+        <span class="nav-icon">⌂</span> 概览
+      </div>
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">基础篇 · 模块 1-3（21 篇）</div>
+      <div class="nav-item" data-page="beginner" data-chapter="01-01">
+        <span class="nav-icon">▸</span> 模块一 入门筑基
+        <span class="nav-tag essential">必读</span>
+      </div>
+      <div class="nav-item" data-page="beginner" data-chapter="02-01">
+        <span class="nav-icon">▸</span> 模块二 定价原理
+      </div>
+      <div class="nav-item" data-page="beginner" data-chapter="03-01">
+        <span class="nav-icon">▸</span> 模块三 Greeks
+        <span class="nav-tag essential">必读</span>
+      </div>
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">互动工具</div>
+      <div class="nav-item" data-page="interactive" data-tool="payoff">
+        <span class="nav-icon">✦</span> 盈亏计算器
+      </div>
+      <div class="nav-item" data-page="interactive" data-tool="greeks">
+        <span class="nav-icon">✦</span> 希腊字母
+      </div>
+      <div class="nav-item" data-page="interactive" data-tool="strategy">
+        <span class="nav-icon">✦</span> 策略对比
+      </div>
+      <div class="nav-item" data-page="interactive" data-tool="decision">
+        <span class="nav-icon">✦</span> 策略决策树
+      </div>
+      <div class="nav-item" data-page="interactive" data-tool="position">
+        <span class="nav-icon">✦</span> 仓位计算器
+        <span class="nav-tag essential">重点</span>
+      </div>
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">系统教程 · 47 篇</div>
+      <div class="nav-item" data-page="advanced" data-group="m4">
+        <span class="nav-icon">▸</span> 模块四 策略大全
+      </div>
+      <div class="nav-item" data-page="advanced" data-group="m5">
+        <span class="nav-icon">▸</span> 模块五 仓位管理
+        <span class="nav-tag essential">重点</span>
+      </div>
+      <div class="nav-item" data-page="advanced" data-group="m6">
+        <span class="nav-icon">▸</span> 模块六 止损风控
+      </div>
+      <div class="nav-item" data-page="advanced" data-group="m7">
+        <span class="nav-icon">▸</span> 模块七 财报季
+        <span class="nav-tag essential">重点</span>
+      </div>
+      <div class="nav-item" data-page="advanced" data-group="m8">
+        <span class="nav-icon">▸</span> 模块八 展期自救
+        <span class="nav-tag essential">重点</span>
+      </div>
+      <div class="nav-item" data-page="advanced" data-group="m9">
+        <span class="nav-icon">▸</span> 模块九 交易系统
+      </div>
+      <div class="nav-item" data-page="advanced" data-group="m10">
+        <span class="nav-icon">▸</span> 模块十 工具税务
+      </div>
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">附录</div>
+      <div class="nav-item" data-page="glossary">
+        <span class="nav-icon">▸</span> 术语速查
+      </div>
+      <div class="nav-item" data-page="resources">
+        <span class="nav-icon">▸</span> 学习资源
+      </div>
+    </div>
+  </aside>
+  
+  <!-- 阅读进度条 (在 .app 之外) -->
+
+  <header class="top-header">
+    <div class="top-header-left">
+      <div class="breadcrumb-mini" id="top-breadcrumb">
+        <a data-page="home">概览</a>
+      </div>
+    </div>
+    <div class="top-header-right">
+      <div class="reading-tools">
+        <button class="rt-btn" id="font-decrease" title="字号缩小 (Shift+-)">A−</button>
+        <button class="rt-btn" id="font-reset" title="字号重置 (0)">A</button>
+        <button class="rt-btn" id="font-increase" title="字号放大 (Shift+=)">A+</button>
+        <span class="rt-divider"></span>
+        <button class="rt-btn bookmark-btn" id="bookmark-menu-btn" title="我的收藏 (B)">
+          <span>★</span><span class="bm-count" id="bm-count" hidden>0</span>
+        </button>
+        <button class="rt-btn" id="menu-toggle" title="目录 (M)">
+          <span style="font-size:14px">☰</span>
+        </button>
+        <button class="theme-toggle" id="theme-toggle">
+          <span class="theme-icon" id="theme-icon">☀</span>
+          <span id="theme-text">白天</span>
+        </button>
+      </div>
+      <aside class="bookmark-dropdown" id="bookmark-dropdown" hidden>
+        <div class="bd-header">
+          <span class="bd-title">我的收藏</span>
+          <button class="bd-close" id="bd-close" title="关闭">✕</button>
+        </div>
+        <div class="bd-list" id="bd-list"></div>
+        <div class="bd-empty" id="bd-empty">还没有收藏任何章节<br><span style="color: var(--text-muted); font-size: 11px;">在章节页点击 ☆ 即可收藏</span></div>
+      </aside>
+    </div>
+  </header>
+  
+  <!-- 浮动目录大纲 (章节页用) -->
+  <aside class="floating-toc" id="floating-toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ul class="toc-list" id="toc-list"></ul>
+  </aside>
+  
+  <main class="main" id="main-content">
+    <!-- 渐进式首页外壳；JS 初始化后会用当前路由内容替换，始终保留单一 H1。 -->
+    <div class="hero">
+      <div class="hero-eyebrow">系统化学习路径 · 专为美股期权设计</div>
+      <h1><span class="accent-1">美股期权</span>完全指南</h1>
+      <h2>Call/Put、<span class="accent-2">Greeks</span>、策略与风控</h2>
+      <p class="description">68 篇系统课程覆盖期权基础、定价、希腊字母、策略实战、仓位管理、止损风控、财报季应对与展期自救。</p>
+    </div>
+  </main>
+</div>
+
+<!-- 全局快捷键提示 -->
+<div class="kbd-hint" id="kbd-hint" hidden>
+  <div class="kbd-hint-title">键盘快捷键</div>
+  <div class="kbd-row"><kbd>←</kbd> <kbd>→</kbd> 翻页 / 章节</div>
+  <div class="kbd-row"><kbd>t</kbd> 切换主题</div>
+  <div class="kbd-row"><kbd>g</kbd> <kbd>s</kbd> 跳到搜索 · <kbd>g</kbd> <kbd>h</kbd> 回首页</div>
+  <div class="kbd-row"><kbd>Shift</kbd>+<kbd>+/−</kbd> 字号</div>
+  <div class="kbd-row"><kbd>0</kbd> 重置字号 · <kbd>m</kbd> 目录 · <kbd>b</kbd> 收藏</div>
+  <div class="kbd-row"><kbd>?</kbd> 显示/隐藏本提示</div>
+</div>
+
+  <div class="sidebar-mask" id="sidebar-mask"></div>
+  <div class="toast" id="toast"></div>
+  
+  <!-- 返回顶部 -->
+  <button class="back-to-top" id="back-to-top" title="返回顶部" aria-label="返回顶部">↑</button>
+  
+  <!-- 分片懒加载：core（目录/intro）+ beginner/advanced 按需（见 content-chunks/） -->
+  <script src="content-chunks/content-core.js?v=13"></script>
+  <script src="content-chunks/content-loader.js?v=13"></script>
+  <script src="charts.js?v=11"></script>
+  <script src="lesson-charts.js?v=1"></script>
+  <script src="app.js?v=15"></script>
+  <!-- course-seo-static:start -->
+<style>
+.seo-course-index{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Course","name":"美股期权完全指南","description":"68 篇系统课程 · 从期权基础、希腊字母、风控到财报季生存与展期自救，美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/","inLanguage":"zh-CN","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"},"numberOfCredits":68,"educationalLevel":["beginner","intermediate","advanced"]},{"@type":"ItemList","name":"美股期权完全指南 · 章节目录","numberOfItems":73,"itemListElement":[{"@type":"ListItem","position":1,"name":"1.1 期权是什么？用「保险」与「定金」两个比喻讲透 Call/Put","url":"https://lianyanshe.com/courses/us-options/what-is-options.html","description":"很多人一上来就被「看涨期权」「看跌期权」「美式欧式」「行权价」这些词砸晕了。我们先不碰术语，先想两个你一定经历过的场景。"},{"@type":"ListItem","position":2,"name":"1.2 一张期权合约的 5 个要素：标的 / 行权价 / 到期日 / 权利金 / 乘数 100","url":"https://lianyanshe.com/courses/us-options/option-contract-five-elements.html","description":"上一节我们用保险和定金的比喻建立了直觉，但真到下单界面，你看到的不是比喻，而是一堆密密麻麻的数字和缩写：AAPL 200C 12/19 3.25。这串字符里到底藏了什么？"},{"@type":"ListItem","position":3,"name":"1.3 买 Call vs 卖 Call vs 买 Put vs 卖 Put：四种基本头寸的「权利与义务」","url":"https://lianyanshe.com/courses/us-options/four-basic-positions.html","description":"期权交易是严格的零和游戏（不算手续费）。你赚的每一分钱，都是对手亏的；反之亦然。"},{"@type":"ListItem","position":4,"name":"1.4 内在价值与时间价值：一张 5 美元的期权，凭什么这么贵？","url":"https://lianyanshe.com/courses/us-options/intrinsic-vs-time-value.html","description":"假设苹果（AAPL）现价 200 美元，你看到两张同一到期日（30 天后）的 Call："},{"@type":"ListItem","position":5,"name":"1.5 实值 / 平值 / 虚值（ITM/ATM/OTM）到底在说什么","url":"https://lianyanshe.com/courses/us-options/itm-atm-otm.html","description":"打开任何期权链，你会看到行权价密密麻麻排成一列。当前股价就像一条水平线，把这张表切成三段——上面、中间、下面。这三段对应的就是实值、平值、虚值。"},{"@type":"ListItem","position":6,"name":"1.6 期权和股票到底差在哪：杠杆、损耗、到期、行权","url":"https://lianyanshe.com/courses/us-options/options-vs-stocks.html","description":"很多新手把期权当成「带杠杆的股票」来玩，结果一上来就吃大亏。期权确实能放大收益，但它的游戏规则跟股票完全不同。把股票思维直接套到期权上，是新手亏损的第一大根源。"},{"@type":"ListItem","position":7,"name":"1.7 美股期权实操：开户门槛、期权权限等级、报价界面逐项解读","url":"https://lianyanshe.com/courses/us-options/brokerage-options-permissions.html","description":"股票账户开通后，你买卖股票没有任何额外门槛。但期权不一样——因为它的风险结构远比股票复杂（裸卖方可能亏无限、保证金卖方可能被强平），监管要求券商必须对客户做「适当性管理」：根据你的经验、资金、风险承受能力，分级授予期权权限。"},{"@type":"ListItem","position":8,"name":"1.8 第一笔交易：用最小仓位下单 Long Call，走完完整流程","url":"https://lianyanshe.com/courses/us-options/first-options-trade.html","description":"新手最常犯的错，就是第一笔期权交易直接重仓，理由是「我看得很准」。结果方向错一点、时间不够、波动率变化，账户就大幅缩水，心态崩了，后面再也没勇气学下去。"},{"@type":"ListItem","position":9,"name":"2.1 期权价格的 6 大决定因素（标的价格/行权价/到期/波动率/利率/分红）","url":"https://lianyanshe.com/courses/us-options/option-pricing-six-factors.html","description":"买股票，你只要看一个变量：股价。涨了赚、跌了亏。"},{"@type":"ListItem","position":10,"name":"2.2 时间价值衰减图：为什么 Theta 是买方的「慢性毒药」","url":"https://lianyanshe.com/courses/us-options/time-decay-theta.html","description":"回顾 1.4：权利金 = 内在价值 + 时间价值。内在价值由「行权价 vs 现价」硬决定，但时间价值是「希望的价格」——它衡量的是「未来可能变值钱」的预期。"},{"@type":"ListItem","position":11,"name":"2.3 隐含波动率 IV：判断期权「贵不贵」的温度计","url":"https://lianyanshe.com/courses/us-options/implied-volatility-iv.html","description":"新手常犯一个错：看到某只期权的权利金是 0.5，觉得「好便宜」；看到另一只是 5，觉得「好贵」。这个判断是错的。"},{"@type":"ListItem","position":12,"name":"2.4 历史波动率 vs 隐含波动率：IV Premium 的实战含义","url":"https://lianyanshe.com/courses/us-options/hv-vs-iv.html","description":"上一节我们讲了 IV（隐含波动率）——市场对未来波动的预期。但市场预期准不准？要靠另一个波动率来检验：HV（Historical Volatility，历史波动率），也叫实际波动率（Realized Volatility）。"},{"@type":"ListItem","position":13,"name":"2.5 波动率微笑与偏斜：为什么虚值 Put 通常更贵","url":"https://lianyanshe.com/courses/us-options/volatility-smile-curve.html","description":"按 Black-Scholes 理论，同一标的、同一到期日的所有期权（不同行权价），应该用同一个 IV 来定价。但打开任何一张期权链，你会发现：不同行权价的 IV 居然不一样。"},{"@type":"ListItem","position":14,"name":"2.6 Black-Scholes 模型：不背公式，只讲直觉","url":"https://lianyanshe.com/courses/us-options/black-scholes-intuition.html","description":"1973 年，Fischer Black、Myron Scholes、Robert Merton 发表了期权定价公式（Scholes 和 Merton 因此获 1997 年诺贝尔经济学奖）。这个公式第一次给出了期权「应该值多少」的解析解，是"},{"@type":"ListItem","position":15,"name":"3.1 Delta：方向 + 到期实值概率 + 对冲比率（一身三职）","url":"https://lianyanshe.com/courses/us-options/delta-greek.html","description":"期权价格受多个因素影响（2.1 讲过 6 大因素），但每个因素的影响有多大？Greeks（希腊字母）就是量化这种「敏感度」的工具。"},{"@type":"ListItem","position":16,"name":"3.2 Gamma：Delta 的加速度，也是爆炸与爆仓的源头","url":"https://lianyanshe.com/courses/us-options/gamma-greek.html","description":"上一节我们讲了 Delta——标的涨 1 美元，期权变多少。但有个问题：Delta 自己也是变的。"},{"@type":"ListItem","position":17,"name":"3.3 Theta：每天开盘就先扣你的钱","url":"https://lianyanshe.com/courses/us-options/theta-greek.html","description":"Theta = 每过一天（其他条件不变），期权权利金变动多少。"},{"@type":"ListItem","position":18,"name":"3.4 Vega：波动率一跳，账户变多少","url":"https://lianyanshe.com/courses/us-options/vega-greek.html","description":"Vega = 隐含波动率（IV）每变动 1%（绝对百分点），期权权利金变动多少美元。"},{"@type":"ListItem","position":19,"name":"3.5 Rho：利率因子（为什么实战中可以忽略）","url":"https://lianyanshe.com/courses/us-options/rho-greek.html","description":"Rho = 无风险利率每变动 1%（绝对百分点），期权权利金变动多少美元。"},{"@type":"ListItem","position":20,"name":"3.6 四维风险同框看：一张图读懂「我到底在赌什么」","url":"https://lianyanshe.com/courses/us-options/greeks-four-risks.html","description":"前三篇我们逐个讲了 Delta、Gamma、Theta、Vega。但实战中，任何一笔期权交易都是这四个 Greek 的组合——你不可能只承担一个维度的风险。"},{"@type":"ListItem","position":21,"name":"3.7 Delta 中性与动态对冲入门（卖方必修）","url":"https://lianyanshe.com/courses/us-options/delta-neutral-hedging.html","description":"Delta 中性 = 组合的总 Delta ≈ 0，意味着标的涨跌对你的组合几乎无影响。"},{"@type":"ListItem","position":22,"name":"4.1 Long Call / Long Put：方向性杠杆，简单但难赚","url":"https://lianyanshe.com/courses/us-options/long-call-and-put.html","description":"Long Call/Put 是最简单的策略，但也是散户亏钱最多的策略。原因有三："},{"@type":"ListItem","position":23,"name":"4.2 Cash-Secured Put：被低估的「抄底 + 收租」利器","url":"https://lianyanshe.com/courses/us-options/cash-secured-put.html","description":"CSP 最妙的地方在于——两种结果对你都有利："},{"@type":"ListItem","position":24,"name":"4.3 Covered Call：持股党的稳健增收","url":"https://lianyanshe.com/courses/us-options/covered-call-strategy.html","description":"Covered Call 本质是：你承诺在股价涨到行权价时卖出股票，换取一笔权利金。"},{"@type":"ListItem","position":25,"name":"4.4 牛市 / 熊市价差（Bull/Bear Call & Put Spread）","url":"https://lianyanshe.com/courses/us-options/bull-bear-vertical-spreads.html","description":"价差（Spread）= 同时买入和卖出同类型期权（都 Call 或都 Put），但行权价或到期日不同。"},{"@type":"ListItem","position":26,"name":"4.5 日历价差 Calendar Spread：用时间维度套利","url":"https://lianyanshe.com/courses/us-options/calendar-spread-strategy.html","description":"回顾 2.2：近月期权的时间价值衰减比远月快（到期越近衰减越猛）。"},{"@type":"ListItem","position":27,"name":"4.6 对角价差 Diagonal：方向 + 时间的组合拳","url":"https://lianyanshe.com/courses/us-options/diagonal-spread-strategy.html","description":"对角价差是垂直价差（不同行权价）和日历价差（不同到期）的混合体："},{"@type":"ListItem","position":28,"name":"4.7 跨式 Straddle / 宽跨式 Strangle：赌大波动（也是财报季最大陷阱）","url":"https://lianyanshe.com/courses/us-options/straddle-and-strangle.html","description":"新手第一次听说 Straddle，往往觉得「这是无敌策略啊，涨跌都赚！」。但实战中亏得最惨的往往是它。原因："},{"@type":"ListItem","position":29,"name":"铁鹰式组合（Iron Condor）：交易场景与盈亏图解","url":"https://lianyanshe.com/courses/us-options/iron-condor-strategy.html","description":"铁鹰是四腿期权信用价差：开仓净收权利金，到期只在两个短腿之间取得最大收益，最大亏损等于较宽翼的行权价间距减去净权利金。翼宽不同时取较宽一侧。例子用短腿95与105、净权利金4，盈亏平衡在91和109。穿过短腿仍可能净盈利。示意曲线的90/110、翼宽10、权利金2.5不是这张表。提前平仓不等于到期公式。不构成投资建议。"},{"@type":"ListItem","position":30,"name":"4.9 铁蝶 Iron Butterfly","url":"https://lianyanshe.com/courses/us-options/iron-butterfly-strategy.html","description":"直觉：Iron Butterfly 是「把 Iron Condor 的区间收窄到极限」，换取更高的权利金收入。"},{"@type":"ListItem","position":31,"name":"4.10 领口策略 Collar：给持仓买保险","url":"https://lianyanshe.com/courses/us-options/collar-strategy.html","description":"单独买 Put 保护持股 = 花钱买保险（Protective Put）。 Collar 的巧妙：卖一份虚值 Call，用收到的权利金补贴买 Put 的成本。"},{"@type":"ListItem","position":32,"name":"4.11 Risk Reversal：低成本博方向","url":"https://lianyanshe.com/courses/us-options/risk-reversal-strategy.html","description":"回顾 2.5：股票期权的虚值 Put 通常比虚值 Call 贵（市场怕跌，给下跌保护定价高）。"},{"@type":"ListItem","position":33,"name":"4.12 策略速查表：一张表按「方向 × 波动率 × 时间」选策略","url":"https://lianyanshe.com/courses/us-options/strategy-cheatsheet.html","description":"判断：NVDA IV Rank 20%，你强烈看好，预期 2 个月涨 15%。"},{"@type":"ListItem","position":34,"name":"5.1 为什么 90% 的期权玩家亏钱：仓位失控是第一杀手","url":"https://lianyanshe.com/courses/us-options/position-size-is-the-killer.html","description":"期权市场的统计规律：约 80–90% 的散户期权交易者长期亏损。这跟股票市场「七亏二平一赚」类似，但期权更极端——因为杠杆更大、归零更快。"},{"@type":"ListItem","position":35,"name":"5.2 单笔风险模型：1–2% 法则的实战落地","url":"https://lianyanshe.com/courses/us-options/per-trade-risk-model.html","description":"1–2% 法则：每笔交易的「最大可承受亏损」不超过账户总值的 1–2%。"},{"@type":"ListItem","position":36,"name":"5.3 期权总仓位红线：建议不超过账户的 20–30%，为什么","url":"https://lianyanshe.com/courses/us-options/portfolio-risk-redlines.html","description":"5.2 讲了单笔风险（每笔 ≤ 2%）。但如果你同时开 20 笔，每笔 2%，总仓位就是 40%——单笔合规，总量依然危险。"},{"@type":"ListItem","position":37,"name":"5.4 买方 vs 卖方的仓位逻辑差异（卖方要按「最坏情况」算）","url":"https://lianyanshe.com/courses/us-options/long-vs-short-position-sizing.html","description":"这一条差异，决定了买卖方的仓位管理逻辑完全不同。"},{"@type":"ListItem","position":38,"name":"5.5 用「风险预算」而非「资金比例」思考：Margin Buying Power 的误用","url":"https://lianyanshe.com/courses/us-options/risk-budgeting.html","description":"「我有 100000 美元，拿 30% 做期权，就是 30000。」"},{"@type":"ListItem","position":39,"name":"5.6 加仓与减仓规则：盈利加、亏损绝不摊","url":"https://lianyanshe.com/courses/us-options/scale-in-and-out-rules.html","description":"股票玩家常用：「我 100 买入，跌到 90，再买一点把成本拉到 95，回本更快。」"},{"@type":"ListItem","position":40,"name":"5.7 一份可复用的仓位管理表（含老李账户实战模板）","url":"https://lianyanshe.com/courses/us-options/position-management-sheet.html","description":"模块五前 6 篇讲了原则，但原则要落地成数字。人的大脑不擅长同时处理「账户总值 × 2% × 单张成本 × 总仓位上限」这种多变量计算——算错一次就可能重仓。"},{"@type":"ListItem","position":41,"name":"6.1 期权止损的特殊性：为什么不能像股票一样硬扛","url":"https://lianyanshe.com/courses/us-options/options-stop-loss-quirks.html","description":"核心区别：股票止损是「纪律问题」，期权止损是「数学问题」。"},{"@type":"ListItem","position":42,"name":"6.2 四种止损法：价格止损 / Delta 止损 / 时间止损 / 技术位止损","url":"https://lianyanshe.com/courses/us-options/four-stop-loss-methods.html","description":"定义：权利金亏到预设比例（如 50%）就止损。"},{"@type":"ListItem","position":43,"name":"6.3 卖方的「无限风险」与保护机制（止损单、对冲腿、远离财报）","url":"https://lianyanshe.com/courses/us-options/unlimited-risk-for-sellers.html","description":"很多人被「卖方收权利金」吸引，以为卖方是「躺赚」。真相是："},{"@type":"ListItem","position":44,"name":"6.4 不止损的代价：虚值归零的数学必然","url":"https://lianyanshe.com/courses/us-options/cost-of-no-stop-loss.html","description":"所以，虚值期权到期是否归零，取决于它能否变实值。"},{"@type":"ListItem","position":45,"name":"6.5 致命错误盘点：重仓 / 摊平 / 抗单 / 裸卖 / 不看 IV","url":"https://lianyanshe.com/courses/us-options/fatal-trading-mistakes.html","description":"克服心理偏差的方法：建立交易系统（详见模块九），用规则代替情绪。"},{"@type":"ListItem","position":46,"name":"7.1 IV Crush：财报后波动率崩塌，为什么方向对了还亏钱","url":"https://lianyanshe.com/courses/us-options/iv-crush-explained.html","description":"「我看好 NVDA 财报，买了 Call，结果财报大超预期，股票涨了 8%，但我的 Call 居然亏了 30%。」——这是财报季散户最常发的哀嚎。"},{"@type":"ListItem","position":47,"name":"7.2 财报前的「赌博陷阱」：买跨式为什么常被双向收割","url":"https://lianyanshe.com/courses/us-options/earnings-gambling-trap.html","description":"很多新手在财报季接触到期权，听说的第一个「神奇策略」就是 Straddle（跨式）："},{"@type":"ListItem","position":48,"name":"7.3 财报季策略矩阵（方向看多 / 看空 / 中性 / 纯防御 四象限）","url":"https://lianyanshe.com/courses/us-options/earnings-strategy-matrix.html","description":"财报前 IV 高，买方 Vega 风险大（IV Crush）。贷方价差是卖方，赚 IV Crush + 方向不走到卖腿就赢。"},{"@type":"ListItem","position":49,"name":"7.4 财报前最佳进场与离场时间窗（含 T-1、T 日规则）","url":"https://lianyanshe.com/courses/us-options/earnings-time-windows.html","description":"定义「T 日」= 财报公布日（通常是盘后）。围绕 T 日，关键时间节点："},{"@type":"ListItem","position":50,"name":"7.5 盘后交易的流动性陷阱与宽价差","url":"https://lianyanshe.com/courses/us-options/after-hours-liquidity-risk.html","description":"美股期权正常交易时间：美东 9:30–16:00。盘后虽然部分期权可交易（16:00–20:00），但："},{"@type":"ListItem","position":51,"name":"7.6 财报仓位红线：财报前降仓至多少，为什么","url":"https://lianyanshe.com/courses/us-options/earnings-position-redlines.html","description":"回顾 5.3：常规期权总仓位 ≤ 30%。但在财报季，这条红线不够，原因："},{"@type":"ListItem","position":52,"name":"7.7 财报实战复盘：3 个赚钱案例 + 3 个血亏案例","url":"https://lianyanshe.com/courses/us-options/earnings-case-reviews.html","description":"背景：SPY 财报季（注意：SPY 本身没财报，但成分股集中财报期，波动放大）"},{"@type":"ListItem","position":53,"name":"8.1 Roll（展期）是什么：为什么做、何时做、怎么做","url":"https://lianyanshe.com/courses/us-options/what-is-rolling.html","description":"Roll（展期）= 关闭（平仓）当前期权头寸，同时开立一个新的期权头寸。"},{"@type":"ListItem","position":54,"name":"8.2 买方展期：延长持有 + 调行权价","url":"https://lianyanshe.com/courses/us-options/rolling-long-options.html","description":"你买了一张 30 天 Call，预期标的涨 10%。20 天过去，标的只涨了 3%（方向对，但慢了）。Call 还有 10 天到期，时间价值快没了。"},{"@type":"ListItem","position":55,"name":"8.3 卖方展期 ①：被套的 Put，Roll down & out 还是接盘","url":"https://lianyanshe.com/courses/us-options/rolling-short-puts.html","description":"回顾 4.2：卖 Put（CSP）时，你承诺「如果标的跌破行权价，以行权价接货」。"},{"@type":"ListItem","position":56,"name":"8.4 卖方展期 ②：Covered Call Roll 与价差展期","url":"https://lianyanshe.com/courses/us-options/rolling-covered-calls.html","description":"你卖了 Covered Call，到期前股价没涨到行权价，Call 即将作废。你想继续收租。"},{"@type":"ListItem","position":57,"name":"8.5 展期的成本递增陷阱：越 Roll 越深，何时该停","url":"https://lianyanshe.com/courses/us-options/roll-cost-traps.html","description":"很多人以为 Roll 是「等价交换」——平一张开一张，差不多。错。 Roll 成本通常是递增的，原因："},{"@type":"ListItem","position":58,"name":"8.6 「以时间换空间」的边界：什么情况 Roll 是慢性自杀","url":"https://lianyanshe.com/courses/us-options/time-for-space-boundaries.html","description":"「以时间换空间」成立的前提是：标的会回归（均值回归）。"},{"@type":"ListItem","position":59,"name":"8.7 自救决策树：被套后的完整处理流程（止损 / 展期 / 对冲 / 接受）","url":"https://lianyanshe.com/courses/us-options/self-rescue-decision-tree.html","description":"被套（头寸浮亏）后，你有四种基本处理方式："},{"@type":"ListItem","position":60,"name":"9.1 建立个人交易系统：标的池 / 策略库 / 信号 / 执行 / 复盘","url":"https://lianyanshe.com/courses/us-options/personal-trading-system.html","description":"学完了前八个模块（概念、定价、Greeks、策略、仓位、止损、财报、展期），你已经掌握了期权交易的「零件」。但零件不等于机器——你需要一套系统，把零件组装成可重复、可执行、可优化的交易流程。"},{"@type":"ListItem","position":61,"name":"9.2 期权交易日志模板（含每笔必须记录的 8 个字段）","url":"https://lianyanshe.com/courses/us-options/trade-journal-template.html","description":"交易日志是交易者的「显微镜」——让你看清自己的交易细节。"},{"@type":"ListItem","position":62,"name":"9.3 概率思维：长期盈利靠期望值而非胜率","url":"https://lianyanshe.com/courses/us-options/probabilistic-thinking.html","description":"期望值 &gt; 0，长期赚；期望值 &lt; 0，长期亏。"},{"@type":"ListItem","position":63,"name":"9.4 情绪管理：贪婪（重仓）/ 恐惧（不止损）/ 侥幸（Roll 死扛）","url":"https://lianyanshe.com/courses/us-options/emotion-management-trading.html","description":"期权交易的残酷真相：你失败的原因，90% 不是技术，是情绪。"},{"@type":"ListItem","position":64,"name":"9.5 不同市场环境（牛/熊/震荡/高 IV/低 IV）的策略选择表","url":"https://lianyanshe.com/courses/us-options/market-regime-strategy-table.html","description":"理由：高 IV 卖方占优，牛市方向有利，但要封顶风险。"},{"@type":"ListItem","position":65,"name":"10.1 常用工具与数据源：IV Rank、期权链、波动率排名、Greeks 计算器","url":"https://lianyanshe.com/courses/us-options/tools-and-data-sources.html","description":"用途：判断期权贵贱（详见 2.3、2.4）"},{"@type":"ListItem","position":66,"name":"10.2 主流券商期权功能横向对比","url":"https://lianyanshe.com/courses/us-options/broker-comparison-options.html","description":"适合：认真学期权的人，从新手到专业都适合。"},{"@type":"ListItem","position":67,"name":"10.3 税务简述：Section 1256 与 Wash Sale 基础","url":"https://lianyanshe.com/courses/us-options/options-tax-basics.html","description":"以下内容针对美国税务居民，非美国税务居民的规定不同。"},{"@type":"ListItem","position":68,"name":"10.4 进阶书单、学习路径与风险声明","url":"https://lianyanshe.com/courses/us-options/reading-list-and-disclaimer.html","description":"把这 10 个「不」刻在心里，你就能活下来。"},{"@type":"ListItem","position":69,"name":"盈亏计算器","url":"https://lianyanshe.com/courses/us-options/#/interactive/payoff"},{"@type":"ListItem","position":70,"name":"希腊字母","url":"https://lianyanshe.com/courses/us-options/#/interactive/greeks"},{"@type":"ListItem","position":71,"name":"策略对比","url":"https://lianyanshe.com/courses/us-options/#/interactive/strategy"},{"@type":"ListItem","position":72,"name":"策略决策树","url":"https://lianyanshe.com/courses/us-options/#/interactive/decision"},{"@type":"ListItem","position":73,"name":"仓位计算器","url":"https://lianyanshe.com/courses/us-options/#/interactive/position"}]}]}</script>
+<nav class="seo-course-index" aria-label="美股期权完全指南 章节目录">
+  <h2>美股期权完全指南 · 课程目录</h2>
+  <p>68 篇系统课程 · 从期权基础、希腊字母、风控到财报季生存与展期自救，美股期权完全指南</p>
+  <h3>入门</h3>
+  <ol>
+    <li><a href="what-is-options.html">1.1 期权是什么？用「保险」与「定金」两个比喻讲透 Call/Put</a></li>
+    <li><a href="option-contract-five-elements.html">1.2 一张期权合约的 5 个要素：标的 / 行权价 / 到期日 / 权利金 / 乘数 100</a></li>
+    <li><a href="four-basic-positions.html">1.3 买 Call vs 卖 Call vs 买 Put vs 卖 Put：四种基本头寸的「权利与义务」</a></li>
+    <li><a href="intrinsic-vs-time-value.html">1.4 内在价值与时间价值：一张 5 美元的期权，凭什么这么贵？</a></li>
+    <li><a href="itm-atm-otm.html">1.5 实值 / 平值 / 虚值（ITM/ATM/OTM）到底在说什么</a></li>
+    <li><a href="options-vs-stocks.html">1.6 期权和股票到底差在哪：杠杆、损耗、到期、行权</a></li>
+    <li><a href="brokerage-options-permissions.html">1.7 美股期权实操：开户门槛、期权权限等级、报价界面逐项解读</a></li>
+    <li><a href="first-options-trade.html">1.8 第一笔交易：用最小仓位下单 Long Call，走完完整流程</a></li>
+    <li><a href="option-pricing-six-factors.html">2.1 期权价格的 6 大决定因素（标的价格/行权价/到期/波动率/利率/分红）</a></li>
+    <li><a href="time-decay-theta.html">2.2 时间价值衰减图：为什么 Theta 是买方的「慢性毒药」</a></li>
+    <li><a href="implied-volatility-iv.html">2.3 隐含波动率 IV：判断期权「贵不贵」的温度计</a></li>
+    <li><a href="hv-vs-iv.html">2.4 历史波动率 vs 隐含波动率：IV Premium 的实战含义</a></li>
+    <li><a href="volatility-smile-curve.html">2.5 波动率微笑与偏斜：为什么虚值 Put 通常更贵</a></li>
+    <li><a href="black-scholes-intuition.html">2.6 Black-Scholes 模型：不背公式，只讲直觉</a></li>
+    <li><a href="delta-greek.html">3.1 Delta：方向 + 到期实值概率 + 对冲比率（一身三职）</a></li>
+    <li><a href="gamma-greek.html">3.2 Gamma：Delta 的加速度，也是爆炸与爆仓的源头</a></li>
+    <li><a href="theta-greek.html">3.3 Theta：每天开盘就先扣你的钱</a></li>
+    <li><a href="vega-greek.html">3.4 Vega：波动率一跳，账户变多少</a></li>
+    <li><a href="rho-greek.html">3.5 Rho：利率因子（为什么实战中可以忽略）</a></li>
+    <li><a href="greeks-four-risks.html">3.6 四维风险同框看：一张图读懂「我到底在赌什么」</a></li>
+    <li><a href="delta-neutral-hedging.html">3.7 Delta 中性与动态对冲入门（卖方必修）</a></li>
+  </ol>
+  <h3>系统教程 / 进阶</h3>
+  <ol>
+    <li><a href="long-call-and-put.html">4.1 Long Call / Long Put：方向性杠杆，简单但难赚</a></li>
+    <li><a href="cash-secured-put.html">4.2 Cash-Secured Put：被低估的「抄底 + 收租」利器</a></li>
+    <li><a href="covered-call-strategy.html">4.3 Covered Call：持股党的稳健增收</a></li>
+    <li><a href="bull-bear-vertical-spreads.html">4.4 牛市 / 熊市价差（Bull/Bear Call &amp; Put Spread）</a></li>
+    <li><a href="calendar-spread-strategy.html">4.5 日历价差 Calendar Spread：用时间维度套利</a></li>
+    <li><a href="diagonal-spread-strategy.html">4.6 对角价差 Diagonal：方向 + 时间的组合拳</a></li>
+    <li><a href="straddle-and-strangle.html">4.7 跨式 Straddle / 宽跨式 Strangle：赌大波动（也是财报季最大陷阱）</a></li>
+    <li><a href="iron-condor-strategy.html">铁鹰式组合（Iron Condor）：交易场景与盈亏图解</a></li>
+    <li><a href="iron-butterfly-strategy.html">4.9 铁蝶 Iron Butterfly</a></li>
+    <li><a href="collar-strategy.html">4.10 领口策略 Collar：给持仓买保险</a></li>
+    <li><a href="risk-reversal-strategy.html">4.11 Risk Reversal：低成本博方向</a></li>
+    <li><a href="strategy-cheatsheet.html">4.12 策略速查表：一张表按「方向 × 波动率 × 时间」选策略</a></li>
+    <li><a href="position-size-is-the-killer.html">5.1 为什么 90% 的期权玩家亏钱：仓位失控是第一杀手</a></li>
+    <li><a href="per-trade-risk-model.html">5.2 单笔风险模型：1–2% 法则的实战落地</a></li>
+    <li><a href="portfolio-risk-redlines.html">5.3 期权总仓位红线：建议不超过账户的 20–30%，为什么</a></li>
+    <li><a href="long-vs-short-position-sizing.html">5.4 买方 vs 卖方的仓位逻辑差异（卖方要按「最坏情况」算）</a></li>
+    <li><a href="risk-budgeting.html">5.5 用「风险预算」而非「资金比例」思考：Margin Buying Power 的误用</a></li>
+    <li><a href="scale-in-and-out-rules.html">5.6 加仓与减仓规则：盈利加、亏损绝不摊</a></li>
+    <li><a href="position-management-sheet.html">5.7 一份可复用的仓位管理表（含老李账户实战模板）</a></li>
+    <li><a href="options-stop-loss-quirks.html">6.1 期权止损的特殊性：为什么不能像股票一样硬扛</a></li>
+    <li><a href="four-stop-loss-methods.html">6.2 四种止损法：价格止损 / Delta 止损 / 时间止损 / 技术位止损</a></li>
+    <li><a href="unlimited-risk-for-sellers.html">6.3 卖方的「无限风险」与保护机制（止损单、对冲腿、远离财报）</a></li>
+    <li><a href="cost-of-no-stop-loss.html">6.4 不止损的代价：虚值归零的数学必然</a></li>
+    <li><a href="fatal-trading-mistakes.html">6.5 致命错误盘点：重仓 / 摊平 / 抗单 / 裸卖 / 不看 IV</a></li>
+    <li><a href="iv-crush-explained.html">7.1 IV Crush：财报后波动率崩塌，为什么方向对了还亏钱</a></li>
+    <li><a href="earnings-gambling-trap.html">7.2 财报前的「赌博陷阱」：买跨式为什么常被双向收割</a></li>
+    <li><a href="earnings-strategy-matrix.html">7.3 财报季策略矩阵（方向看多 / 看空 / 中性 / 纯防御 四象限）</a></li>
+    <li><a href="earnings-time-windows.html">7.4 财报前最佳进场与离场时间窗（含 T-1、T 日规则）</a></li>
+    <li><a href="after-hours-liquidity-risk.html">7.5 盘后交易的流动性陷阱与宽价差</a></li>
+    <li><a href="earnings-position-redlines.html">7.6 财报仓位红线：财报前降仓至多少，为什么</a></li>
+    <li><a href="earnings-case-reviews.html">7.7 财报实战复盘：3 个赚钱案例 + 3 个血亏案例</a></li>
+    <li><a href="what-is-rolling.html">8.1 Roll（展期）是什么：为什么做、何时做、怎么做</a></li>
+    <li><a href="rolling-long-options.html">8.2 买方展期：延长持有 + 调行权价</a></li>
+    <li><a href="rolling-short-puts.html">8.3 卖方展期 ①：被套的 Put，Roll down &amp; out 还是接盘</a></li>
+    <li><a href="rolling-covered-calls.html">8.4 卖方展期 ②：Covered Call Roll 与价差展期</a></li>
+    <li><a href="roll-cost-traps.html">8.5 展期的成本递增陷阱：越 Roll 越深，何时该停</a></li>
+    <li><a href="time-for-space-boundaries.html">8.6 「以时间换空间」的边界：什么情况 Roll 是慢性自杀</a></li>
+    <li><a href="self-rescue-decision-tree.html">8.7 自救决策树：被套后的完整处理流程（止损 / 展期 / 对冲 / 接受）</a></li>
+    <li><a href="personal-trading-system.html">9.1 建立个人交易系统：标的池 / 策略库 / 信号 / 执行 / 复盘</a></li>
+    <li><a href="trade-journal-template.html">9.2 期权交易日志模板（含每笔必须记录的 8 个字段）</a></li>
+    <li><a href="probabilistic-thinking.html">9.3 概率思维：长期盈利靠期望值而非胜率</a></li>
+    <li><a href="emotion-management-trading.html">9.4 情绪管理：贪婪（重仓）/ 恐惧（不止损）/ 侥幸（Roll 死扛）</a></li>
+    <li><a href="market-regime-strategy-table.html">9.5 不同市场环境（牛/熊/震荡/高 IV/低 IV）的策略选择表</a></li>
+    <li><a href="tools-and-data-sources.html">10.1 常用工具与数据源：IV Rank、期权链、波动率排名、Greeks 计算器</a></li>
+    <li><a href="broker-comparison-options.html">10.2 主流券商期权功能横向对比</a></li>
+    <li><a href="options-tax-basics.html">10.3 税务简述：Section 1256 与 Wash Sale 基础</a></li>
+    <li><a href="reading-list-and-disclaimer.html">10.4 进阶书单、学习路径与风险声明</a></li>
+  </ol>
+  <h3>互动工具</h3>
+  <ul>
+    <li><a href="index.html#/interactive/payoff">盈亏计算器</a></li>
+    <li><a href="index.html#/interactive/greeks">希腊字母</a></li>
+    <li><a href="index.html#/interactive/strategy">策略对比</a></li>
+    <li><a href="index.html#/interactive/decision">策略决策树</a></li>
+    <li><a href="index.html#/interactive/position">仓位计算器</a></li>
+  </ul>
+  <p class="seo-course-note">说明：目录优先链到每课静态页（可索引全文）；SPA hash 与互动工具仍可用。</p>
+</nav>
+<!-- course-seo-static:end -->
+<!-- course-lesson-static-toc:start -->
+<nav class="course-static-toc" aria-label="美股期权完全指南 静态课目录">
+<h2>美股期权完全指南 · 全部课时（静态页）</h2>
+<p>68 篇系统课程 · 从期权基础、希腊字母、风控到财报季生存与展期自救，美股期权完全指南</p>
+<h3>入门</h3>
+<ol>
+  <li><a href="what-is-options.html">1.1 期权是什么？用「保险」与「定金」两个比喻讲透 Call/Put</a></li>
+  <li><a href="option-contract-five-elements.html">1.2 一张期权合约的 5 个要素：标的 / 行权价 / 到期日 / 权利金 / 乘数 100</a></li>
+  <li><a href="four-basic-positions.html">1.3 买 Call vs 卖 Call vs 买 Put vs 卖 Put：四种基本头寸的「权利与义务」</a></li>
+  <li><a href="intrinsic-vs-time-value.html">1.4 内在价值与时间价值：一张 5 美元的期权，凭什么这么贵？</a></li>
+  <li><a href="itm-atm-otm.html">1.5 实值 / 平值 / 虚值（ITM/ATM/OTM）到底在说什么</a></li>
+  <li><a href="options-vs-stocks.html">1.6 期权和股票到底差在哪：杠杆、损耗、到期、行权</a></li>
+  <li><a href="brokerage-options-permissions.html">1.7 美股期权实操：开户门槛、期权权限等级、报价界面逐项解读</a></li>
+  <li><a href="first-options-trade.html">1.8 第一笔交易：用最小仓位下单 Long Call，走完完整流程</a></li>
+  <li><a href="option-pricing-six-factors.html">2.1 期权价格的 6 大决定因素（标的价格/行权价/到期/波动率/利率/分红）</a></li>
+  <li><a href="time-decay-theta.html">2.2 时间价值衰减图：为什么 Theta 是买方的「慢性毒药」</a></li>
+  <li><a href="implied-volatility-iv.html">2.3 隐含波动率 IV：判断期权「贵不贵」的温度计</a></li>
+  <li><a href="hv-vs-iv.html">2.4 历史波动率 vs 隐含波动率：IV Premium 的实战含义</a></li>
+  <li><a href="volatility-smile-curve.html">2.5 波动率微笑与偏斜：为什么虚值 Put 通常更贵</a></li>
+  <li><a href="black-scholes-intuition.html">2.6 Black-Scholes 模型：不背公式，只讲直觉</a></li>
+  <li><a href="delta-greek.html">3.1 Delta：方向 + 到期实值概率 + 对冲比率（一身三职）</a></li>
+  <li><a href="gamma-greek.html">3.2 Gamma：Delta 的加速度，也是爆炸与爆仓的源头</a></li>
+  <li><a href="theta-greek.html">3.3 Theta：每天开盘就先扣你的钱</a></li>
+  <li><a href="vega-greek.html">3.4 Vega：波动率一跳，账户变多少</a></li>
+  <li><a href="rho-greek.html">3.5 Rho：利率因子（为什么实战中可以忽略）</a></li>
+  <li><a href="greeks-four-risks.html">3.6 四维风险同框看：一张图读懂「我到底在赌什么」</a></li>
+  <li><a href="delta-neutral-hedging.html">3.7 Delta 中性与动态对冲入门（卖方必修）</a></li>
+</ol>
+<h3>系统教程 / 进阶</h3>
+<ol>
+  <li><a href="long-call-and-put.html">4.1 Long Call / Long Put：方向性杠杆，简单但难赚</a></li>
+  <li><a href="cash-secured-put.html">4.2 Cash-Secured Put：被低估的「抄底 + 收租」利器</a></li>
+  <li><a href="covered-call-strategy.html">4.3 Covered Call：持股党的稳健增收</a></li>
+  <li><a href="bull-bear-vertical-spreads.html">4.4 牛市 / 熊市价差（Bull/Bear Call &amp; Put Spread）</a></li>
+  <li><a href="calendar-spread-strategy.html">4.5 日历价差 Calendar Spread：用时间维度套利</a></li>
+  <li><a href="diagonal-spread-strategy.html">4.6 对角价差 Diagonal：方向 + 时间的组合拳</a></li>
+  <li><a href="straddle-and-strangle.html">4.7 跨式 Straddle / 宽跨式 Strangle：赌大波动（也是财报季最大陷阱）</a></li>
+  <li><a href="iron-condor-strategy.html">铁鹰式组合（Iron Condor）：交易场景与盈亏图解</a></li>
+  <li><a href="iron-butterfly-strategy.html">4.9 铁蝶 Iron Butterfly</a></li>
+  <li><a href="collar-strategy.html">4.10 领口策略 Collar：给持仓买保险</a></li>
+  <li><a href="risk-reversal-strategy.html">4.11 Risk Reversal：低成本博方向</a></li>
+  <li><a href="strategy-cheatsheet.html">4.12 策略速查表：一张表按「方向 × 波动率 × 时间」选策略</a></li>
+  <li><a href="position-size-is-the-killer.html">5.1 为什么 90% 的期权玩家亏钱：仓位失控是第一杀手</a></li>
+  <li><a href="per-trade-risk-model.html">5.2 单笔风险模型：1–2% 法则的实战落地</a></li>
+  <li><a href="portfolio-risk-redlines.html">5.3 期权总仓位红线：建议不超过账户的 20–30%，为什么</a></li>
+  <li><a href="long-vs-short-position-sizing.html">5.4 买方 vs 卖方的仓位逻辑差异（卖方要按「最坏情况」算）</a></li>
+  <li><a href="risk-budgeting.html">5.5 用「风险预算」而非「资金比例」思考：Margin Buying Power 的误用</a></li>
+  <li><a href="scale-in-and-out-rules.html">5.6 加仓与减仓规则：盈利加、亏损绝不摊</a></li>
+  <li><a href="position-management-sheet.html">5.7 一份可复用的仓位管理表（含老李账户实战模板）</a></li>
+  <li><a href="options-stop-loss-quirks.html">6.1 期权止损的特殊性：为什么不能像股票一样硬扛</a></li>
+  <li><a href="four-stop-loss-methods.html">6.2 四种止损法：价格止损 / Delta 止损 / 时间止损 / 技术位止损</a></li>
+  <li><a href="unlimited-risk-for-sellers.html">6.3 卖方的「无限风险」与保护机制（止损单、对冲腿、远离财报）</a></li>
+  <li><a href="cost-of-no-stop-loss.html">6.4 不止损的代价：虚值归零的数学必然</a></li>
+  <li><a href="fatal-trading-mistakes.html">6.5 致命错误盘点：重仓 / 摊平 / 抗单 / 裸卖 / 不看 IV</a></li>
+  <li><a href="iv-crush-explained.html">7.1 IV Crush：财报后波动率崩塌，为什么方向对了还亏钱</a></li>
+  <li><a href="earnings-gambling-trap.html">7.2 财报前的「赌博陷阱」：买跨式为什么常被双向收割</a></li>
+  <li><a href="earnings-strategy-matrix.html">7.3 财报季策略矩阵（方向看多 / 看空 / 中性 / 纯防御 四象限）</a></li>
+  <li><a href="earnings-time-windows.html">7.4 财报前最佳进场与离场时间窗（含 T-1、T 日规则）</a></li>
+  <li><a href="after-hours-liquidity-risk.html">7.5 盘后交易的流动性陷阱与宽价差</a></li>
+  <li><a href="earnings-position-redlines.html">7.6 财报仓位红线：财报前降仓至多少，为什么</a></li>
+  <li><a href="earnings-case-reviews.html">7.7 财报实战复盘：3 个赚钱案例 + 3 个血亏案例</a></li>
+  <li><a href="what-is-rolling.html">8.1 Roll（展期）是什么：为什么做、何时做、怎么做</a></li>
+  <li><a href="rolling-long-options.html">8.2 买方展期：延长持有 + 调行权价</a></li>
+  <li><a href="rolling-short-puts.html">8.3 卖方展期 ①：被套的 Put，Roll down &amp; out 还是接盘</a></li>
+  <li><a href="rolling-covered-calls.html">8.4 卖方展期 ②：Covered Call Roll 与价差展期</a></li>
+  <li><a href="roll-cost-traps.html">8.5 展期的成本递增陷阱：越 Roll 越深，何时该停</a></li>
+  <li><a href="time-for-space-boundaries.html">8.6 「以时间换空间」的边界：什么情况 Roll 是慢性自杀</a></li>
+  <li><a href="self-rescue-decision-tree.html">8.7 自救决策树：被套后的完整处理流程（止损 / 展期 / 对冲 / 接受）</a></li>
+  <li><a href="personal-trading-system.html">9.1 建立个人交易系统：标的池 / 策略库 / 信号 / 执行 / 复盘</a></li>
+  <li><a href="trade-journal-template.html">9.2 期权交易日志模板（含每笔必须记录的 8 个字段）</a></li>
+  <li><a href="probabilistic-thinking.html">9.3 概率思维：长期盈利靠期望值而非胜率</a></li>
+  <li><a href="emotion-management-trading.html">9.4 情绪管理：贪婪（重仓）/ 恐惧（不止损）/ 侥幸（Roll 死扛）</a></li>
+  <li><a href="market-regime-strategy-table.html">9.5 不同市场环境（牛/熊/震荡/高 IV/低 IV）的策略选择表</a></li>
+  <li><a href="tools-and-data-sources.html">10.1 常用工具与数据源：IV Rank、期权链、波动率排名、Greeks 计算器</a></li>
+  <li><a href="broker-comparison-options.html">10.2 主流券商期权功能横向对比</a></li>
+  <li><a href="options-tax-basics.html">10.3 税务简述：Section 1256 与 Wash Sale 基础</a></li>
+  <li><a href="reading-list-and-disclaimer.html">10.4 进阶书单、学习路径与风险声明</a></li>
+</ol>
+</nav>
+<style>
+.course-static-toc{max-width:720px;margin:24px auto 48px;padding:20px 22px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2);color:var(--text-primary,#2a2419)}
+.course-static-toc h2{font-family:var(--serif,Georgia,serif);font-size:1.2rem;margin:0 0 8px}
+.course-static-toc h3{font-size:1rem;margin:1.1em 0 .4em;color:var(--accent-2,#8b5a2b)}
+.course-static-toc p{font-size:14px;color:var(--text-secondary,#5e4f37);line-height:1.65}
+.course-static-toc ol{padding-left:1.3em;margin:.3em 0 0}
+.course-static-toc li{margin:.35em 0;font-size:14.5px;line-height:1.5}
+.course-static-toc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+.course-static-toc a:hover{text-decoration:underline;color:var(--accent,#b8763a)}
+</style>
+<!-- course-lesson-static-toc:end -->
+<script>window.__CF$cv$params={r:'a646f2f04ba61bcd',t:'MTc5NjM0NjgxMA==',u:'01a23e9d125a75e7943c3294b968691c',ut:'C7BwOffRRN37vazvsELgKvBC55wwgxaNK.X26yRcaZ4-1796346810-1.2.1.1-AgnS48aQ0gzs2hT7qCieyNOrxfjHpmkSOryLx_iNHktx5jYEacijmVomO9cs05EmCkCVytuWMZ_yEbMBX5My2GjcoUhkwmw77gKnKWCnVaU',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f2f04ba61bcd',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

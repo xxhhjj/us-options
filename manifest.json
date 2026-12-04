@@ -1,0 +1,22 @@
+{
+  "name": "美股期权完全指南",
+  "short_name": "美股期权",
+  "description": "68 篇系统课程 · 从期权基础到财报季生存与展期自救",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5efe1",
+  "theme_color": "#b8763a",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%23b8763a'/><text x='96' y='128' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='100' fill='white'>期</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='100' fill='%23b8763a'/><text x='256' y='340' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='270' fill='white'>期</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

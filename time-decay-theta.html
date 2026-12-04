@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script src="assets/site/theme-boot.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.2 时间价值衰减图：为什么 Theta 是买方的「慢性毒药」 | 美股期权完全指南 · 链研社</title>
+<meta name="description" content="2.2 时间价值衰减图：为什么 Theta 是买方的「慢性毒药」。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="canonical" href="https://lianyanshe.com/courses/us-options/time-decay-theta.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2.2 时间价值衰减图：为什么 Theta 是买方的「慢性毒药」 | 美股期权完全指南 · 链研社">
+<meta property="og:description" content="2.2 时间价值衰减图：为什么 Theta 是买方的「慢性毒药」。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<meta property="og:url" content="https://lianyanshe.com/courses/us-options/time-decay-theta.html">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2.2 时间价值衰减图：为什么 Theta 是买方的「慢性毒药」 | 美股期权完全指南 · 链研社">
+<meta name="twitter:description" content="2.2 时间价值衰减图：为什么 Theta 是买方的「慢性毒药」。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="assets/site/lianyanshe.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lys-dark-magazine.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/_portal.css?v=20261122-a">
+<link rel="stylesheet" href="assets/site/lianyanshe-unify.css?v=20261122-a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"2.2 时间价值衰减图：为什么 Theta 是买方的「慢性毒药」","description":"2.2 时间价值衰减图：为什么 Theta 是买方的「慢性毒药」。链研社「美股期权完全指南」单课全文：概念、图示与可执行规则，无 JS 亦可阅读；仅供投资教育，不构成投资建议。适合中文投资者系统学习、复习检索与公开引用。链研社期权与交易教程公开课页，可与课程目录和其他章节交叉学习。内容仅供教育参考，不构成买卖建议。","url":"https://lianyanshe.com/courses/us-options/time-decay-theta.html","inLanguage":"zh-CN","isAccessibleForFree":true,"learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"美股期权完全指南","url":"https://lianyanshe.com/courses/us-options/"},"provider":{"@type":"Organization","name":"链研社","url":"https://lianyanshe.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"交易课程","item":"https://lianyanshe.com/courses/"},{"@type":"ListItem","position":2,"name":"美股期权完全指南","item":"https://lianyanshe.com/courses/us-options/"},{"@type":"ListItem","position":3,"name":"2.2 时间价值衰减图：为什么 Theta 是买方的「慢性毒药」","item":"https://lianyanshe.com/courses/us-options/time-decay-theta.html"}]}]}</script>
+<style>
+  body.lesson-page{background:var(--bg-primary,#f5efe1);color:var(--text-primary,#2a2419);margin:0;font-family:var(--sans,system-ui,sans-serif)}
+  .lesson-wrap{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+  .lesson-bc{font-size:13px;color:var(--text-muted,#786747);margin:8px 0 18px;line-height:1.6}
+  .lesson-bc a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-bc a:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-wrap h1{font-family:var(--serif,Georgia,"Noto Serif SC",serif);font-size:1.65rem;line-height:1.35;margin:0 0 14px}
+  .lesson-lead{font-size:1.02rem;line-height:1.75;color:var(--text-secondary,#5e4f37);margin:0 0 22px;padding:14px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 7%,transparent);border-radius:0 8px 8px 0}
+  .lesson-body{font-size:15.5px;line-height:1.85}
+  .lesson-body h2,.lesson-body h3,.lesson-body h4{font-family:var(--serif,Georgia,serif);margin:1.45em 0 .55em;line-height:1.35}
+  .lesson-body h2{font-size:1.28rem}
+  .lesson-body h3{font-size:1.12rem}
+  .lesson-body p{margin:0 0 1em}
+  .lesson-body ul,.lesson-body ol{margin:0 0 1em;padding-left:1.3em}
+  .lesson-body li{margin:.35em 0}
+  .lesson-body blockquote{margin:1em 0;padding:12px 16px;border-left:3px solid var(--accent,#b8763a);background:color-mix(in srgb,var(--accent,#b8763a) 6%,transparent);border-radius:0 8px 8px 0;color:var(--text-secondary,#5e4f37)}
+  .lesson-body a{color:var(--accent-2,#8b5a2b)}
+  .lesson-chart-figure{margin:1.4em 0 1.6em}
+  .lesson-chart-frame{border:1px solid var(--border,#d6c9aa);border-radius:10px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .lesson-chart-svg{width:100%;height:auto;display:block}
+  .lesson-chart-cap{margin-top:8px;font-size:13px;color:var(--text-muted,#786747);text-align:center;line-height:1.5}
+  .lesson-chart-fallback{padding:24px;text-align:center;color:var(--text-secondary)}
+  .lesson-body hr{border:0;border-top:1px solid var(--border-light,#e8dcc4);margin:1.6em 0}
+  .lesson-table-wrap{overflow-x:auto;margin:1em 0}
+  .lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+  .lesson-body th,.lesson-body td{border:1px solid var(--border,#d6c9aa);padding:8px 10px;text-align:left}
+  .lesson-code{overflow-x:auto;padding:12px 14px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border-light,#e8dcc4);border-radius:8px;font-size:13px}
+  .lesson-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.1em 0;padding:0}
+  .lesson-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px;padding:14px 16px}
+  .lesson-step-num{font-family:var(--serif,Georgia,serif);font-weight:700;color:var(--accent,#b8763a);font-size:18px;line-height:1.2}
+  .lesson-step-desc{display:block;color:var(--text-secondary,#5e4f37);font-size:13px;margin-top:4px}
+  .deribit-mock{margin:1.1em 0;border:1px solid var(--border,#d6c9aa);border-radius:12px;overflow:hidden;background:var(--bg-card,#fdfaf2)}
+  .deribit-mock-bar{font-family:var(--serif,Georgia,serif);font-weight:700;padding:12px 16px;background:var(--bg-secondary,#ede5d3);border-bottom:1px solid var(--border,#d6c9aa)}
+  .deribit-mock-grid{display:grid;grid-template-columns:176px minmax(0,1fr)}
+  .deribit-rail{border-right:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);padding:14px 12px}
+  .deribit-kicker{font-size:11px;letter-spacing:.06em;color:var(--text-muted,#786747);margin-bottom:8px;font-weight:600}
+  .deribit-asset{padding:6px 8px;border-radius:6px;color:var(--text-secondary,#5e4f37);font-size:13px}
+  .deribit-asset.is-on{background:rgba(184,118,58,.12);color:var(--accent,#b8763a);font-weight:700}
+  .deribit-dl{display:grid;gap:6px}
+  .deribit-dl>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .deribit-dl dt{color:var(--text-muted,#786747)}
+  .deribit-dl dd{color:var(--text-primary,#2a2419);font-weight:600;margin:0}
+  .deribit-dl dd.is-put{color:#b85959}
+  .deribit-pos{list-style:none;padding:0;margin:0;font-size:13px}
+  .deribit-pos li{padding:4px 0;border-bottom:1px solid var(--border-light,#e8dcc4)}
+  .deribit-main{padding:12px 14px 8px;min-width:0}
+  .deribit-expiries{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+  .deribit-chip{display:inline-flex;padding:4px 10px;border:1px solid var(--border,#d6c9aa);border-radius:999px;font-size:12px;color:var(--text-secondary,#5e4f37)}
+  .deribit-chip.is-on{border-color:var(--accent,#b8763a);color:var(--accent,#b8763a);background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-chain-wrap{margin:0}
+  .deribit-chain tr.is-atm td{background:rgba(184,118,58,.1);font-weight:600}
+  .deribit-atm{margin-left:6px;font-size:10px;color:var(--accent,#b8763a);font-weight:700}
+  .deribit-order{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--border,#d6c9aa);background:var(--bg-secondary,#ede5d3);font-size:13px;color:var(--text-secondary,#5e4f37)}
+  .deribit-buy{margin-left:auto;padding:6px 14px;border-radius:6px;background:var(--accent,#b8763a);color:#fffdf8;font-weight:600}
+  @media (max-width:800px){
+    .lesson-steps{grid-template-columns:1fr 1fr}
+    .deribit-mock-grid{grid-template-columns:1fr}
+    .deribit-rail{border-right:none;border-bottom:1px solid var(--border,#d6c9aa);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  }
+  @media (max-width:520px){
+    .lesson-steps{grid-template-columns:1fr}
+    .deribit-rail{grid-template-columns:1fr}
+    .deribit-buy{margin-left:0}
+  }
+  .ascii-card{background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-left:3px solid var(--accent,#b8763a);border-radius:0 10px 10px 0;padding:14px 18px;margin:1.1em 0}
+  .ascii-card-title{font-family:var(--serif,Georgia,serif);font-weight:700;margin-bottom:8px}
+  .ascii-kv{display:grid;grid-template-columns:minmax(72px,28%) 1fr;gap:6px 14px}
+  .ascii-k{font-weight:600;color:var(--accent,#b8763a);font-size:13px}
+  .ascii-tree{margin:1em 0;padding:12px 16px 12px 28px;background:var(--bg-card,#fdfaf2);border:1px solid var(--border,#d6c9aa);border-radius:10px}
+  .ascii-bar{display:inline-block;height:8px;width:var(--w,40%);margin:0 8px 2px 0;vertical-align:middle;border-radius:4px;background:var(--accent,#b8763a)}
+  .ascii-caption{font-family:var(--serif,Georgia,serif);font-weight:700;margin:1em 0 6px}
+  .ascii-lead{color:var(--text-secondary,#5e4f37);line-height:1.7}
+  .lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 20px;padding-top:18px;border-top:1px solid var(--border-light,#e8dcc4);font-size:14px}
+  .lesson-nav-link{color:var(--accent-2,#8b5a2b);text-decoration:none;max-width:46%}
+  .lesson-nav-link:hover{color:var(--accent,#b8763a);text-decoration:underline}
+  .lesson-nav-muted{color:var(--text-muted,#786747);font-size:13px}
+  .lesson-aside{margin:28px 0 0;padding:16px 18px 8px;border:1px solid var(--border-light,#e8dcc4);border-radius:12px;background:var(--bg-card,#fdfaf2)}
+  .lesson-aside h2{font-family:var(--serif,Georgia,serif);font-size:1.02rem;margin:0 0 10px;color:var(--accent-2,#8b5a2b)}
+  .lesson-aside ul{margin:0 0 12px;padding-left:1.2em}
+  .lesson-aside a{color:var(--accent-2,#8b5a2b);text-decoration:none}
+  .lesson-aside a:hover{text-decoration:underline}
+  .lesson-foot{margin-top:24px;font-size:13.5px;color:var(--text-muted,#786747);line-height:1.65}
+  .lesson-foot a{color:var(--accent-2,#8b5a2b)}
+</style>
+<link rel="stylesheet" href="assets/site/courses-unified.css?v=2">
+
+  <!-- ga:auto -->
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FBHLYYF95B');
+    gtag('config', 'AW-18336599829');
+  </script>
+  <!-- Google tag ids: G-FBHLYYF95B, GT-P8Z4R8WH, AW-18336599829 -->
+  <!-- /ga:auto -->
+
+  <!-- adsense:auto -->
+  <!-- Google AdSense client=ca-pub-4309449312271568 -->
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
+  <script>
+    window.__lysLoadAds = function () {
+      if (window.__lysAdsLoaded) return;
+      window.__lysAdsLoaded = 1;
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4309449312271568';
+      document.head.appendChild(s);
+    };
+    (function () {
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, opt); });
+        window.__lysLoadAds();
+      };
+      var opt = { once: true, passive: true, capture: true };
+      var evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      evts.forEach(function (e) { window.addEventListener(e, go, opt); });
+      /* 广告晚加载：避免 lab 窗口内 TBT/CLS 拖垮 PSI */
+      var start = function () { setTimeout(go, 12000); };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    })();
+  </script>
+  <!-- /adsense:auto -->
+
+  <!-- seo:auto -->
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="apple-touch-icon" href="assets/brand/logo-icon-512.png">
+  <meta property="og:site_name" content="链研社">
+  <meta property="og:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:site" content="@lianyanshe">
+  <meta name="twitter:image" content="https://lianyanshe.com/assets/og/us-options.png">
+  <!-- /seo:auto -->
+</head>
+<body class="lesson-page">
+<div data-portal-host data-back="/courses/us-options/" data-back-label="← 美股期权完全指南" data-name="2.2 时间价值衰减图：为什么 Theta 是买方的「慢性毒药」" data-color="#b8763a"></div>
+<script src="assets/site/_portal.js?v=20260825search"></script>
+<main class="lesson-wrap">
+  <nav class="lesson-bc" aria-label="面包屑">
+    <a href="https://lianyanshe.com/courses/">交易课程</a> ·
+    <a href="index.html">美股期权完全指南</a> ·
+    <span>第 02-02 课</span>
+  </nav>
+  <h1>2.2 时间价值衰减图：为什么 Theta 是买方的「慢性毒药」</h1>
+  <p class="lesson-lead">时间价值不是匀速消失的，而是加速归零——离到期越近，每天掉得越多。对买方而言，时间是「慢性毒药」；对卖方而言，时间是最忠诚的朋友。最后 30 天是「凌迟区」，买方要么早走，要么被凌迟。</p>
+  <article class="lesson-body">
+    <blockquote class="lesson-pull-quote">模块：定价原理篇 · 美股期权教程</blockquote>
+<h3>一句话心法</h3>
+<blockquote class="lesson-pull-quote"><strong>时间价值不是匀速消失的，而是加速归零——离到期越近，每天掉得越多。对买方而言，时间是「慢性毒药」；对卖方而言，时间是最忠诚的朋友。最后 30 天是「凌迟区」，买方要么早走，要么被凌迟。</strong></blockquote>
+<hr>
+<h3>本篇图表清单</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>序号</th><th>图表</th><th>说明</th></tr></thead><tbody>
+<tr><td>图 1</td><td>Theta 衰减曲线（典型）</td><td>下凹曲线，末期陡降</td></tr>
+<tr><td>图 2</td><td>平值 vs 实值 vs 虚值的时间衰减对比</td><td>平值衰减最猛</td></tr>
+<tr><td>图 3</td><td>周度/月度/季度合约的衰减差异</td><td>周度衰减最毒</td></tr>
+</tbody></table></div>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 320" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="320" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+      <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">时间价值 / Theta 衰减曲线</text>
+      <path d="M56.0,48.0 L66.7,49.9 L77.3,51.9 L88.0,53.9 L98.7,55.9 L109.3,57.9 L120.0,59.9 L130.7,62.0 L141.3,64.0 L152.0,66.1 L162.7,68.2 L173.3,70.3 L184.0,72.5 L194.7,74.7 L205.3,76.9 L216.0,79.1 L226.7,81.3 L237.3,83.6 L248.0,85.9 L258.7,88.2 L269.3,90.6 L280.0,93.0 L290.7,95.4 L301.3,97.8 L312.0,100.3 L322.7,102.8 L333.3,105.4 L344.0,107.9 L354.7,110.6 L365.3,113.2 L376.0,116.0 L386.7,118.7 L397.3,121.5 L408.0,124.4 L418.7,127.3 L429.3,130.2 L440.0,133.3 L450.7,136.4 L461.3,139.5 L472.0,142.7 L482.7,146.1 L493.3,149.4 L504.0,152.9 L514.7,156.5 L525.3,160.2 L536.0,164.0 L546.7,167.9 L557.3,172.0 L568.0,176.2 L578.7,180.7 L589.3,185.3 L600.0,190.1 L610.7,195.3 L621.3,200.8 L632.0,206.6 L642.7,213.0 L653.3,220.1 L664.0,228.1 L674.7,237.6 L685.3,250.0 L696.0,277.0 " fill="none" stroke="#b8763a" stroke-width="2.8"/>
+      <text x="56" y="64" fill="#786747" font-size="11">时间价值</text>
+      <text x="360" y="310" fill="#786747" font-size="10" text-anchor="middle">临近到期加速衰减（√t）</text>
+    
+    </svg></div>
+  <figcaption class="lesson-chart-cap">下凹曲线，末期陡降</figcaption>
+</figure>
+<figure class="lesson-chart-figure">
+  <div class="lesson-chart-frame"><svg viewBox="0 0 720 320" class="lesson-chart-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+      <rect width="720" height="320" rx="10" fill="#fdfaf2" stroke="#d6c9aa" stroke-width="1"/>
+      
+        <text x="360" y="28" fill="#2a2419" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">ATM / ITM / OTM 衰减对比</text>
+        <path d="M56.0,71.2 L66.7,72.9 L77.3,74.7 L88.0,76.5 L98.7,78.3 L109.3,80.1 L120.0,81.9 L130.7,83.8 L141.3,85.6 L152.0,87.5 L162.7,89.4 L173.3,91.3 L184.0,93.2 L194.7,95.2 L205.3,97.2 L216.0,99.2 L226.7,101.2 L237.3,103.2 L248.0,105.3 L258.7,107.4 L269.3,109.5 L280.0,111.7 L290.7,113.8 L301.3,116.0 L312.0,118.3 L322.7,120.5 L333.3,122.8 L344.0,125.1 L354.7,127.5 L365.3,129.9 L376.0,132.4 L386.7,134.8 L397.3,137.4 L408.0,139.9 L418.7,142.6 L429.3,145.2 L440.0,147.9 L450.7,150.7 L461.3,153.6 L472.0,156.5 L482.7,159.4 L493.3,162.5 L504.0,165.6 L514.7,168.9 L525.3,172.2 L536.0,175.6 L546.7,179.1 L557.3,182.8 L568.0,186.6 L578.7,190.6 L589.3,194.8 L600.0,199.1 L610.7,203.8 L621.3,208.7 L632.0,214.0 L642.7,219.7 L653.3,226.1 L664.0,233.3 L674.7,241.9 L685.3,253.0 L696.0,277.3 " fill="none" stroke="#b8763a" stroke-width="2.4"/>
+        <path d="M56.0,152.4 L66.7,153.5 L77.3,154.5 L88.0,155.6 L98.7,156.7 L109.3,157.8 L120.0,158.9 L130.7,160.1 L141.3,161.2 L152.0,162.4 L162.7,163.5 L173.3,164.7 L184.0,165.9 L194.7,167.1 L205.3,168.3 L216.0,169.5 L226.7,170.7 L237.3,172.0 L248.0,173.2 L258.7,174.5 L269.3,175.8 L280.0,177.1 L290.7,178.5 L301.3,179.8 L312.0,181.2 L322.7,182.5 L333.3,183.9 L344.0,185.4 L354.7,186.8 L365.3,188.3 L376.0,189.8 L386.7,191.3 L397.3,192.8 L408.0,194.4 L418.7,196.0 L429.3,197.6 L440.0,199.3 L450.7,201.0 L461.3,202.7 L472.0,204.5 L482.7,206.3 L493.3,208.2 L504.0,210.1 L514.7,212.1 L525.3,214.1 L536.0,216.2 L546.7,218.4 L557.3,220.6 L568.0,222.9 L578.7,225.4 L589.3,227.9 L600.0,230.6 L610.7,233.4 L621.3,236.4 L632.0,239.6 L642.7,243.2 L653.3,247.1 L664.0,251.5 L674.7,256.7 L685.3,263.5 L696.0,278.4 " fill="none" stroke="#4a7c8c" stroke-width="2.2"/>
+        <path d="M56.0,210.4 L66.7,211.0 L77.3,211.6 L88.0,212.2 L98.7,212.8 L109.3,213.4 L120.0,214.0 L130.7,214.6 L141.3,215.2 L152.0,215.8 L162.7,216.5 L173.3,217.1 L184.0,217.7 L194.7,218.4 L205.3,219.1 L216.0,219.7 L226.7,220.4 L237.3,221.1 L248.0,221.8 L258.7,222.5 L269.3,223.2 L280.0,223.9 L290.7,224.6 L301.3,225.3 L312.0,226.1 L322.7,226.8 L333.3,227.6 L344.0,228.4 L354.7,229.2 L365.3,230.0 L376.0,230.8 L386.7,231.6 L397.3,232.5 L408.0,233.3 L418.7,234.2 L429.3,235.1 L440.0,236.0 L450.7,236.9 L461.3,237.9 L472.0,238.8 L482.7,239.8 L493.3,240.8 L504.0,241.9 L514.7,243.0 L525.3,244.1 L536.0,245.2 L546.7,246.4 L557.3,247.6 L568.0,248.9 L578.7,250.2 L589.3,251.6 L600.0,253.0 L610.7,254.6 L621.3,256.2 L632.0,258.0 L642.7,259.9 L653.3,262.0 L664.0,264.4 L674.7,267.3 L685.3,271.0 L696.0,279.1 " fill="none" stroke="#b85959" stroke-width="2.2"/>
+        <text x="696" y="60" fill="#b8763a" font-size="11" text-anchor="end">ATM</text>
+        <text x="696" y="76" fill="#4a7c8c" font-size="11" text-anchor="end">ITM</text>
+        <text x="696" y="92" fill="#b85959" font-size="11" text-anchor="end">OTM</text>
+        <text x="360" y="310" fill="#786747" font-size="10" text-anchor="middle">时间推进 → 到期</text>
+      
+    </svg></div>
+  <figcaption class="lesson-chart-cap">平值衰减最猛</figcaption>
+</figure>
+<hr>
+<h2>正文</h2>
+<h3>一、时间价值为什么会衰减</h3>
+<p>回顾 1.4：权利金 = 内在价值 + 时间价值。内在价值由「行权价 vs 现价」硬决定，但<strong>时间价值是「希望的价格」</strong>——它衡量的是「未来可能变值钱」的预期。</p>
+<p>这个「希望」有一个天然敌人：<strong>时间本身</strong>。每过一天，期权的「有效期」就少一天，标的能发生大变化的时间窗口就缩一天，于是「希望」变小，时间价值就掉一点。</p>
+<p>更残酷的是，这种衰减<strong>不是匀速的</strong>。</p>
+<h3>二、衰减曲线：一条「下凹」的死亡抛物线</h3>
+<p>如果横轴是「剩余天数」，纵轴是「时间价值」，曲线长这样（平值期权的典型形态）：</p>
+<pre class="lesson-code"><code>时间价值
+ │●
+ │  ●
+ │    ●
+ │      ●●
+ │         ●●●
+ │             ●●●●●●
+ │                    ●●●●●●●●●●●
+ └──────────────────────────────────→ 剩余天数
+  0   7   14  21  30  60  90  180
+  ↑
+  到期（=0）</code></pre>
+<p><strong>关键特征</strong>：</p>
+<ul>
+<li><strong>远期段（90–180 天）</strong>：几乎是平的，每天掉得很少</li>
+<li><strong>中期段（30–90 天）</strong>：开始温和加速</li>
+<li><strong>末期段（0–30 天）</strong>：陡然下坠，<strong>最后两周近乎垂直</strong></li>
+</ul>
+<p>这就是为什么期权圈有句老话：<strong>「远期时间价值是缓坡，末期时间价值是悬崖。」</strong></p>
+<h3>三、为什么末期衰减这么猛</h3>
+<p>直觉理解：假设一张 Call 还剩 30 天，标的离行权价差 5%。它「还有希望」涨过去。</p>
+<p>但如果只剩 3 天呢？标的要 3 天内涨 5%，按正常波动几乎不可能，于是市场对它的「希望」迅速破灭，时间价值断崖式下跌。</p>
+<p><strong>数学上</strong>：时间价值大致正比于 √(剩余时间)。剩余时间从 100 天减到 99 天，影响很小；但从 4 天减到 3 天，影响巨大（√4 到 √3 的变化比例大）。</p>
+<h3>四、Theta：量化每天掉多少钱</h3>
+<p><strong>Theta = 每过一天（其他条件不变），权利金掉多少。</strong></p>
+<ul>
+<li>一张 30 天到期的 ATM Call，Theta 可能是 <strong>-0.05</strong>，意思是每天掉 5 美分/股，一张合约每天掉 5 美元</li>
+<li>一张 7 天到期的 ATM Call，Theta 可能是 <strong>-0.20</strong>，每天掉 20 美元</li>
+<li>一张 90 天到期的 ATM Call，Theta 可能是 <strong>-0.02</strong>，每天只掉 2 美元</li>
+</ul>
+<p><strong>Theta 的符号</strong>：</p>
+<ul>
+<li>买方：Theta 为负（每天亏时间价值）</li>
+<li>卖方：Theta 为正（每天赚时间价值）</li>
+</ul>
+<blockquote class="lesson-pull-quote">💡 Theta 是模块三要详细讲的五大 Greeks 之一。这里先建立直觉：<strong>Theta 告诉你「时间这个敌人，每天从你这里拿走多少」。</strong></blockquote>
+<h3>五、不同行权价，衰减速度不同</h3>
+<div class="lesson-table-wrap"><table><thead><tr><th>行权价类型</th><th>时间价值</th><th>衰减特征</th></tr></thead><tbody>
+<tr><td>深度实值（ITM）</td><td>小</td><td>衰减慢（主要是内在价值撑着）</td></tr>
+<tr><td>平值（ATM）</td><td><strong>最大</strong></td><td><strong>衰减最快、最猛</strong></td></tr>
+<tr><td>深度虚值（OTM）</td><td>小</td><td>衰减看似快（因为基数小），但绝对值不大</td></tr>
+</tbody></table></div>
+<p><strong>核心结论</strong>：<strong>平值期权是时间衰减的重灾区</strong>。因为它的时间价值最大（详见 1.4 的「驼峰」），所以每天掉的绝对值也最大。</p>
+<p><strong>实战含义</strong>：</p>
+<ul>
+<li>买平值期权 = 买最大量的时间价值 = 承受最大量的衰减。需要行情来得快、来得大</li>
+<li>卖平值期权 = 卖最大量的时间价值 = 衰减收益最大，但被行权概率也高（需要风控）</li>
+</ul>
+<h3>六、到期日的选择：买方与卖方的不同策略</h3>
+<p>时间衰减曲线直接决定了买卖双方的「最佳到期日」：</p>
+<h4>买方策略（要避开衰减悬崖）</h4>
+<div class="lesson-table-wrap"><table><thead><tr><th>持有预期</th><th>推荐到期日</th><th>理由</th></tr></thead><tbody>
+<tr><td>短线（1–2 周）</td><td>30–45 天</td><td>给判断留缓冲，避开末期衰减</td></tr>
+<tr><td>中线（1–2 月）</td><td>60–90 天</td><td>衰减温和</td></tr>
+<tr><td>长线（季报级）</td><td>90–180 天（LEAPS）</td><td>衰减几乎可忽略</td></tr>
+</tbody></table></div>
+<p><strong>买方铁律</strong>：<strong>永远不要买 2 周内到期的期权</strong>（除非做日内或事件驱动），那是「凌迟区」。</p>
+<h4>卖方策略（要利用衰减加速）</h4>
+<div class="lesson-table-wrap"><table><thead><tr><th>策略</th><th>推荐到期日</th><th>理由</th></tr></thead><tbody>
+<tr><td>CSP / Covered Call</td><td>30–45 天</td><td>衰减开始加速，权利金还够看</td></tr>
+<tr><td>短周期收割 Theta</td><td>7–14 天</td><td>衰减最猛，但要严控方向风险</td></tr>
+</tbody></table></div>
+<p><strong>卖方铁律</strong>：<strong>卖方最爱最后 30 天</strong>，因为衰减加速。但末期波动也大，必须搭配止损和对冲。</p>
+<h3>七、周末效应：时间也在周末流逝</h3>
+<p>一个容易被忽略的点：<strong>期权定价假设时间连续流逝，包括周末和假日</strong>。</p>
+<ul>
+<li>周五收盘到周一开盘，虽然没交易，但 Theta 照样扣</li>
+<li>这就是为什么<strong>周五期权权利金会比理论值便宜一点</strong>（市场提前消化周末衰减）</li>
+<li>对买方而言：周五买的期权，周一开盘就先被扣掉 3 天的 Theta</li>
+<li>对卖方而言：周五做空期权，白赚周末的衰减</li>
+</ul>
+<p><strong>实战含义</strong>：短线买方尽量在周一到周四进场，避开周五（要白白承担周末衰减）。</p>
+<h3>八、把衰减变成朋友：卖方的核心优势</h3>
+<p>理解了衰减曲线，你就理解了为什么有一大批交易者专门做「卖方」——</p>
+<p><strong>卖方赚的不是方向的钱，是时间流逝的钱。</strong></p>
+<p>哪怕标的横盘不动，只要时间在走，卖方每天就在收 Theta。这是一种「以不变应万变」的策略——<strong>只要行情不剧烈突破，卖方就稳赚时间价值</strong>。</p>
+<p>但卖方的代价是：</p>
+<ul>
+<li>风险无限（裸卖）或较大（价差/CSP）</li>
+<li>一次方向性灾难就能亏掉几十天的 Theta 收益</li>
+<li>需要严格的风控和止损</li>
+</ul>
+<p>这就是为什么模块五（仓位管理）、模块六（止损）、模块八（展期自救）对卖方如此重要——<strong>卖方赚的是慢钱，但一次失控就能把慢钱全吐回去。</strong></p>
+<hr>
+<h3>老李案例</h3>
+<p>老李做过一个「对照实验」，深刻体会了时间衰减的威力：</p>
+<p>他同时买了两张 <a href="https://lianyanshe.com/stockanalysis/?ticker=NVDA">NVDA</a> 的 Call（NVDA 当时 120）：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>合约</th><th>到期</th><th>行权价</th><th>权利金</th><th>Theta</th></tr></thead><tbody>
+<tr><td>A：月度</td><td>30 天</td><td>125（轻度虚值）</td><td>3.50</td><td>-0.06</td></tr>
+<tr><td>B：周度</td><td>7 天</td><td>125（轻度虚值）</td><td>1.20</td><td>-0.17</td></tr>
+</tbody></table></div>
+<p>假设 NVDA 在持有期间完全横盘（120 不动）：</p>
+<div class="lesson-table-wrap"><table><thead><tr><th>持有天数</th><th>A 月度权利金</th><th>B 周度权利金</th></tr></thead><tbody>
+<tr><td>Day 0</td><td>3.50</td><td>1.20</td></tr>
+<tr><td>Day 3</td><td>3.32</td><td>0.69</td></tr>
+<tr><td>Day 5</td><td>3.20</td><td>0.35</td></tr>
+<tr><td>Day 7（B 到期）</td><td>3.08</td><td><strong>0（归零）</strong></td></tr>
+</tbody></table></div>
+<p><strong>老李的震撼</strong>：同样横盘 7 天，月度合约只掉了 12%，周度合约已经<strong>归零</strong>。</p>
+<p>他从此立下规矩：</p>
+<ol>
+<li><strong>绝不买 2 周内到期的期权</strong>（除非做事件驱动且当天了结）</li>
+<li><strong>买方默认 30–45 天到期</strong>，给自己留反应时间</li>
+<li><strong>临近到期 2 周就考虑平仓或换月</strong>，不进凌迟区</li>
+</ol>
+<blockquote class="lesson-pull-quote">这段经历，让老李后来转做卖方时如鱼得水——他太懂 Theta 的甜头了。</blockquote>
+<hr>
+<h3>常见翻车现场</h3>
+<ol>
+<li><strong>买 1 周到期的期权</strong>：几乎是必亏的赌注。时间衰减会吃光你。正确做法：至少 30 天到期。</li>
+<li><strong>持有到最后一天</strong>：接受凌迟。正确做法：到期前 2 周就处理。</li>
+<li><strong>周五短线买方</strong>：白白承担周末 3 天 Theta。正确做法：短线买方周一到周四进场。</li>
+<li><strong>买平值却等慢牛</strong>：平值衰减最猛，慢牛赶不上衰减。正确做法：慢牛选轻度虚值 + 更长到期，或干脆别做买方。</li>
+<li><strong>做卖方却不止损</strong>：一次方向灾难亏掉几十天 Theta。正确做法：卖方必须有止损和仓位控制（详见模块五、六）。</li>
+</ol>
+<hr>
+<h3>自检清单</h3>
+<ul>
+<li>☐ 时间价值衰减是匀速的吗？什么时候最快？</li>
+<li>☐ Theta 为负代表什么？买方还是卖方？</li>
+<li>☐ 为什么平值期权的时间衰减最猛？</li>
+<li>☐ 买方为什么应该避免 2 周内到期的期权？</li>
+<li>☐ 周末期权交易吗？Theta 还会扣吗？</li>
+</ul>
+<hr>
+<h3>延伸阅读</h3>
+<ul>
+<li>上一篇：<a href="option-pricing-six-factors.html" class="content-next-link" data-go="beginner:02-01">2.1 期权价格的 6 大决定因素</a></li>
+<li>下一篇：<a href="implied-volatility-iv.html" class="content-next-link" data-go="beginner:02-03">2.3 隐含波动率 IV：温度计</a></li>
+<li>进阶：<a href="theta-greek.html" class="content-next-link" data-go="beginner:03-03">3.3 Theta：每天开盘先扣钱</a></li>
+</ul>
+<hr>
+<h3>免责声明</h3>
+<p>本系列所有内容仅供学习与交流，<strong>不构成任何投资建议</strong>。文中提到的标的仅为举例说明，不代表推荐买卖。期权交易具有高风险，可能导致全部本金损失，请根据自身风险承受能力独立决策，必要时咨询持牌专业人士。</p>
+  </article>
+  <nav class="lesson-nav" aria-label="相邻课程">
+    <div><a class="lesson-nav-link" href="option-pricing-six-factors.html">← 2.1 期权价格的 6 大决定因素（标的价格/行权价/到期/波动率/利率/分红）</a></div>
+    <div style="text-align:right"><a class="lesson-nav-link" href="implied-volatility-iv.html">2.3 隐含波动率 IV：判断期权「贵不贵」的温度计 →</a></div>
+  </nav>
+  <aside class="lesson-aside"><h2>相关百科词条</h2><ul><li><a href="https://lianyanshe.com/encyclopedia/theta.html">Theta 是什么？期权为什么会随时间贬值？</a></li></ul></aside>
+  <p class="lesson-foot">
+    本文为链研社「美股期权完全指南」单课全文，仅供投资教育，不构成投资建议。
+    互动工具与旧分享链接仍可在 <a href="index.html#/beginner/02-02">SPA 壳页</a> 打开。
+    · <a href="index.html">返回课程目录</a>
+  </p>
+</main>
+<script src="assets/site/lianyanshe.js"></script>
+<script type="module" src="assets/site/lang-variant.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0e5ea033f7054541a294080992b89652","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>window.__CF$cv$params={r:'a646f619edf158fe',t:'MTc5NjM0Njk0MA==',u:'01a23e9f0c8e709f990299b82c441dfd',ut:'4gZIhXgApt_yA2TUwONPaqk5eUnOB4eNiQfEjKVUl7s-1796346940-1.2.1.1-DcF1n9mhctpO3g_e6pr3v6RuHel5MM3.lpE.xPM_0MrRCASycmxPu8q0LrDXpmbE4622Hti68JUNLV5kee4rdqH3S0klR6fX8znLaBwTEMs',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a646f619edf158fe',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>
